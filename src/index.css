@@ -1,0 +1,31 @@
+/* 글꼴을 번들에 넣어 오프라인에서도 보이게 해요 (dynamic-subset: 필요한 글자 조각만 불러와요) */
+@import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
+@import 'tailwindcss';
+
+/* 발표 자료와 같은 색 (명세서 5장) */
+@theme {
+  --color-brand: #123d2c; /* 주 색 — 짙은 초록 */
+  --color-brand-dark: #0b2a1e;
+  --color-accent: #f36a3d; /* 강조 — "누를 것"과 차별점에만 */
+  --color-accent-soft: #fdebe4;
+  --color-ink: #3d5247; /* 본문 글자 */
+  --color-sub: #6b7c73; /* 보조 글자 */
+  --color-mist: #f1f5f2; /* 옅은 배경 */
+  --color-line: #dfe7e2;
+
+  --font-sans: 'Pretendard Variable', Pretendard, 'Noto Sans KR', -apple-system, BlinkMacSystemFont,
+    system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    word-break: keep-all; /* 한글이 단어 중간에서 끊기지 않게 */
+  }
+  body {
+    @apply bg-brand font-sans text-ink antialiased;
+  }
+  button {
+    cursor: pointer;
+  }
+}
