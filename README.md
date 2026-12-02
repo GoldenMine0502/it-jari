@@ -79,6 +79,13 @@ python scripts/demo_check.py
 - **Vercel**: 저장소를 연결하면 Vite 프로젝트로 자동 인식돼요 (Build `npm run build`, Output `dist`).
 - **GitHub Pages**: Settings → Pages → Source를 **GitHub Actions**로 바꾸고, Actions 탭에서 `Deploy to GitHub Pages`를 실행하세요.
 
+- **내 VM(Ubuntu/Debian)**: VM에 SSH로 들어가서 아래 한 줄을 실행하면 git·nginx·Node 설치, 빌드, 80번 포트로 서비스까지 해요. 다시 실행하면 최신 코드로 업데이트돼요.
+  ```bash
+  curl -fsSL https://raw.githubusercontent.com/dmswl0103/it-jari/main/scripts/deploy_vm.sh | bash
+  # 다른 포트: ... | PORT=8080 bash
+  ```
+  밖에서 안 열리면 클라우드 콘솔 보안 규칙(인바운드)에 해당 TCP 포트를 열어 주세요.
+
 ### 클릭 기록 모으기 (선택)
 
 클릭 기록은 항상 브라우저 `localStorage`(`itjari_events`)에 쌓여요. 여러 사람의 기록을 한곳에 모으려면 `.env.example`을 `.env`로 복사해 `VITE_LOG_ENDPOINT`에 받을 주소(예: 구글 앱스 스크립트 웹훅)를 넣고 다시 빌드하세요. GitHub Pages 배포라면 저장소 Variables에 같은 이름으로 넣으면 돼요.
