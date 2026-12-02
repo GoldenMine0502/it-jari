@@ -20,7 +20,7 @@ export default function MoneySection({ shop, unlocked, onUnlock, onTrial }: Prop
       title="매출과 임대 조건"
       extra={
         !unlocked && (
-          <span className="inline-flex items-center gap-1 rounded-full bg-brand px-2 py-0.5 text-[11px] font-semibold text-white">
+          <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-brand-light to-brand px-2 py-0.5 text-[11px] font-semibold text-white">
             <LockIcon size={11} />
             잠김
           </span>
@@ -35,7 +35,7 @@ export default function MoneySection({ shop, unlocked, onUnlock, onTrial }: Prop
 function Locked({ onUnlock }: { onUnlock: () => void }) {
   return (
     <div>
-      <div className="relative overflow-hidden rounded-2xl bg-mist">
+      <div className="relative overflow-hidden rounded-[20px] bg-mist">
         {/* 흐린 가짜 그래프와 표 — 진짜 값이 아니에요 */}
         <div aria-hidden className="select-none p-4 blur-[6px]">
           <div className="flex h-32 items-end justify-around gap-4 px-2">
@@ -52,8 +52,12 @@ function Locked({ onUnlock }: { onUnlock: () => void }) {
             ))}
           </div>
         </div>
-        <div className="absolute inset-0 flex flex-col items-center justify-center bg-white/40 text-brand">
-          <span className="flex size-14 items-center justify-center rounded-full bg-white">
+        {/* 반짝이는 빛이 지나가요 */}
+        <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="h-full w-full animate-shimmer bg-gradient-to-r from-transparent via-white/60 to-transparent" />
+        </div>
+        <div className="absolute inset-0 flex flex-col items-center justify-center bg-white/30 text-brand">
+          <span className="flex size-16 animate-wiggle items-center justify-center rounded-[20px] bg-white shadow-lift">
             <LockIcon />
           </span>
         </div>
@@ -98,7 +102,7 @@ function Unlocked({ shop, onTrial }: { shop: Shop; onTrial: () => void }) {
           </BarChart>
         </ResponsiveContainer>
       </div>
-      <p className="mt-2 rounded-2xl bg-mist px-4 py-3 text-[15px] font-semibold text-brand">{trendNote}</p>
+      <p className="mt-2 animate-fade-up rounded-[16px] bg-mist px-4 py-3 text-[15px] font-semibold text-brand">{trendNote}</p>
 
       <div className="mt-4">
         <Row label="월세와 보증금" status={rent.status}>

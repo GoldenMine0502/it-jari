@@ -71,7 +71,7 @@ export default function StatsPage() {
       <h2 className="mt-8 text-[16px] font-bold text-brand">착수금 의향 답변</h2>
       <div className="mt-3 grid grid-cols-3 gap-2">
         {Object.entries(answerLabel).map(([k, label]) => (
-          <div key={k} className="rounded-2xl bg-mist p-3 text-center">
+          <div key={k} className="rounded-[18px] bg-white p-3 text-center shadow-card">
             <p className="text-[22px] font-bold text-brand">{answerCount(k)}</p>
             <p className="mt-0.5 text-[12px] text-sub">{label}</p>
           </div>

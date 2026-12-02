@@ -13,6 +13,7 @@ import {
   type WantCategory,
   type WantMode,
 } from '../../lib/preferences';
+import { nth } from '../../lib/stagger';
 import { track } from '../../lib/track';
 
 const categoryOptions: { value: WantCategory; label: string }[] = [
@@ -72,19 +73,36 @@ export default function MatchPage() {
         </Button>
       }
     >
-      <p className="text-[15px] leading-relaxed text-sub">네 가지만 눌러 주시면 맞는 가게를 찾아 드려요.</p>
+      {/* 몇 개 골랐는지 보여 주는 막대 */}
+      <div className="flex items-center gap-3">
+        <div
+          role="progressbar"
+          aria-label="고른 질문 수"
+          aria-valuemin={0}
+          aria-valuemax={4}
+          aria-valuenow={answered}
+          className="h-1.5 flex-1 overflow-hidden rounded-full bg-line"
+        >
+          <div
+            className="h-full rounded-full bg-gradient-to-r from-accent-light to-accent transition-[width] duration-500 ease-spring"
+            style={{ width: `${(answered / 4) * 100}%` }}
+          />
+        </div>
+        <span className="text-[13px] font-semibold tabular-nums text-sub">{answered}/4</span>
+      </div>
+      <p className="mt-3 text-[15px] leading-relaxed text-sub">네 가지만 눌러 주시면 맞는 가게를 찾아 드려요.</p>
 
-      <div className="mt-6 space-y-8">
-        <Question n={1} title="하고 싶은 일">
+      <div className="stagger mt-6 space-y-8">
+        <Question i={0} n={1} title="하고 싶은 일" done={!!draft.category}>
           <ChoiceGroup name="하고 싶은 일" options={categoryOptions} value={draft.category} onChange={set('category')} />
         </Question>
-        <Question n={2} title="잇는 방식">
+        <Question i={1} n={2} title="잇는 방식" done={!!draft.mode}>
           <ChoiceGroup name="잇는 방식" columns={1} options={modeOptions} value={draft.mode} onChange={set('mode')} />
         </Question>
-        <Question n={3} title="준비한 돈">
+        <Question i={2} n={3} title="준비한 돈" done={!!draft.budget}>
           <ChoiceGroup name="준비한 돈" columns={1} options={budgetOptions} value={draft.budget} onChange={set('budget')} />
         </Question>
-        <Question n={4} title="강화에 사나요?">
+        <Question i={3} n={4} title="강화에 사나요?" done={!!draft.residence}>
           <ChoiceGroup
             name="강화에 사나요"
             columns={1}
@@ -98,11 +116,29 @@ export default function MatchPage() {
   );
 }
 
-function Question({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
+function Question({
+  i,
+  n,
+  title,
+  done,
+  children,
+}: {
+  i: number;
+  n: number;
+  title: string;
+  done: boolean;
+  children: React.ReactNode;
+}) {
   return (
-    <section>
-      <h2 className="mb-3 flex items-center gap-2 text-[17px] font-bold text-brand">
-        <span className="text-accent">{n}</span>
+    <section style={nth(i)}>
+      <h2 className="mb-3 flex items-center gap-2 px-1 text-[17px] font-bold text-brand">
+        <span
+          className={`flex size-6 items-center justify-center rounded-full text-[12px] font-bold text-white transition-colors duration-300 ${
+            done ? 'bg-brand-light' : 'bg-accent'
+          }`}
+        >
+          {n}
+        </span>
         {title}
       </h2>
       {children}

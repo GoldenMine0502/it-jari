@@ -20,7 +20,7 @@ export default function PlaceSection({ shop }: { shop: Shop }) {
       }
     >
       {/* 한 문단 요약 — 미리 써 둔 글이에요 (AI 호출 없음) */}
-      <p className="mb-4 rounded-2xl bg-mist px-4 py-3 text-[15px] leading-relaxed text-ink">{summary}</p>
+      <p className="mb-4 rounded-[18px] bg-mist px-4 py-3 text-[15px] leading-relaxed text-ink">{summary}</p>
 
       <Row label="지나다니는 사람 (하루 평균)" status={ft.status}>
         <div className="grid grid-cols-2 gap-2">
@@ -40,7 +40,7 @@ export default function PlaceSection({ shop }: { shop: Shop }) {
 
       <Row label="손님 평" status={reviews.status}>
         <p>
-          <span className="text-[20px] font-bold text-brand">★ {reviews.rating.toFixed(1)}</span>
+          <span className="text-[20px] font-bold text-brand"><span className="text-accent">★</span> {reviews.rating.toFixed(1)}</span>
           <span className="ml-1.5 text-[13px] text-sub">리뷰 {n(reviews.count)}개</span>
         </p>
         <div className="mt-2 flex flex-wrap gap-1.5">
@@ -57,7 +57,7 @@ export default function PlaceSection({ shop }: { shop: Shop }) {
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-xl bg-mist px-3 py-2">
+    <div className="rounded-[14px] bg-mist px-3 py-2">
       <p className="text-[11px] leading-tight text-sub">{label}</p>
       <p className="mt-0.5 text-[16px] font-bold text-brand">{value}</p>
     </div>

@@ -44,19 +44,19 @@ export default function UnlockPage() {
         </Button>
       }
     >
-      <div className="flex flex-col items-center pt-6 text-center">
-        <span className="flex size-16 items-center justify-center rounded-full bg-accent-soft text-accent">
+      <div className="flex animate-fade-up flex-col items-center pt-6 text-center">
+        <span className="flex size-20 animate-pop items-center justify-center rounded-[26px] bg-gradient-to-br from-accent-light to-accent text-white shadow-glow">
           <SproutIcon />
         </span>
         <h2 className="mt-5 text-[24px] font-extrabold leading-snug text-brand">아직 준비 중인 서비스예요.</h2>
         <p className="mt-3 text-[15px] leading-relaxed text-sub">
-          잇자리는 지금 사업을 준비하고 있어요.
+          잇-자리는 지금 사업을 준비하고 있어요.
           <br />
           <b className="font-semibold text-ink">실제로 돈이 나가지 않아요.</b>
         </p>
       </div>
 
-      <div className="mt-8 rounded-3xl bg-mist p-5">
+      <div className="mt-8 animate-fade-up rounded-[26px] bg-white p-5 shadow-card [animation-delay:150ms]">
         <p className="text-[16px] font-bold text-brand">
           {pricing.deposit}만 원이면 실제로 낼 생각이 있나요?
           <span className="ml-1 text-[13px] font-medium text-sub">(선택)</span>
@@ -64,7 +64,7 @@ export default function UnlockPage() {
         <div className="mt-3">
           <ChoiceGroup name="착수금 의향" columns={1} options={answers} value={answer} onChange={choose} />
         </div>
-        {answer && <p className="mt-3 text-center text-[13px] text-sub">답해 주셔서 고마워요!</p>}
+        {answer && <p className="mt-3 animate-pop text-center text-[13px] font-semibold text-brand-light">답해 주셔서 고마워요!</p>}
       </div>
     </Screen>
   );

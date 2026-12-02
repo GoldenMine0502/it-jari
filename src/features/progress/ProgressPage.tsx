@@ -5,6 +5,7 @@ import { CheckIcon } from '../../components/icons';
 import Screen from '../../components/Screen';
 import { formatManwon, pricing, pricingTotal } from '../../data/pricing';
 import { findShop } from '../../data/shops';
+import { nth } from '../../lib/stagger';
 
 type StepState = 'done' | 'current' | 'todo';
 
@@ -41,20 +42,22 @@ export default function ProgressPage() {
         </Button>
       }
     >
+      <div className="animate-fade-up px-1">
       <p className="text-[13px] font-semibold text-sub">{shop.alias}</p>
       <p className="mt-1 text-[21px] font-extrabold leading-snug text-brand">
         2주 체험 신청을 받았어요.
         <br />
         사장님께 일정을 여쭤볼게요.
       </p>
+      </div>
 
-      <ol className="mt-7">
+      <ol className="stagger mt-6 rounded-[26px] bg-white px-5 pt-5 pb-1 shadow-card">
         {steps.map((s, i) => (
-          <Step key={s.title} n={i + 1} {...s} last={i === steps.length - 1} />
+          <Step key={s.title} i={i} n={i + 1} {...s} last={i === steps.length - 1} />
         ))}
       </ol>
 
-      <section className="mt-4 rounded-3xl bg-mist p-5">
+      <section className="mt-3.5 animate-fade-up rounded-[26px] bg-white p-5 shadow-card [animation-delay:450ms]">
         <h2 className="text-[16px] font-bold text-brand">비용 안내</h2>
         <dl className="mt-3 space-y-2 text-[15px]">
           {costs.map((c) => (
@@ -74,6 +77,7 @@ export default function ProgressPage() {
 }
 
 function Step({
+  i,
   n,
   title,
   desc,
@@ -81,6 +85,7 @@ function Step({
   accent,
   last,
 }: {
+  i: number;
   n: number;
   title: string;
   desc: string;
@@ -91,17 +96,17 @@ function Step({
   // 동그라미 색: 완료=초록, 주황 단계(차별점)=주황, 나머지=회색 테두리
   const dot =
     state === 'done'
-      ? 'bg-brand text-white'
+      ? 'bg-gradient-to-br from-brand-light to-brand text-white'
       : accent
-        ? 'bg-accent text-white'
+        ? 'bg-gradient-to-br from-accent-light to-accent text-white'
         : 'border-2 border-line bg-white text-sub';
 
   return (
-    <li className="relative flex gap-4 pb-6">
+    <li style={nth(i)} className="relative flex gap-4 pb-6">
       {!last && <span aria-hidden className="absolute left-[17px] top-10 h-[calc(100%-36px)] w-0.5 bg-line" />}
       <span
         className={`relative flex size-9 shrink-0 items-center justify-center rounded-full text-[15px] font-bold ${dot} ${
-          state === 'current' ? 'ring-4 ring-accent/25' : ''
+          state === 'current' ? 'animate-pulse-ring' : ''
         }`}
       >
         {state === 'done' ? <CheckIcon /> : n}
@@ -110,7 +115,7 @@ function Step({
         <p className={`flex items-center gap-2 text-[17px] font-bold ${accent ? 'text-accent' : 'text-brand'}`}>
           {title}
           {state === 'current' && (
-            <span className="rounded-full bg-accent px-2 py-0.5 text-[11px] font-bold text-white">진행 중</span>
+            <span className="rounded-full bg-accent-soft px-2 py-0.5 text-[11px] font-bold text-accent">진행 중</span>
           )}
           {state === 'done' && <span className="text-[12px] font-semibold text-sub">완료</span>}
         </p>

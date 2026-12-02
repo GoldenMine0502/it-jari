@@ -2,6 +2,7 @@
 import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import Screen from '../../components/Screen';
 import { findShop } from '../../data/shops';
+import { nth } from '../../lib/stagger';
 import { track } from '../../lib/track';
 import { useTrackOnce } from '../../lib/useTrackOnce';
 import AssetsSection from './sections/AssetsSection';
@@ -23,11 +24,16 @@ export default function ReportPage() {
 
   return (
     <Screen title={shop.alias} back="/shops" tone="mist">
-      <div className="space-y-3">
+      <div className="stagger space-y-3.5 [&>*:first-child]:animate-none">
         <SummarySection shop={shop} />
-        <PlaceSection shop={shop} />
-        <AssetsSection shop={shop} />
-        <MoneySection
+        <div style={nth(1)}>
+          <PlaceSection shop={shop} />
+        </div>
+        <div style={nth(2)}>
+          <AssetsSection shop={shop} />
+        </div>
+        <div style={nth(3)}>
+          <MoneySection
           shop={shop}
           unlocked={unlocked}
           onUnlock={() => navigate(`/shops/${shop.id}/unlock`)}
@@ -35,8 +41,11 @@ export default function ReportPage() {
             track('trial_apply', { shopId: shop.id });
             navigate(`/progress/${shop.id}`);
           }}
-        />
-        <LegendSection />
+          />
+        </div>
+        <div style={nth(4)}>
+          <LegendSection />
+        </div>
       </div>
     </Screen>
   );

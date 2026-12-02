@@ -61,14 +61,16 @@ export default function RegisterPage() {
         }
       >
         <div className="flex flex-col items-center pt-14 text-center">
-          <span className="flex size-16 items-center justify-center rounded-full bg-brand text-white">
-            <CheckIcon size={30} />
+          <span className="flex size-20 animate-pop items-center justify-center rounded-full bg-gradient-to-br from-brand-light to-brand text-white shadow-lift">
+            <span className="flex size-full animate-pulse-ring items-center justify-center rounded-full">
+              <CheckIcon size={34} />
+            </span>
           </span>
-          <h2 className="mt-6 text-[24px] font-extrabold text-brand">등록 신청을 받았어요.</h2>
+          <h2 className="mt-6 animate-fade-up text-[24px] font-extrabold text-brand [animation-delay:150ms]">등록 신청을 받았어요.</h2>
           <p className="mt-3 text-[16px] leading-relaxed text-ink">
             코디네이터가 찾아뵙고 확인할게요.
           </p>
-          <p className="mt-6 rounded-2xl bg-accent-soft px-5 py-3 text-[16px] font-bold text-accent">
+          <p className="mt-6 animate-pop rounded-full bg-accent-soft px-5 py-3 text-[16px] font-bold text-accent [animation-delay:350ms]">
             못 넘기면 비용은 0원이에요.
           </p>
         </div>
@@ -86,11 +88,11 @@ export default function RegisterPage() {
         </Button>
       }
     >
-      <p className="rounded-2xl bg-mist px-4 py-3 text-[14px] leading-relaxed text-ink">
-        사장님 대신 상인회 간사님이나 잇자리 코디네이터가 입력해도 돼요.
+      <p className="animate-fade-up rounded-[18px] bg-brand/6 px-4 py-3 text-[14px] leading-relaxed text-ink">
+        사장님 대신 상인회 간사님이나 잇-자리 코디네이터가 입력해도 돼요.
       </p>
 
-      <div className="mt-6 space-y-7">
+      <div className="stagger mt-6 space-y-7">
         <Field label="업종">
           <ChoiceGroup
             name="업종"
@@ -107,7 +109,7 @@ export default function RegisterPage() {
 
         <div className="grid grid-cols-2 gap-3">
           <Field label="가게를 한 햇수">
-            <div className="flex h-14 items-center rounded-2xl border-2 border-line px-4 focus-within:border-brand">
+            <div className="flex h-14 items-center rounded-[18px] bg-white px-4 shadow-card ring-brand-light transition focus-within:ring-2">
               <input
                 type="number"
                 inputMode="numeric"
@@ -127,7 +129,7 @@ export default function RegisterPage() {
               value={form.area}
               onChange={(e) => set('area', e.target.value)}
               aria-label="위치"
-              className={`h-14 w-full rounded-2xl border-2 border-line bg-white px-3 text-[16px] outline-none focus:border-brand ${
+              className={`h-14 w-full rounded-[18px] bg-white px-3 text-[16px] shadow-card outline-none ring-brand-light transition focus:ring-2 ${
                 form.area ? 'text-ink' : 'text-sub/60'
               }`}
             >
@@ -194,7 +196,7 @@ export default function RegisterPage() {
         </Field>
 
         {/* 단계별 공개 안내 상자 (중요) */}
-        <section className="rounded-3xl border-2 border-brand p-5">
+        <section className="rounded-[26px] bg-white p-5 shadow-card ring-2 ring-brand/15">
           <h2 className="text-[16px] font-bold text-brand">가게 정보는 단계별로 보여 드려요</h2>
           <ol className="mt-3 space-y-3">
             <Disclosure n={1} who="처음에는" what="업종·햇수·매출 구간만 이름 없이 올라가요." />
@@ -209,7 +211,7 @@ export default function RegisterPage() {
 
 function Field({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
   return (
-    <div>
+    <div className="px-0.5">
       <p className="mb-2.5 text-[16px] font-bold text-brand">
         {label}
         {hint && <span className="ml-2 text-[13px] font-medium text-sub">{hint}</span>}
@@ -222,7 +224,7 @@ function Field({ label, hint, children }: { label: string; hint?: string; childr
 function Disclosure({ n, who, what }: { n: number; who: string; what: string }) {
   return (
     <li className="flex gap-3">
-      <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-brand text-[12px] font-bold text-white">
+      <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand-light to-brand text-[12px] font-bold text-white">
         {n}
       </span>
       <p className="text-[14px] leading-relaxed text-ink">
