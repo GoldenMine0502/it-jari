@@ -155,7 +155,7 @@ const RULES: Record<ConversationAction, Rule> = {
     from: ['contract'],
     to: 'done',
     text: (_w, price) =>
-      `이어받기가 성사됐어요! 양도대금 ${formatManwon(price ?? 0)}. 잇자리가 안착 6개월을 함께할게요.`,
+      `이어받기가 성사됐어요! 양도대금 ${formatManwon(price ?? 0)}. 잇-자리가 안착 6개월을 함께할게요.`,
   },
   cancel: {
     by: 'any',

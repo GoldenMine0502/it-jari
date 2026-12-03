@@ -321,7 +321,7 @@ class _ActionsState extends State<_Actions> {
         padding: const EdgeInsets.all(14),
         child: Text.rich(TextSpan(children: [
           const TextSpan(text: '이어받기가 성사됐어요.', style: TextStyle(color: C.accent, fontWeight: FontWeight.w700)),
-          if (mine != null) TextSpan(text: '\n${payerLabel[c.myRole]} 중개료 ${formatWon(mine.amountWon)} (양도대금의 ${mine.ratePercent.toStringAsFixed(0)}%) — 잇자리가 따로 안내해 드려요.'),
+          if (mine != null) TextSpan(text: '\n${payerLabel[c.myRole]} 중개료 ${formatWon(mine.amountWon)} (양도대금의 ${mine.ratePercent.toStringAsFixed(0)}%) — 잇-자리가 따로 안내해 드려요.'),
         ])),
       );
     }

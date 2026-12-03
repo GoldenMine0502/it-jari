@@ -140,7 +140,7 @@ export default function ChatRoomPage() {
       </div>
 
       {error && <div className="px-4 pb-2"><ErrorBox message={error} /></div>}
-      <div className="sticky bottom-0 z-20 border-t border-line bg-white px-3 pb-[max(12px,env(safe-area-inset-bottom))] pt-3">
+      <div className="glass sticky bottom-0 z-20 border-t border-black/5 px-3 pb-[max(12px,env(safe-area-inset-bottom))] pt-3">
         {closed ? (
           <p className="py-2 text-center text-[14px] text-sub">끝난 대화예요.</p>
         ) : (
@@ -153,7 +153,7 @@ export default function ChatRoomPage() {
               maxLength={2000}
               placeholder="메시지를 적어 주세요"
               aria-label="메시지"
-              className="max-h-32 min-h-11 flex-1 resize-none rounded-2xl border-2 border-line bg-white px-4 py-2.5 text-[16px] leading-snug outline-none focus:border-brand"
+              className="max-h-32 min-h-11 flex-1 resize-none rounded-[22px] bg-white px-4 py-2.5 text-[16px] leading-snug shadow-card outline-none ring-brand-light transition focus:ring-2"
               style={{ height: `${Math.min(128, 44 + (text.split('\n').length - 1) * 22)}px` }}
             />
             <button
@@ -161,7 +161,7 @@ export default function ChatRoomPage() {
               onClick={send}
               disabled={!text.trim() || sending}
               aria-label="보내기"
-              className="flex size-11 shrink-0 items-center justify-center rounded-full bg-accent text-white disabled:opacity-40"
+              className="press flex size-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-accent-light to-accent text-white shadow-glow disabled:opacity-40 disabled:shadow-none"
             >
               <SendIcon />
             </button>
@@ -174,8 +174,8 @@ export default function ChatRoomPage() {
 
 function RoomHeader({ title, sub, onBack, right }: { title: string; sub?: string; onBack: () => void; right?: React.ReactNode }) {
   return (
-    <header className="sticky top-0 z-20 flex h-14 items-center gap-1 border-b border-line/70 bg-white/95 px-2 backdrop-blur">
-      <button type="button" aria-label="뒤로" onClick={onBack} className="flex size-10 items-center justify-center rounded-full text-brand hover:bg-mist">
+    <header className="glass sticky top-0 z-20 flex h-14 items-center gap-1 border-b border-black/5 px-2 pt-[env(safe-area-inset-top)]">
+      <button type="button" aria-label="뒤로" onClick={onBack} className="press flex size-10 items-center justify-center rounded-full text-brand-light hover:bg-brand/6">
         <BackIcon />
       </button>
       <div className="min-w-0 flex-1">
@@ -251,7 +251,7 @@ function ActionPanel({ conv, onChanged }: { conv: ConversationDetail; onChanged:
         <b className="text-accent">이어받기가 성사됐어요.</b>
         {mine && (
           <span className="block">
-            {payerLabel[conv.myRole]} 중개료 <b>{formatWon(mine.amountWon)}</b> (양도대금의 {mine.ratePercent}%) — 잇자리가 따로 안내해 드려요.
+            {payerLabel[conv.myRole]} 중개료 <b>{formatWon(mine.amountWon)}</b> (양도대금의 {mine.ratePercent}%) — 잇-자리가 따로 안내해 드려요.
           </span>
         )}
       </div>
@@ -293,7 +293,7 @@ function ActionPanel({ conv, onChanged }: { conv: ConversationDetail; onChanged:
         </Button>
       )}
       {completing && (
-        <div className="rounded-2xl bg-mist p-3">
+        <div className="rounded-[18px] bg-mist p-3">
           <p className="mb-2 text-[14px] font-bold text-brand">최종 양도대금</p>
           <TextInput inputMode="numeric" suffix="만 원" value={price} onChange={(e) => setPrice(e.target.value)} placeholder="예: 2000" />
           {preview.length > 0 && (
@@ -320,7 +320,7 @@ function ActionPanel({ conv, onChanged }: { conv: ConversationDetail; onChanged:
       )}
 
       {confirmCancel ? (
-        <div className="flex items-center gap-2 rounded-2xl bg-[#fdecec] p-2 pl-3">
+        <div className="flex items-center gap-2 rounded-[18px] bg-[#fdecec] p-2 pl-3">
           <p className="flex-1 text-[13px] text-[#b42318]">정말 이 대화를 마칠까요? 상대에게도 알려져요.</p>
           <Button size="sm" variant="ghost" className="w-auto" onClick={() => setConfirmCancel(false)}>
             아니요

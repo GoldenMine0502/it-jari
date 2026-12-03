@@ -46,13 +46,13 @@ export default function ChatListPage() {
           )}
         </Empty>
       )}
-      <ul className="-mx-5 divide-y divide-line">
+      <ul className={`divide-y divide-line/80 overflow-hidden rounded-[22px] bg-white ${list.length ? 'shadow-card' : ''}`}>
         {list.map((c) => (
           <li key={c.id}>
-            <Link to={`/chats/${c.id}`} className="flex items-center gap-3 px-5 py-4 hover:bg-mist">
+            <Link to={`/chats/${c.id}`} className="flex items-center gap-3 px-4 py-3.5 transition-colors hover:bg-mist/60">
               <span
                 className={`flex size-11 shrink-0 items-center justify-center rounded-full text-[15px] font-bold ${
-                  c.stage === 'cancelled' ? 'bg-mist text-sub' : 'bg-brand text-white'
+                  c.stage === 'cancelled' ? 'bg-mist text-sub' : 'bg-gradient-to-br from-brand-light to-brand text-white'
                 }`}
               >
                 {c.counterpartName.slice(0, 1)}

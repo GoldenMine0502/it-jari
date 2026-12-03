@@ -109,8 +109,8 @@ export const StoreIcon = () => (
   </svg>
 );
 
-export const ShieldIcon = () => (
-  <svg {...tab} aria-hidden>
+export const ShieldIcon = ({ size = 24 }: { size?: number }) => (
+  <svg {...tab} width={size} height={size} aria-hidden>
     <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" />
     <path d="M9 12l2 2 4-4" />
   </svg>
@@ -133,5 +133,21 @@ export const MegaphoneIcon = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" {...base} aria-hidden>
     <path d="M3 11v2a1 1 0 001 1h2l5 4V6L6 10H4a1 1 0 00-1 1z" />
     <path d="M15 9a4 4 0 010 6M18 6a8 8 0 010 12" />
+  </svg>
+);
+
+export const PeopleIcon = ({ size = 20 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" {...base} aria-hidden>
+    <circle cx="9" cy="8" r="3.2" />
+    <path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6" />
+    <circle cx="17" cy="9" r="2.6" />
+    <path d="M16.5 14.2c2.6.3 4.5 2.6 4.5 5.8" />
+  </svg>
+);
+
+export const LeafIcon = ({ size = 20 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" {...base} aria-hidden>
+    <path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15" />
+    <path d="M5 19l7-7" />
   </svg>
 );

@@ -50,7 +50,7 @@ const stageDesc = {
   'disclosed': '사장님이 매출과 임대 조건을 보여 줬어요.',
   'trial': '사장님과 2주 동안 같이 일해 봐요.',
   'contract': '임대차 계약은 제휴 공인중개사가 진행해요.',
-  'done': '잇자리가 안착 6개월을 함께해요.',
+  'done': '잇-자리가 안착 6개월을 함께해요.',
   'cancelled': '이 대화는 끝났어요.',
 };
 const roleLabel = {'seeker': '청년', 'owner': '사장님', 'admin': '관리자'};

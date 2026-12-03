@@ -5,9 +5,9 @@ import { StatusMark } from '../../../components/Badges';
 
 export function Section({ title, extra, children }: { title: string; extra?: ReactNode; children: ReactNode }) {
   return (
-    <section className="rounded-3xl bg-white p-5">
+    <section className="rounded-[26px] bg-white p-5 shadow-card">
       <div className="mb-4 flex flex-wrap items-center gap-2">
-        <h2 className="text-[18px] font-bold text-brand">{title}</h2>
+        <h2 className="text-[18px] font-bold tracking-tight text-brand">{title}</h2>
         {extra}
       </div>
       {children}
@@ -17,7 +17,7 @@ export function Section({ title, extra, children }: { title: string; extra?: Rea
 
 export function Row({ label, status, children }: { label: string; status?: Status; children: ReactNode }) {
   return (
-    <div className="border-t border-line py-3 first:border-t-0 first:pt-0 last:pb-0">
+    <div className="border-t border-line/80 py-3 first:border-t-0 first:pt-0 last:pb-0">
       <div className="flex items-center justify-between gap-2">
         <p className="text-[13px] font-semibold text-sub">{label}</p>
         {status && <StatusMark status={status} />}

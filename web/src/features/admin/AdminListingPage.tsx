@@ -56,7 +56,7 @@ export default function AdminListingPage() {
 
   return (
     <Screen title={`#${l.id} ${l.alias}`} back="/admin?tab=listings" tone="mist">
-      <section className="rounded-2xl bg-white p-4">
+      <section className="rounded-[22px] bg-white shadow-card p-4">
         <div className="flex items-center justify-between">
           <span className={`rounded-full px-2.5 py-1 text-[12px] font-bold ${listingStatusMeta[l.status].tone}`}>{listingStatusMeta[l.status].label}</span>
           <Link to={`/shops/${l.id}`} className="text-[13px] font-semibold text-brand underline">
@@ -108,7 +108,7 @@ function ReviewBox({ l, onDone }: { l: AdminListing; onDone: () => void }) {
   };
   if (l.status === 'closed') return null;
   return (
-    <section className="mt-3 rounded-2xl bg-white p-4">
+    <section className="mt-3 rounded-[22px] bg-white shadow-card p-4">
       <h2 className="text-[15px] font-bold text-brand">심사</h2>
       <p className="mt-1 text-[13px] text-sub">찾아뵙고 확인한 뒤 승인해 주세요. 반려·내리기는 이유가 사장님께 보여요.</p>
       <div className="mt-3">
@@ -179,7 +179,7 @@ function VerificationBox({ l, onDone }: { l: AdminListing; onDone: () => void })
   );
 
   return (
-    <section className="mt-3 rounded-2xl bg-white p-4">
+    <section className="mt-3 rounded-[22px] bg-white shadow-card p-4">
       <h2 className="text-[15px] font-bold text-brand">확인 표시</h2>
       <p className="mt-1 text-[13px] text-sub">자료로 확인한 항목은 '확인함'으로. 사장님이 고치면 그 항목만 '사장님 말씀'으로 돌아가요.</p>
       <ul className="mt-3 space-y-3">

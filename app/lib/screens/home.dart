@@ -45,8 +45,18 @@ class HomeScreen extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 8),
-                  const Text(
-                    '잇자리',
+                  // 서비스 이름 "잇-자리" — 가운데 줄표(이어 주는 선)만 주황
+                  const Text.rich(
+                    TextSpan(
+                      children: [
+                        TextSpan(text: '잇'),
+                        TextSpan(
+                          text: '-',
+                          style: TextStyle(color: C.accent),
+                        ),
+                        TextSpan(text: '자리'),
+                      ],
+                    ),
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 44,

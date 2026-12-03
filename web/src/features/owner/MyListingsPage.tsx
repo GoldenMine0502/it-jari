@@ -71,7 +71,7 @@ function ListingCard({ l, onChanged }: { l: MyListing; onChanged: () => void }) 
   const featuredUntil = l.featuredUntil && new Date(l.featuredUntil) > new Date() ? new Date(l.featuredUntil) : null;
 
   return (
-    <div className="rounded-3xl bg-white p-5">
+    <div className="rounded-[26px] bg-white p-5 shadow-card">
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <Link to={`/shops/${l.id}`} className="text-[19px] font-bold text-brand hover:underline">
@@ -85,15 +85,15 @@ function ListingCard({ l, onChanged }: { l: MyListing; onChanged: () => void }) 
       </div>
 
       {l.status === 'pending' && (
-        <p className="mt-3 rounded-2xl bg-mist px-4 py-3 text-[14px] text-ink">코디네이터가 찾아뵙고 확인한 뒤 목록에 올려 드려요.</p>
+        <p className="mt-3 rounded-[16px] bg-mist px-4 py-3 text-[14px] text-ink">코디네이터가 찾아뵙고 확인한 뒤 목록에 올려 드려요.</p>
       )}
       {l.status === 'rejected' && l.rejectReason && (
-        <p className="mt-3 rounded-2xl bg-[#fdecec] px-4 py-3 text-[14px] text-[#b42318]">
+        <p className="mt-3 rounded-[16px] bg-[#fdecec] px-4 py-3 text-[14px] text-[#b42318]">
           <b>고쳐 주세요:</b> {l.rejectReason}
         </p>
       )}
       {l.status === 'paused' && l.rejectReason && (
-        <p className="mt-3 rounded-2xl bg-mist px-4 py-3 text-[14px] text-ink">관리자가 잠시 내렸어요: {l.rejectReason}</p>
+        <p className="mt-3 rounded-[16px] bg-mist px-4 py-3 text-[14px] text-ink">관리자가 잠시 내렸어요: {l.rejectReason}</p>
       )}
 
       <dl className="mt-4 grid grid-cols-3 gap-2 text-center">
@@ -154,7 +154,7 @@ function ListingCard({ l, onChanged }: { l: MyListing; onChanged: () => void }) 
 
 function Stat({ label, value }: { label: string; value: number | string }) {
   return (
-    <div className="rounded-xl bg-mist px-2 py-2">
+    <div className="rounded-[14px] bg-mist px-2 py-2">
       <dt className="text-[11px] text-sub">{label}</dt>
       <dd className="mt-0.5 text-[15px] font-bold text-brand">{value}</dd>
     </div>

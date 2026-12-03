@@ -46,7 +46,7 @@ test.afterAll(() => {
 test('비로그인: 홈 → 가게 목록 → 리포트 (매출은 잠김, 숫자 없음)', async ({ browser }) => {
   const { ctx, page } = await newUser(browser);
   await page.goto('');
-  await expect(page.getByRole('heading', { name: '잇자리' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '잇-자리' })).toBeVisible();
   await noHorizontalScroll(page);
 
   await page.getByRole('button', { name: '가게를 이어받고 싶어요' }).click();

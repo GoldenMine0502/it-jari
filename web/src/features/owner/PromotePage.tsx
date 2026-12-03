@@ -64,7 +64,7 @@ export default function PromotePage() {
         )
       }
     >
-      <div className="rounded-3xl bg-brand p-5 text-white">
+      <div className="rounded-[26px] bg-gradient-to-br from-brand-light via-brand to-brand-dark p-5 text-white shadow-lift">
         <p className="text-[13px] font-semibold text-white/70">가게 찾기 목록 맨 위에</p>
         <p className="mt-1 text-[21px] font-extrabold leading-snug">더 많은 청년에게 먼저 보여요</p>
         <p className="mt-2 text-[14px] leading-relaxed text-white/80">
@@ -73,11 +73,11 @@ export default function PromotePage() {
       </div>
 
       {requested || pending ? (
-        <section className="mt-5 rounded-3xl border-2 border-accent p-5">
+        <section className="mt-5 rounded-[26px] bg-white p-5 shadow-card ring-2 ring-accent/40">
           <h2 className="text-[17px] font-bold text-accent">신청을 받았어요</h2>
           <p className="mt-2 text-[15px] leading-relaxed text-ink">아래 계좌로 입금해 주시면, 확인한 때부터 노출이 시작돼요.</p>
-          <p className="mt-3 rounded-2xl bg-mist px-4 py-3 text-[15px] font-semibold text-brand">
-            {requested?.bankInfo ?? data?.bankInfo ?? '입금 계좌는 잇자리가 문자로 따로 안내해 드려요.'}
+          <p className="mt-3 rounded-[16px] bg-mist px-4 py-3 text-[15px] font-semibold text-brand">
+            {requested?.bankInfo ?? data?.bankInfo ?? '입금 계좌는 잇-자리가 문자로 따로 안내해 드려요.'}
           </p>
           {requested && <p className="mt-2 text-[14px] text-sub">입금할 금액 {formatWon(requested.amountWon)}</p>}
         </section>

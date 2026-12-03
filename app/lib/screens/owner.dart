@@ -502,7 +502,7 @@ class _PromoteScreenState extends State<PromoteScreen> {
                 width: double.infinity,
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(color: C.mist, borderRadius: BorderRadius.circular(16)),
-                child: Text(bankInfo ?? '입금 계좌는 잇자리가 문자로 따로 안내해 드려요.', style: const TextStyle(fontWeight: FontWeight.w600, color: C.brand)),
+                child: Text(bankInfo ?? '입금 계좌는 잇-자리가 문자로 따로 안내해 드려요.', style: const TextStyle(fontWeight: FontWeight.w600, color: C.brand)),
               ),
               if (requestedWon != null) Padding(padding: const EdgeInsets.only(top: 8), child: Text('입금할 금액 ${formatWon(requestedWon!)}', style: const TextStyle(color: C.sub))),
             ]),

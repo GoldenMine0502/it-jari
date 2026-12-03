@@ -6,26 +6,164 @@
 @theme {
   --color-brand: #123d2c; /* 주 색 — 짙은 초록 */
   --color-brand-dark: #0b2a1e;
+  --color-brand-light: #1f6b4c;
   --color-accent: #f36a3d; /* 강조 — "누를 것"과 차별점에만 */
+  --color-accent-light: #ff8a5c;
   --color-accent-soft: #fdebe4;
   --color-ink: #3d5247; /* 본문 글자 */
   --color-sub: #6b7c73; /* 보조 글자 */
-  --color-mist: #f1f5f2; /* 옅은 배경 */
+  --color-mist: #f1f5f2; /* 옅은 배경 (아이폰 '그룹' 배경처럼) */
   --color-line: #dfe7e2;
 
   --font-sans: 'Pretendard Variable', Pretendard, 'Noto Sans KR', -apple-system, BlinkMacSystemFont,
     system-ui, sans-serif;
+
+  /* 아이폰 느낌의 부드러운 그림자 */
+  --shadow-card: 0 1px 2px rgb(18 61 44 / 0.04), 0 6px 20px -6px rgb(18 61 44 / 0.12);
+  --shadow-lift: 0 2px 4px rgb(18 61 44 / 0.05), 0 16px 36px -12px rgb(18 61 44 / 0.22);
+  --shadow-glow: 0 10px 24px -8px rgb(243 106 61 / 0.55);
+
+  /* 튕기듯 멈추는 곡선 (iOS 스프링 흉내) */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --animate-page-in: page-in 0.45s var(--ease-ios) both;
+  --animate-fade-up: fade-up 0.55s var(--ease-ios) both;
+  --animate-pop: pop 0.45s var(--ease-spring) both;
+  --animate-float: float 9s ease-in-out infinite;
+  --animate-float-slow: float 13s ease-in-out infinite reverse;
+  --animate-pulse-ring: pulse-ring 1.8s ease-out infinite;
+  --animate-wiggle: wiggle 2.6s ease-in-out infinite;
+  --animate-shimmer: shimmer 2.4s linear infinite;
+
+  @keyframes page-in {
+    from {
+      opacity: 0;
+      transform: translateX(18px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes pop {
+    0% {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translate(0, 0) scale(1);
+    }
+    50% {
+      transform: translate(-14px, 18px) scale(1.08);
+    }
+  }
+  @keyframes pulse-ring {
+    0% {
+      box-shadow: 0 0 0 0 rgb(243 106 61 / 0.45);
+    }
+    100% {
+      box-shadow: 0 0 0 14px rgb(243 106 61 / 0);
+    }
+  }
+  @keyframes wiggle {
+    0%,
+    80%,
+    100% {
+      transform: rotate(0);
+    }
+    84% {
+      transform: rotate(-12deg);
+    }
+    88% {
+      transform: rotate(10deg);
+    }
+    92% {
+      transform: rotate(-6deg);
+    }
+    96% {
+      transform: rotate(3deg);
+    }
+  }
+  @keyframes shimmer {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(100%);
+    }
+  }
 }
 
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
     word-break: keep-all; /* 한글이 단어 중간에서 끊기지 않게 */
   }
   body {
-    @apply bg-brand font-sans text-ink antialiased;
+    @apply bg-brand-dark font-sans text-ink antialiased;
   }
   button {
     cursor: pointer;
+  }
+}
+
+/* 누르면 살짝 눌리고 튕기며 돌아와요 */
+@utility press {
+  transition:
+    transform 0.35s var(--ease-spring),
+    box-shadow 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    filter 0.2s ease;
+  &:active:not(:disabled) {
+    transform: scale(0.97);
+    transition-duration: 0.08s;
+  }
+}
+
+/* 위·아래 막대용 반투명 유리 */
+@utility glass {
+  background-color: rgb(255 255 255 / 0.72);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+}
+
+/* 자식들이 차례로 떠오르게: 각 자식에 style={{'--i': n}} */
+@utility stagger {
+  & > * {
+    animation: var(--animate-fade-up);
+    animation-delay: calc(var(--i, 0) * 70ms + 60ms);
+  }
+}
+
+/* 움직임 줄이기 설정을 켠 사람에게는 애니메이션을 꺼요 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
   }
 }

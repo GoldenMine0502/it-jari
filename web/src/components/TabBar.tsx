@@ -6,7 +6,7 @@ import { ChatIcon, HomeIcon, SearchIcon, ShieldIcon, StoreIcon, UserIcon } from 
 interface Item {
   to: string;
   label: string;
-  Icon: () => React.JSX.Element;
+  Icon: React.ComponentType;
   badge?: number;
 }
 
@@ -25,14 +25,14 @@ export default function TabBar() {
   }
 
   return (
-    <nav className="sticky bottom-0 z-30 grid border-t border-line bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur" style={{ gridTemplateColumns: `repeat(${items.length}, 1fr)` }}>
+    <nav className="glass sticky bottom-0 z-30 grid border-t border-black/5 pb-[env(safe-area-inset-bottom)]" style={{ gridTemplateColumns: `repeat(${items.length}, 1fr)` }}>
       {items.map(({ to, label, Icon, badge }) => (
         <NavLink
           key={to}
           to={to}
           end={to === '/'}
           className={({ isActive }) =>
-            `relative flex flex-col items-center gap-0.5 py-2 text-[11px] font-semibold ${isActive ? 'text-brand' : 'text-sub/70'}`
+            `press relative flex flex-col items-center gap-0.5 py-2 text-[11px] font-semibold ${isActive ? 'text-brand' : 'text-sub/70'}`
           }
         >
           <Icon />

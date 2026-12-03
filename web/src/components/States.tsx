@@ -12,7 +12,7 @@ export function Loading({ label = '불러오는 중…' }: { label?: string }) {
 
 export function ErrorBox({ message, onRetry }: { message: string; onRetry?: () => void }) {
   return (
-    <div className="rounded-2xl bg-[#fdecec] px-4 py-3 text-[14px] text-[#b42318]" role="alert">
+    <div className="rounded-[18px] bg-[#fdecec] px-4 py-3 text-[14px] text-[#b42318]" role="alert">
       {message}
       {onRetry && (
         <button type="button" onClick={onRetry} className="ml-2 font-bold underline">

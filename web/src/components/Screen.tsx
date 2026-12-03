@@ -1,4 +1,4 @@
-// 모든 화면의 공통 뼈대: 위쪽 막대 + 본문 + (아래 버튼 영역 | 탭 막대)
+// 모든 화면의 공통 뼈대: 위쪽 막대(유리) + 본문 + (아래 버튼 막대(유리) | 탭 막대)
 import type { ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { BackIcon } from './icons';
@@ -15,34 +15,36 @@ interface Props {
   footer?: boolean;
 }
 
-export default function Screen({ title, back, right, children, bottom, tabs, tone = 'white', footer = true }: Props) {
+export default function Screen({ title, back, right, children, bottom, tabs, tone = 'mist', footer = true }: Props) {
   const navigate = useNavigate();
 
   return (
     <div className={`flex flex-1 flex-col ${tone === 'mist' ? 'bg-mist' : 'bg-white'}`}>
       {(title || back) && (
-        <header className="sticky top-0 z-20 flex h-14 items-center gap-1 border-b border-line/70 bg-white/95 px-2 backdrop-blur">
-          {back && (
-            <button
-              type="button"
-              aria-label="뒤로"
-              onClick={() => (typeof back === 'string' ? navigate(back) : navigate(-1))}
-              className="flex size-10 items-center justify-center rounded-full text-brand hover:bg-mist"
-            >
-              <BackIcon />
-            </button>
-          )}
-          <h1 className={`flex-1 truncate text-[17px] font-bold text-brand ${back ? '' : 'pl-3'}`}>{title}</h1>
-          {right && <div className="pr-2">{right}</div>}
+        <header className="glass sticky top-0 z-20 border-b border-black/5 pt-[env(safe-area-inset-top)]">
+          <div className={`relative flex h-12 items-center justify-center ${right ? 'px-20' : 'px-12'}`}>
+            {back && (
+              <button
+                type="button"
+                aria-label="뒤로"
+                onClick={() => (typeof back === 'string' ? navigate(back) : navigate(-1))}
+                className="press absolute left-1.5 flex size-10 items-center justify-center rounded-full text-brand-light hover:bg-brand/6"
+              >
+                <BackIcon />
+              </button>
+            )}
+            <h1 className="truncate text-[17px] font-semibold tracking-tight text-brand">{title}</h1>
+            {right && <div className="absolute right-2">{right}</div>}
+          </div>
         </header>
       )}
 
-      <main className="flex-1 px-5 pb-6 pt-5">{children}</main>
+      <main className="flex-1 px-4 pb-6 pt-5">{children}</main>
 
       {footer && <Footer />}
 
       {bottom && (
-        <div className="sticky bottom-0 z-20 border-t border-line/70 bg-white/95 px-5 pb-[max(20px,env(safe-area-inset-bottom))] pt-3 backdrop-blur">
+        <div className="glass sticky bottom-0 z-20 border-t border-black/5 px-4 pb-[max(16px,env(safe-area-inset-bottom))] pt-3">
           {bottom}
         </div>
       )}

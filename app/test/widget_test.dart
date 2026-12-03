@@ -60,7 +60,7 @@ void main() {
     await tester.pumpWidget(ItjariApp(session: session));
     await tester.pumpAndSettle();
 
-    expect(find.text('잇자리'), findsOneWidget);
+    expect(find.text('잇-자리'), findsOneWidget);
     expect(find.text('가게를 이어받고 싶어요'), findsOneWidget);
 
     await tester.tap(find.text('가게를 이어받고 싶어요'));

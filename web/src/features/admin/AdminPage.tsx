@@ -46,7 +46,7 @@ export default function AdminPage() {
 
   return (
     <Screen title="관리자" tabs tone="mist">
-      <div className="-mx-5 -mt-5 mb-5 flex gap-1 overflow-x-auto border-b border-line bg-white px-3">
+      <div className="-mx-4 -mt-5 mb-5 flex gap-1 overflow-x-auto border-b border-black/5 bg-white px-3">
         {TABS.map(([k, label]) => (
           <button
             key={k}
@@ -131,7 +131,7 @@ function ListingsTab() {
       <ul className="space-y-2">
         {data?.listings.map((l) => (
           <li key={l.id}>
-            <Link to={`/admin/listings/${l.id}`} className="block rounded-2xl bg-white p-4 hover:ring-2 hover:ring-brand/20">
+            <Link to={`/admin/listings/${l.id}`} className="block rounded-[22px] bg-white shadow-card p-4 hover:ring-2 hover:ring-brand/20">
               <div className="flex items-center justify-between gap-2">
                 <p className="truncate text-[16px] font-bold text-brand">
                   #{l.id} {l.alias}
@@ -192,7 +192,7 @@ function AdRow({ o, onChanged }: { o: AdOrder; onChanged: () => void }) {
     }
   };
   return (
-    <li className="rounded-2xl bg-white p-4">
+    <li className="rounded-[22px] bg-white shadow-card p-4">
       <div className="flex items-center justify-between gap-2">
         <Link to={`/admin/listings/${o.listingId}`} className="truncate text-[15px] font-bold text-brand underline-offset-2 hover:underline">
           {o.listingAlias}
@@ -259,7 +259,7 @@ function FeeRow({ f, onChanged }: { f: FeeRecord; onChanged: () => void }) {
   };
   const open = f.status === 'pending' || f.status === 'invoiced';
   return (
-    <li className="rounded-2xl bg-white p-4">
+    <li className="rounded-[22px] bg-white shadow-card p-4">
       <div className="flex items-center justify-between gap-2">
         <p className="truncate text-[15px] font-bold text-brand">
           {f.listingAlias} · {payerLabel[f.payer]}
@@ -316,7 +316,7 @@ function UsersTab() {
       <p className="mb-3 text-[12px] text-sub">관리자 권한은 서버에서 ./deploy/scripts/admin.sh prod grant &lt;이메일&gt; 로 줘요.</p>
       {loading && !data && <Loading />}
       {error && <ErrorBox message={error} onRetry={reload} />}
-      <ul className="divide-y divide-line rounded-2xl bg-white">
+      <ul className="divide-y divide-line/80 overflow-hidden rounded-[22px] bg-white shadow-card">
         {data?.users.map((u) => (
           <li key={u.id} className="px-4 py-3">
             <p className="text-[15px] font-bold text-brand">
@@ -337,7 +337,7 @@ function UsersTab() {
 
 function Kpi({ label, value, to, accent }: { label: string; value: number; to: string; accent: boolean }) {
   return (
-    <Link to={to} className={`rounded-2xl p-3 ${accent ? 'bg-accent text-white' : 'bg-white text-brand'}`}>
+    <Link to={to} className={`press rounded-[18px] p-3 shadow-card ${accent ? 'bg-gradient-to-br from-accent-light to-accent text-white' : 'bg-white text-brand'}`}>
       <p className="text-[24px] font-extrabold leading-none">{value}</p>
       <p className={`mt-1.5 text-[12px] leading-tight ${accent ? 'text-white/90' : 'text-sub'}`}>{label}</p>
     </Link>
@@ -346,7 +346,7 @@ function Kpi({ label, value, to, accent }: { label: string; value: number; to: s
 
 function Card({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-2xl bg-white p-4">
+    <section className="rounded-[22px] bg-white shadow-card p-4">
       <h2 className="mb-2 text-[15px] font-bold text-brand">{title}</h2>
       <dl className="space-y-1.5">{children}</dl>
     </section>

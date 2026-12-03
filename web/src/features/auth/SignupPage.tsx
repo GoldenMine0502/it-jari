@@ -89,7 +89,7 @@ export default function SignupPage() {
           <TextInput aria-label="휴대폰 번호" type="tel" inputMode="tel" autoComplete="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="010-0000-0000" />
         </Field>
 
-        <div className="rounded-2xl border-2 border-line p-4">
+        <div className="rounded-[22px] bg-white p-4 shadow-card">
           <Checkbox checked={agreeTerms && agreePrivacy} onChange={(v) => { setAgreeTerms(v); setAgreePrivacy(v); }}>
             <b className="font-bold text-brand">모두 동의</b>
           </Checkbox>

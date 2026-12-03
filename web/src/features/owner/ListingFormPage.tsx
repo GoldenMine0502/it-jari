@@ -196,14 +196,16 @@ export default function ListingFormPage() {
         }
       >
         <div className="flex flex-col items-center pt-14 text-center">
-          <span className="flex size-16 items-center justify-center rounded-full bg-brand text-white">
-            <CheckIcon size={30} />
+          <span className="flex size-20 animate-pop items-center justify-center rounded-full bg-gradient-to-br from-brand-light to-brand text-white shadow-lift">
+            <span className="flex size-full animate-pulse-ring items-center justify-center rounded-full">
+              <CheckIcon size={34} />
+            </span>
           </span>
-          <h2 className="mt-6 text-[24px] font-extrabold text-brand">{editing ? '고친 내용을 저장했어요.' : '등록 신청을 받았어요.'}</h2>
+          <h2 className="mt-6 animate-fade-up text-[24px] font-extrabold text-brand [animation-delay:150ms]">{editing ? '고친 내용을 저장했어요.' : '등록 신청을 받았어요.'}</h2>
           <p className="mt-3 text-[16px] leading-relaxed text-ink">
             {done === 'pending' ? '코디네이터가 찾아뵙고 확인한 뒤 목록에 올려 드려요.' : '바뀐 내용이 바로 보여요.'}
           </p>
-          <p className="mt-6 rounded-2xl bg-accent-soft px-5 py-3 text-[16px] font-bold text-accent">못 넘기면 비용은 0원이에요.</p>
+          <p className="mt-6 animate-pop rounded-full bg-accent-soft px-5 py-3 text-[16px] font-bold text-accent [animation-delay:350ms]">못 넘기면 비용은 0원이에요.</p>
         </div>
       </Screen>
     );
@@ -224,7 +226,7 @@ export default function ListingFormPage() {
         </>
       }
     >
-      <p className="rounded-2xl bg-mist px-4 py-3 text-[14px] leading-relaxed text-ink">
+      <p className="animate-fade-up rounded-[18px] bg-brand/6 px-4 py-3 text-[14px] leading-relaxed text-ink">
         사장님 대신 상인회 간사님이나 가족이 입력해도 돼요. 실제 상호·전화번호는 적지 마세요.
       </p>
 
@@ -348,7 +350,7 @@ export default function ListingFormPage() {
           <TextInput maxLength={300} value={form.landlordNote} onChange={(e) => set('landlordNote', e.target.value)} placeholder="같은 조건으로 새 임차인과 계약할 생각이 있대요." />
         </Field>
 
-        <section className="rounded-3xl border-2 border-brand p-5">
+        <section className="rounded-[26px] bg-white p-5 shadow-card ring-2 ring-brand/15">
           <h3 className="text-[16px] font-bold text-brand">가게 정보는 단계별로 보여 드려요</h3>
           <ol className="mt-3 space-y-3 text-[14px] leading-relaxed text-ink">
             <li><b className="text-brand">1. 처음에는</b> 업종·햇수·매출 구간만 이름 없이 올라가요.</li>

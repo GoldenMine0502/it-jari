@@ -15,6 +15,7 @@ import LegendSection from './sections/LegendSection';
 import MoneySection from './sections/MoneySection';
 import PlaceSection from './sections/PlaceSection';
 import SummarySection from './sections/SummarySection';
+import { nth } from '../../lib/stagger';
 
 export default function ReportPage() {
   const { id } = useParams();
@@ -84,7 +85,7 @@ export default function ReportPage() {
   return (
     <Screen title={l.alias} back tone="mist" bottom={bottom || undefined}>
       {v.isOwner && (
-        <p className="-mx-5 -mt-5 mb-5 flex items-center justify-between bg-accent-soft px-5 py-3 text-[14px] font-semibold text-accent">
+        <p className="-mx-4 -mt-5 mb-5 flex items-center justify-between bg-accent-soft px-4 py-3 text-[14px] font-semibold text-accent">
           내 가게예요 — 청년에게는 매출·임대 조건이 '정보 공개' 전까지 가려져 보여요.
           <span className={`ml-2 shrink-0 rounded-full px-2 py-0.5 text-[11px] ${listingStatusMeta[l.status].tone}`}>
             {listingStatusMeta[l.status].label}
@@ -92,12 +93,20 @@ export default function ReportPage() {
         </p>
       )}
       {actionError && <div className="mb-3"><ErrorBox message={actionError} /></div>}
-      <div className="space-y-3">
+      <div className="stagger space-y-3.5 [&>*:first-child]:animate-none">
         <SummarySection listing={l} />
-        <PlaceSection listing={l} />
-        <AssetsSection listing={l} />
-        <MoneySection listing={l} loggedIn={!!user} onInquire={inquire} />
-        <LegendSection />
+        <div style={nth(1)}>
+          <PlaceSection listing={l} />
+        </div>
+        <div style={nth(2)}>
+          <AssetsSection listing={l} />
+        </div>
+        <div style={nth(3)}>
+          <MoneySection listing={l} loggedIn={!!user} onInquire={inquire} />
+        </div>
+        <div style={nth(4)}>
+          <LegendSection />
+        </div>
       </div>
       {user?.role === 'owner' && !v.isOwner && (
         <p className="mt-4 text-center text-[13px] text-sub">

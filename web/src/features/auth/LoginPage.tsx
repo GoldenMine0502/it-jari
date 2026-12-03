@@ -50,7 +50,7 @@ export default function LoginPage() {
           로그인
         </Button>
       </form>
-      <div className="mt-8 rounded-2xl bg-mist p-4 text-center text-[14px] text-ink">
+      <div className="mt-8 rounded-[22px] bg-white p-4 text-center text-[14px] text-ink shadow-card">
         아직 회원이 아니에요?
         <div className="mt-3 grid grid-cols-2 gap-2">
           <Link to={`/signup?role=seeker${next ? `&next=${encodeURIComponent(next)}` : ''}`} className="rounded-xl bg-white py-2.5 font-bold text-brand">

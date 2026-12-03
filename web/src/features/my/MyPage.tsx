@@ -24,14 +24,14 @@ export default function MyPage() {
 
   return (
     <Screen title="내 정보" tabs>
-      <section className="rounded-3xl bg-brand p-5 text-white">
+      <section className="rounded-[26px] bg-gradient-to-br from-brand-light via-brand to-brand-dark p-5 text-white shadow-lift">
         <p className="text-[13px] text-white/70">{roleLabel[user.role]}</p>
         <p className="mt-1 text-[22px] font-extrabold">{user.name}</p>
         <p className="mt-1 text-[14px] text-white/80">{user.email}</p>
         {user.phone && <p className="text-[14px] text-white/80">{user.phone.replace(/(\d{3})(\d{3,4})(\d{4})/, '$1-$2-$3')}</p>}
       </section>
 
-      <ul className="mt-5 divide-y divide-line rounded-2xl border border-line">
+      <ul className="mt-5 divide-y divide-line/80 overflow-hidden rounded-[22px] bg-white shadow-card">
         {links.map((l) => (
           <li key={l.to}>
             <Link to={l.to} className="flex items-center justify-between px-4 py-3.5 text-[15px] font-semibold text-ink hover:bg-mist">
@@ -170,7 +170,7 @@ function DeleteForm() {
     }
   };
   return (
-    <div className="space-y-3 rounded-2xl border-2 border-[#fda29b] p-4">
+    <div className="space-y-3 rounded-[18px] bg-white p-4 ring-2 ring-[#fda29b]">
       <p className="text-[14px] leading-relaxed text-ink">
         탈퇴하면 이름·연락처가 지워지고 다시 로그인할 수 없어요. 올린 가게는 내려가고, 진행 중인 대화는 마무리돼요. 정산이 필요한 거래 기록은 법에 따라 보관돼요.
       </p>

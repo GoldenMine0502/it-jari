@@ -23,7 +23,7 @@ class ItjariApp extends StatelessWidget {
     return ChangeNotifierProvider.value(
       value: session,
       child: MaterialApp(
-        title: '잇자리',
+        title: '잇-자리',
         debugShowCheckedModeBanner: false,
         theme: buildTheme(),
         locale: const Locale('ko', 'KR'),

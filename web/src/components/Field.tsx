@@ -3,7 +3,7 @@ import type { InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTML
 
 export function Field({ label, hint, error, children }: { label: string; hint?: string; error?: string | null; children: ReactNode }) {
   return (
-    <div>
+    <div className="px-0.5">
       <p className="mb-2 text-[15px] font-bold text-brand">
         {label}
         {hint && <span className="ml-2 text-[12px] font-medium text-sub">{hint}</span>}
@@ -14,12 +14,13 @@ export function Field({ label, hint, error, children }: { label: string; hint?: 
   );
 }
 
-const box = 'w-full rounded-2xl border-2 border-line bg-white px-4 text-[16px] text-ink outline-none placeholder:text-sub/60 focus:border-brand';
+const box =
+  'w-full rounded-[18px] bg-white px-4 text-[16px] text-ink shadow-card outline-none ring-brand-light transition placeholder:text-sub/60 focus:ring-2';
 
 export function TextInput({ suffix, className = '', ...rest }: InputHTMLAttributes<HTMLInputElement> & { suffix?: string }) {
   if (suffix) {
     return (
-      <div className={`flex h-13 items-center rounded-2xl border-2 border-line bg-white px-4 focus-within:border-brand ${className}`}>
+      <div className={`flex h-13 items-center rounded-[18px] bg-white px-4 shadow-card ring-brand-light transition focus-within:ring-2 ${className}`}>
         <input className="h-full w-full min-w-0 bg-transparent text-[16px] text-ink outline-none placeholder:text-sub/60" {...rest} />
         <span className="shrink-0 pl-2 text-[15px] text-sub">{suffix}</span>
       </div>
