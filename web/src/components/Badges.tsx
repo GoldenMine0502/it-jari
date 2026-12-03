@@ -1,6 +1,6 @@
 // 작은 표시들: 잇는 방식 배지, 확인 표시(✅/💬/❔)
 import { modeLabel, statusMeta } from '../data/labels';
-import type { Mode, Status } from '../data/types';
+import type { Mode, Status } from '@shared/domain';
 import { StatedIcon, UnknownIcon, VerifiedIcon } from './icons';
 
 const statusIcon: Record<Status, () => React.JSX.Element> = {

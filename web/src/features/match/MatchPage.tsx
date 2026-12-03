@@ -1,94 +1,90 @@
-// 6.1 내 조건 입력 — 질문 네 개, 모두 눌러서 골라요.
-import { useState } from 'react';
+// 내 조건 입력 — 질문 네 개, 모두 눌러서 골라요. 로그인한 청년이면 계정에도 저장돼요.
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { BUDGETS, RESIDENCES, WANT_CATEGORIES, type Preferences } from '@shared/domain';
 import Button from '../../components/Button';
 import ChoiceGroup from '../../components/ChoiceGroup';
 import Screen from '../../components/Screen';
-import {
-  loadPreferences,
-  savePreferences,
-  type Budget,
-  type Preferences,
-  type Residence,
-  type WantCategory,
-  type WantMode,
-} from '../../lib/preferences';
+import { ErrorBox } from '../../components/States';
+import { budgetLabel, modeOptions, residenceLabel, wantCategoryLabel } from '../../data/labels';
+import { errorMessage } from '../../lib/api';
+import { useAuth } from '../../lib/auth';
+import { loadPreferences, savePreferences } from '../../lib/preferences';
 import { track } from '../../lib/track';
 
-const categoryOptions: { value: WantCategory; label: string }[] = [
-  { value: 'food', label: '음식' },
-  { value: 'cafe', label: '카페·디저트' },
-  { value: 'retail', label: '판매' },
-  { value: 'stay', label: '숙박·체험' },
-  { value: 'undecided', label: '아직 못 정했어요' },
-];
-
-const modeOptions: { value: WantMode; label: string; hint: string }[] = [
-  { value: 'keep', label: '그대로 잇기', hint: '파는 것, 이름, 단골까지 그대로 받아요' },
-  { value: 'change', label: '바꿔 잇기', hint: '자리와 단골은 받고, 파는 것은 바꿔요' },
-  { value: 'placeOnly', label: '자리만 잇기', hint: '자리와 설비만 받고 새로 시작해요' },
-  { value: 'unsure', label: '잘 모르겠어요', hint: '가게를 보고 같이 정해요' },
-];
-
-const budgetOptions: { value: Budget; label: string }[] = [
-  { value: 'low', label: '1,000만 원 이하' },
-  { value: 'mid', label: '1,000만~3,000만 원' },
-  { value: 'high', label: '3,000만 원 이상' },
-];
-
-const residenceOptions: { value: Residence; label: string }[] = [
-  { value: 'living', label: '살고 있어요' },
-  { value: 'moving', label: '이사할 생각이에요' },
-  { value: 'commuting', label: '오가면서 할 생각이에요' },
-];
-
 type Draft = { [K in keyof Preferences]: Preferences[K] | null };
+const empty: Draft = { category: null, mode: null, budget: null, residence: null };
 
 export default function MatchPage() {
   const navigate = useNavigate();
-  const [draft, setDraft] = useState<Draft>(
-    () => loadPreferences() ?? { category: null, mode: null, budget: null, residence: null },
-  );
-  const set = <K extends keyof Draft>(k: K) => (v: Preferences[K]) => setDraft((d) => ({ ...d, [k]: v }));
+  const { user } = useAuth();
+  const isSeeker = user?.role === 'seeker';
+  const [draft, setDraft] = useState<Draft>(empty);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
+  useEffect(() => {
+    loadPreferences(isSeeker).then((p) => p && setDraft(p));
+  }, [isSeeker]);
+
+  const set = <K extends keyof Draft>(k: K) => (v: Preferences[K]) => setDraft((d) => ({ ...d, [k]: v }));
   const answered = Object.values(draft).filter(Boolean).length;
   const ready = answered === 4;
 
-  const submit = () => {
+  const submit = async () => {
     if (!ready) return;
-    const prefs = draft as Preferences;
-    savePreferences(prefs);
-    track('match_submit', prefs);
-    navigate('/shops');
+    setBusy(true);
+    try {
+      const p = draft as Preferences;
+      await savePreferences(p, isSeeker);
+      track('match_submit', { category: p.category, mode: p.mode, budget: p.budget, residence: p.residence });
+      navigate('/shops');
+    } catch (e) {
+      setError(errorMessage(e));
+    } finally {
+      setBusy(false);
+    }
   };
 
   return (
     <Screen
       title="내 조건 알려 주기"
-      back="/"
+      back
       bottom={
-        <Button onClick={submit} disabled={!ready}>
+        <Button onClick={submit} disabled={!ready} loading={busy}>
           {ready ? '맞는 가게 보기' : `${4 - answered}개만 더 골라 주세요`}
         </Button>
       }
     >
       <p className="text-[15px] leading-relaxed text-sub">네 가지만 눌러 주시면 맞는 가게를 찾아 드려요.</p>
+      {error && <div className="mt-4"><ErrorBox message={error} /></div>}
 
       <div className="mt-6 space-y-8">
         <Question n={1} title="하고 싶은 일">
-          <ChoiceGroup name="하고 싶은 일" options={categoryOptions} value={draft.category} onChange={set('category')} />
+          <ChoiceGroup
+            name="하고 싶은 일"
+            options={WANT_CATEGORIES.map((v) => ({ value: v, label: wantCategoryLabel[v] }))}
+            value={draft.category}
+            onChange={set('category')}
+          />
         </Question>
         <Question n={2} title="잇는 방식">
           <ChoiceGroup name="잇는 방식" columns={1} options={modeOptions} value={draft.mode} onChange={set('mode')} />
         </Question>
         <Question n={3} title="준비한 돈">
-          <ChoiceGroup name="준비한 돈" columns={1} options={budgetOptions} value={draft.budget} onChange={set('budget')} />
+          <ChoiceGroup
+            name="준비한 돈"
+            columns={1}
+            options={BUDGETS.map((v) => ({ value: v, label: budgetLabel[v] }))}
+            value={draft.budget}
+            onChange={set('budget')}
+          />
         </Question>
         <Question n={4} title="강화에 사나요?">
           <ChoiceGroup
             name="강화에 사나요"
             columns={1}
-            options={residenceOptions}
+            options={RESIDENCES.map((v) => ({ value: v, label: residenceLabel[v] }))}
             value={draft.residence}
             onChange={set('residence')}
           />

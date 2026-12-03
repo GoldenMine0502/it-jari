@@ -1,17 +1,8 @@
-// 청년이 고른 조건(6.1 화면)을 localStorage에 저장하고 꺼내요.
-import type { Category, Mode } from '../data/types';
+// 청년이 고른 조건. 이 기기(localStorage)에 두고, 청년으로 로그인했으면 서버에도 저장해요.
+import type { Budget, Preferences } from '@shared/domain';
+import { api } from './api';
 
-export type WantCategory = Category | 'undecided';
-export type WantMode = Mode | 'unsure';
-export type Budget = 'low' | 'mid' | 'high';
-export type Residence = 'living' | 'moving' | 'commuting';
-
-export interface Preferences {
-  category: WantCategory;
-  mode: WantMode;
-  budget: Budget;
-  residence: Residence;
-}
+export type { Preferences };
 
 const KEY = 'itjari_prefs';
 
@@ -22,7 +13,7 @@ export const budgetRange: Record<Budget, [number, number]> = {
   high: [3000, Infinity],
 };
 
-export function loadPreferences(): Preferences | null {
+export function loadLocalPreferences(): Preferences | null {
   try {
     const raw = localStorage.getItem(KEY);
     return raw ? (JSON.parse(raw) as Preferences) : null;
@@ -31,6 +22,27 @@ export function loadPreferences(): Preferences | null {
   }
 }
 
-export function savePreferences(p: Preferences): void {
+export function saveLocalPreferences(p: Preferences): void {
   localStorage.setItem(KEY, JSON.stringify(p));
+}
+
+/** 로그인한 청년이면 서버 값을 먼저, 없으면 이 기기 값 */
+export async function loadPreferences(loggedInSeeker: boolean): Promise<Preferences | null> {
+  if (loggedInSeeker) {
+    try {
+      const { preferences } = await api<{ preferences: Preferences | null }>('/me/preferences');
+      if (preferences) {
+        saveLocalPreferences(preferences);
+        return preferences;
+      }
+    } catch {
+      /* 아래로 */
+    }
+  }
+  return loadLocalPreferences();
+}
+
+export async function savePreferences(p: Preferences, loggedInSeeker: boolean): Promise<void> {
+  saveLocalPreferences(p);
+  if (loggedInSeeker) await api('/me/preferences', { method: 'PUT', body: p });
 }

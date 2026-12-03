@@ -71,3 +71,67 @@ export const SproutIcon = () => (
     <path d="M12 14c0-4 3-6 7-6 0 4-3 6-7 6z" fill="currentColor" fillOpacity=".2" />
   </svg>
 );
+
+// ── 탭·동작 아이콘 ──
+const tab = { width: 24, height: 24, viewBox: '0 0 24 24', ...base } as const;
+
+export const HomeIcon = () => (
+  <svg {...tab} aria-hidden>
+    <path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1z" />
+  </svg>
+);
+
+export const SearchIcon = () => (
+  <svg {...tab} aria-hidden>
+    <circle cx="11" cy="11" r="7" />
+    <path d="M20 20l-3.5-3.5" />
+  </svg>
+);
+
+export const ChatIcon = () => (
+  <svg {...tab} aria-hidden>
+    <path d="M4 5h16a1 1 0 011 1v10a1 1 0 01-1 1H9l-5 4V6a1 1 0 011-1z" />
+  </svg>
+);
+
+export const UserIcon = () => (
+  <svg {...tab} aria-hidden>
+    <circle cx="12" cy="8" r="4" />
+    <path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" />
+  </svg>
+);
+
+export const StoreIcon = () => (
+  <svg {...tab} aria-hidden>
+    <path d="M4 10v10h16V10" />
+    <path d="M3 10l2-6h14l2 6c0 1.7-1.3 3-3 3s-3-1.3-3-3c0 1.7-1.3 3-3 3s-3-1.3-3-3c0 1.7-1.3 3-3 3s-3-1.3-3-3z" />
+    <path d="M10 20v-5h4v5" />
+  </svg>
+);
+
+export const ShieldIcon = () => (
+  <svg {...tab} aria-hidden>
+    <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" />
+    <path d="M9 12l2 2 4-4" />
+  </svg>
+);
+
+export const SendIcon = () => (
+  <svg width="22" height="22" viewBox="0 0 24 24" {...base} aria-hidden>
+    <path d="M22 2L11 13" />
+    <path d="M22 2l-7 20-4-9-9-4z" />
+  </svg>
+);
+
+export const PlusIcon = () => (
+  <svg width="20" height="20" viewBox="0 0 24 24" {...base} aria-hidden>
+    <path d="M12 5v14M5 12h14" />
+  </svg>
+);
+
+export const MegaphoneIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" {...base} aria-hidden>
+    <path d="M3 11v2a1 1 0 001 1h2l5 4V6L6 10H4a1 1 0 00-1 1z" />
+    <path d="M15 9a4 4 0 010 6M18 6a8 8 0 010 12" />
+  </svg>
+);

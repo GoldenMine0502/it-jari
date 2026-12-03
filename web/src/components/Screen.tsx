@@ -1,17 +1,21 @@
-// 모든 화면의 공통 뼈대: 위쪽 막대 + 본문 + 맨 아래 "시연용" 문구
+// 모든 화면의 공통 뼈대: 위쪽 막대 + 본문 + (아래 버튼 영역 | 탭 막대)
 import type { ReactNode } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { BackIcon } from './icons';
+import TabBar from './TabBar';
 
 interface Props {
   title?: string;
   back?: boolean | string; // true: 뒤로 가기, 문자열: 그 주소로
+  right?: ReactNode; // 위쪽 막대 오른쪽
   children: ReactNode;
   bottom?: ReactNode; // 아래에 붙는 버튼 영역
+  tabs?: boolean; // 아래 탭 막대
   tone?: 'white' | 'mist';
+  footer?: boolean;
 }
 
-export default function Screen({ title, back, children, bottom, tone = 'white' }: Props) {
+export default function Screen({ title, back, right, children, bottom, tabs, tone = 'white', footer = true }: Props) {
   const navigate = useNavigate();
 
   return (
@@ -28,27 +32,37 @@ export default function Screen({ title, back, children, bottom, tone = 'white' }
               <BackIcon />
             </button>
           )}
-          <h1 className={`truncate text-[17px] font-bold text-brand ${back ? '' : 'pl-3'}`}>{title}</h1>
+          <h1 className={`flex-1 truncate text-[17px] font-bold text-brand ${back ? '' : 'pl-3'}`}>{title}</h1>
+          {right && <div className="pr-2">{right}</div>}
         </header>
       )}
 
       <main className="flex-1 px-5 pb-6 pt-5">{children}</main>
 
+      {footer && <Footer />}
+
       {bottom && (
-        <div className="sticky bottom-0 z-20 border-t border-line/70 bg-white/95 px-5 pb-5 pt-3 backdrop-blur">
+        <div className="sticky bottom-0 z-20 border-t border-line/70 bg-white/95 px-5 pb-[max(20px,env(safe-area-inset-bottom))] pt-3 backdrop-blur">
           {bottom}
         </div>
       )}
-
-      <DemoNotice />
+      {tabs && !bottom && <TabBar />}
     </div>
   );
 }
 
-export function DemoNotice() {
+export function Footer() {
   return (
-    <p className="bg-mist px-5 py-3 text-center text-[11px] text-sub">
-      시연용 화면입니다. 가게 정보는 모두 가상입니다.
-    </p>
+    <footer className="px-5 pb-4 pt-2 text-center text-[11px] leading-relaxed text-sub/80">
+      <Link to="/terms" className="underline-offset-2 hover:underline">
+        이용약관
+      </Link>
+      <span className="mx-1.5">·</span>
+      <Link to="/privacy" className="font-semibold underline-offset-2 hover:underline">
+        개인정보처리방침
+      </Link>
+      <span className="mx-1.5">·</span>
+      팀 인잇
+    </footer>
   );
 }

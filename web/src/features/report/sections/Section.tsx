@@ -1,7 +1,7 @@
 // 리포트 구역 공통 틀 + 한 줄 항목(내용 + 확인 표시)
 import type { ReactNode } from 'react';
+import type { Status } from '@shared/domain';
 import { StatusMark } from '../../../components/Badges';
-import type { Status } from '../../../data/types';
 
 export function Section({ title, extra, children }: { title: string; extra?: ReactNode; children: ReactNode }) {
   return (

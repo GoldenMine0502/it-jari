@@ -1,7 +1,7 @@
 // (마) 확인 표시 설명 — 범례
 import { StatusMark } from '../../../components/Badges';
 import { statusMeta } from '../../../data/labels';
-import type { Status } from '../../../data/types';
+import type { Status } from '@shared/domain';
 import { Section } from './Section';
 
 const order: Status[] = ['verified', 'stated', 'unknown'];
