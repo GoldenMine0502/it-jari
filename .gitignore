@@ -13,3 +13,4 @@ deploy/env/*.env
 deploy/IMAGE_VERSION
 test-results/
 playwright-report/
+/build/
