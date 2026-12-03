@@ -1,0 +1,20 @@
+{
+  "name": "itjari",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "description": "잇자리 모노레포 — web(React) · app(Flutter) · server(Node) · shared · deploy(Docker)",
+  "scripts": {
+    "setup": "npm --prefix web ci && npm --prefix server ci && cp -n deploy/env/local.env.example deploy/env/local.env || true",
+    "db:up": "deploy/scripts/start.sh local db",
+    "db:down": "deploy/scripts/shutdown.sh local",
+    "seed": "npm --prefix server run seed",
+    "dev:api": "npm --prefix server run dev",
+    "dev:web": "npm --prefix web run dev",
+    "typecheck": "npm --prefix web run typecheck && npm --prefix server run typecheck",
+    "test": "npm --prefix server test",
+    "test:api": "npm --prefix server run smoke",
+    "test:e2e": "npm --prefix web run e2e",
+    "test:app": "cd app && flutter test"
+  }
+}
