@@ -43,7 +43,7 @@ export default function HomePage() {
 
       <main className="stagger -mt-7 flex-1 px-4">
         <div style={nth(4)} className="relative space-y-2.5 rounded-[28px] bg-white p-3 shadow-lift">
-          <Button onClick={() => navigate('/match')}>가게를 이어받고 싶어요</Button>
+          <Button onClick={() => navigate('/match', { state: { fresh: true } })}>가게를 이어받고 싶어요</Button>
           <Button variant="outline" onClick={() => navigate('/register')}>
             가게를 넘기고 싶어요
           </Button>

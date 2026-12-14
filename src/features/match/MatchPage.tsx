@@ -1,6 +1,6 @@
 // 6.1 내 조건 입력 — 질문 네 개, 모두 눌러서 골라요.
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import Button from '../../components/Button';
 import ChoiceGroup from '../../components/ChoiceGroup';
 import Screen from '../../components/Screen';
@@ -45,12 +45,17 @@ const residenceOptions: { value: Residence; label: string }[] = [
 
 type Draft = { [K in keyof Preferences]: Preferences[K] | null };
 
+const EMPTY: Draft = { category: null, mode: null, budget: null, residence: null };
+
 export default function MatchPage() {
   const navigate = useNavigate();
-  const [draft, setDraft] = useState<Draft>(
-    () => loadPreferences() ?? { category: null, mode: null, budget: null, residence: null },
-  );
-  const set = <K extends keyof Draft>(k: K) => (v: Preferences[K]) => setDraft((d) => ({ ...d, [k]: v }));
+  const { state } = useLocation();
+  // 홈에서 새로 들어오면 빈 상태로 시작해요. 추천 목록에서 '뒤로'로 돌아오면 고른 걸 그대로 보여 줘요.
+  const fresh = (state as { fresh?: boolean } | null)?.fresh === true;
+  const [draft, setDraft] = useState<Draft>(() => (!fresh && loadPreferences()) || EMPTY);
+  // 이미 고른 걸 한 번 더 누르면 선택이 풀려요.
+  const set = <K extends keyof Draft>(k: K) => (v: Preferences[K]) =>
+    setDraft((d) => ({ ...d, [k]: d[k] === v ? null : v }));
 
   const answered = Object.values(draft).filter(Boolean).length;
   const ready = answered === 4;
