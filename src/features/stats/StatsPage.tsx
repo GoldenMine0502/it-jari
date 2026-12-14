@@ -7,8 +7,8 @@ import { clearEvents, readEvents, TRACK_EVENTS } from '../../lib/track';
 const eventLabel: Record<string, string> = {
   match_submit: '조건 입력 완료',
   shop_view: '리포트 열람',
-  unlock_click: '착수금 버튼 클릭',
-  unlock_answer: '착수금 의향 답변',
+  unlock_click: '교육비 버튼 클릭',
+  unlock_answer: '교육비 의향 답변',
   trial_apply: '2주 체험 신청',
   register_submit: '가게 등록 신청',
 };
@@ -68,7 +68,7 @@ export default function StatsPage() {
         </tbody>
       </table>
 
-      <h2 className="mt-8 text-[16px] font-bold text-brand">착수금 의향 답변</h2>
+      <h2 className="mt-8 text-[16px] font-bold text-brand">교육비 의향 답변</h2>
       <div className="mt-3 grid grid-cols-3 gap-2">
         {Object.entries(answerLabel).map(([k, label]) => (
           <div key={k} className="rounded-[18px] bg-white p-3 text-center shadow-card">

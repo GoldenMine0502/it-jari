@@ -64,7 +64,7 @@ function Locked({ onUnlock }: { onUnlock: () => void }) {
       </div>
 
       <p className="mt-4 text-[15px] leading-relaxed text-ink">
-        최근 3년 매출, 월세와 보증금, 건물주 확인 내용은 <b className="font-semibold text-brand">착수금을 낸 뒤</b> 볼 수
+        최근 3년 매출, 월세와 보증금, 건물주 확인 내용은 <b className="font-semibold text-brand">교육비를 낸 뒤</b> 볼 수
         있어요.
       </p>
       <Button className="mt-4" onClick={onUnlock}>

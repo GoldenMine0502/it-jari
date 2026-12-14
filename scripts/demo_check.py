@@ -151,7 +151,7 @@ def run_flow(page: Page, base: str, out: Path, c: Checker) -> None:
     page.get_by_role("button", name="일부만").click()
     page.get_by_role("button", name="아니요").click()
     page.get_by_role("button", name="등록 신청").click()
-    c.ok(page.get_by_text("못 넘기면 비용은 0원이에요.").count() > 0, "등록 완료 화면")
+    c.ok(page.get_by_text("사장님 비용은 0원이에요.").count() > 0, "등록 완료 화면")
     shot(page, out, 9, "register-done")
 
     # 8. 숨은 통계 화면 — 새로고침해도 깨지지 않는지 함께 확인

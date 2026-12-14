@@ -2,6 +2,7 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
 import { AppIcon, BrandName } from './Brand';
+import Splash from './Splash';
 
 export default function PhoneFrame({ children }: { children: ReactNode }) {
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -32,10 +33,11 @@ export default function PhoneFrame({ children }: { children: ReactNode }) {
           <br />
           강화로 들어오는 청년이 이어받아요.
         </p>
-        <p className="mt-10 text-sm text-white/40">팀 인잇 · 인천대학교</p>
+        <p className="mt-10 text-sm text-white/40">in-it · 인천대학교</p>
       </aside>
 
       <div className="relative flex min-h-dvh w-full flex-col bg-white sm:h-[min(880px,calc(100dvh-48px))] sm:min-h-0 sm:w-[420px] sm:overflow-hidden sm:rounded-[54px] sm:shadow-[0_0_0_10px_#050f0b,0_0_0_12px_#2a3a33,0_40px_80px_-20px_rgb(0_0_0/0.6)]">
+        <Splash />
         <StatusBar dark={pathname === '/'} />
         <div ref={scrollRef} className="flex flex-1 flex-col sm:overflow-y-auto sm:overscroll-contain">
           {/* 화면이 바뀔 때마다 옆에서 스르륵 들어와요 */}

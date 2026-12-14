@@ -58,11 +58,11 @@ export default function UnlockPage() {
 
       <div className="mt-8 animate-fade-up rounded-[26px] bg-white p-5 shadow-card [animation-delay:150ms]">
         <p className="text-[16px] font-bold text-brand">
-          {pricing.deposit}만 원이면 실제로 낼 생각이 있나요?
+          교육비 {pricing.deposit}만 원이면 실제로 낼 생각이 있나요?
           <span className="ml-1 text-[13px] font-medium text-sub">(선택)</span>
         </p>
         <div className="mt-3">
-          <ChoiceGroup name="착수금 의향" columns={1} options={answers} value={answer} onChange={choose} />
+          <ChoiceGroup name="교육비 의향" columns={1} options={answers} value={answer} onChange={choose} />
         </div>
         {answer && <p className="mt-3 animate-pop text-center text-[13px] font-semibold text-brand-light">답해 주셔서 고마워요!</p>}
       </div>

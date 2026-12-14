@@ -1,0 +1,16 @@
+{
+  "name": "잇-자리",
+  "short_name": "잇-자리",
+  "description": "은퇴하는 가게의 자리와 단골을 이어받아 시작하세요. (시연용)",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#123D2C",
+  "theme_color": "#123D2C",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

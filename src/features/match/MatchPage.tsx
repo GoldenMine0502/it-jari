@@ -55,12 +55,16 @@ export default function MatchPage() {
   const answered = Object.values(draft).filter(Boolean).length;
   const ready = answered === 4;
 
+  const [searching, setSearching] = useState(false);
+
+  // 바로 넘어가지 않고 잠깐 "찾는 중"을 보여 줘요 (실제 계산은 순식간이에요)
   const submit = () => {
-    if (!ready) return;
+    if (!ready || searching) return;
     const prefs = draft as Preferences;
     savePreferences(prefs);
     track('match_submit', prefs);
-    navigate('/shops');
+    setSearching(true);
+    setTimeout(() => navigate('/shops'), 900);
   };
 
   return (
@@ -68,8 +72,17 @@ export default function MatchPage() {
       title="내 조건 알려 주기"
       back="/"
       bottom={
-        <Button onClick={submit} disabled={!ready}>
-          {ready ? '맞는 가게 보기' : `${4 - answered}개만 더 골라 주세요`}
+        <Button onClick={submit} disabled={!ready} aria-busy={searching}>
+          {searching ? (
+            <>
+              <span aria-hidden className="size-5 animate-spin rounded-full border-[2.5px] border-white/40 border-t-white" />
+              강화 가게를 찾고 있어요
+            </>
+          ) : ready ? (
+            '맞는 가게 보기'
+          ) : (
+            `${4 - answered}개만 더 골라 주세요`
+          )}
         </Button>
       }
     >

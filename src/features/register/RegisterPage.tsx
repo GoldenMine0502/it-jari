@@ -71,7 +71,7 @@ export default function RegisterPage() {
             코디네이터가 찾아뵙고 확인할게요.
           </p>
           <p className="mt-6 animate-pop rounded-full bg-accent-soft px-5 py-3 text-[16px] font-bold text-accent [animation-delay:350ms]">
-            못 넘기면 비용은 0원이에요.
+            사장님 비용은 0원이에요.
           </p>
         </div>
       </Screen>
@@ -200,8 +200,8 @@ export default function RegisterPage() {
           <h2 className="text-[16px] font-bold text-brand">가게 정보는 단계별로 보여 드려요</h2>
           <ol className="mt-3 space-y-3">
             <Disclosure n={1} who="처음에는" what="업종·햇수·매출 구간만 이름 없이 올라가요." />
-            <Disclosure n={2} who="착수금을 낸 청년에게만" what="자세한 매출을 보여 드려요." />
-            <Disclosure n={3} who="2주 체험 약정을 맺은 청년에게만" what="실제 자료를 보여 드려요." />
+            <Disclosure n={2} who="교육비를 낸 청년에게만" what="3년 매출과 임대 조건을 보여 드려요." />
+            <Disclosure n={3} who="2주 체험 중인 청년에게만" what="실제 장부·거래처·레시피를 보여 드려요." />
           </ol>
         </section>
       </div>

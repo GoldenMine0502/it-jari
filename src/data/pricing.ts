@@ -1,7 +1,7 @@
 // 가격은 팀이 세운 가정이에요(명세서 12장). 바뀌면 이 파일만 고치면 돼요. 단위: 만 원
 export const pricing = {
-  deposit: 30, // 착수금 — 전체 리포트 열람
-  package: 300, // 승계 패키지
+  deposit: 30, // 교육비 — 전체 리포트 열람 + 2주 체험 (발표 자료의 "교육비")
+  package: 300, // 승계 프로그램 (인수인계 + 6개월 안착)
   subscriptionMonthly: 15, // 안착 구독 (월)
   subscriptionMonths: 6,
 } as const;

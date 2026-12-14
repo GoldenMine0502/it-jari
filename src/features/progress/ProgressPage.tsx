@@ -1,6 +1,7 @@
 // 6.5 진행 현황 — 세로 단계 표시. 지금은 "2주 체험" 단계.
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import Button from '../../components/Button';
+import NotifyBanner from '../../components/NotifyBanner';
 import { CheckIcon } from '../../components/icons';
 import Screen from '../../components/Screen';
 import { formatManwon, pricing, pricingTotal } from '../../data/pricing';
@@ -24,8 +25,8 @@ export default function ProgressPage() {
   if (!shop) return <Navigate to="/" replace />;
 
   const costs = [
-    { label: '착수금', value: formatManwon(pricing.deposit) },
-    { label: '승계 패키지', value: formatManwon(pricing.package) },
+    { label: '교육비', value: formatManwon(pricing.deposit) },
+    { label: '승계 프로그램', value: formatManwon(pricing.package) },
     {
       label: '안착 구독',
       value: `월 ${formatManwon(pricing.subscriptionMonthly)} × ${pricing.subscriptionMonths}개월`,
@@ -42,6 +43,7 @@ export default function ProgressPage() {
         </Button>
       }
     >
+      <NotifyBanner title="잇-자리" body={`${shop.alias} 사장님이 2주 체험 신청을 확인했어요. 곧 일정을 알려 드릴게요.`} />
       <div className="animate-fade-up px-1">
       <p className="text-[13px] font-semibold text-sub">{shop.alias}</p>
       <p className="mt-1 text-[21px] font-extrabold leading-snug text-brand">
