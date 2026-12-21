@@ -49,8 +49,13 @@ test('비로그인: 홈 → 가게 목록 → 리포트 (매출은 잠김, 숫�
   await expect(page.getByRole('heading', { name: '잇자리' })).toBeVisible();
   await noHorizontalScroll(page);
 
+  // 홈에서 들어오면 조건 고르기부터 — 아무것도 고르지 않은 상태
   await page.getByRole('button', { name: '가게를 이어받고 싶어요' }).click();
-  await expect(page).toHaveURL(/#\/shops/);
+  await expect(page).toHaveURL(/#\/match/);
+  await expect(page.getByRole('button', { name: '4개만 더 골라 주세요' })).toBeDisabled();
+
+  // 조건 없이 목록을 둘러볼 수도 있어요
+  await page.goto('#/shops');
   await expect(page.getByText('내 조건을 알려 주세요')).toBeVisible();
   await page.getByRole('heading', { name: '강화읍 떡집 A' }).click();
 

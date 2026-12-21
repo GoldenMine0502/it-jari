@@ -129,9 +129,15 @@ class Session extends ChangeNotifier {
     await sp.setString(_prefsKey, jsonEncode(p.toJson()));
   }
 
+  /// 조건을 저장할 때마다 올라가요. '가게 찾기' 탭이 이 값을 보고 목록을 다시 불러와요
+  /// (탭 화면은 한 번 만들어 두고 계속 쓰기 때문에, 다른 데서 조건을 바꾸면 알려 줘야 해요).
+  int prefsVersion = 0;
+
   Future<void> savePreferences(Preferences p) async {
     await _saveLocal(p);
     if (isSeeker) await api.put('/me/preferences', p.toJson());
+    prefsVersion++;
+    notifyListeners();
   }
 
   @override

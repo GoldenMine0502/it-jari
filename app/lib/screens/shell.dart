@@ -43,11 +43,13 @@ class _ShellState extends State<Shell> {
       index = 0; // 로그인·로그아웃하면 홈으로
     }
 
+    // 조건이 바뀌면 키가 달라져서 목록 화면이 새로 만들어지고, 서버에서 다시 받아 와요.
+    final shops = ShopsScreen(key: ValueKey('shops-${s.prefsVersion}'));
     final tabs = <_Tab>[_Tab('홈', Icons.home_outlined, HomeScreen(onTab: go))];
     if (s.user == null) {
-      tabs.addAll([const _Tab('가게 찾기', Icons.search, ShopsScreen()), const _Tab('로그인', Icons.person_outline, LoginScreen(embedded: true))]);
+      tabs.addAll([_Tab('가게 찾기', Icons.search, shops), const _Tab('로그인', Icons.person_outline, LoginScreen(embedded: true))]);
     } else {
-      tabs.add(s.isOwner ? const _Tab('내 가게', Icons.storefront_outlined, OwnerListingsScreen()) : const _Tab('가게 찾기', Icons.search, ShopsScreen()));
+      tabs.add(s.isOwner ? const _Tab('내 가게', Icons.storefront_outlined, OwnerListingsScreen()) : _Tab('가게 찾기', Icons.search, shops));
       tabs.add(s.isAdmin ? const _Tab('관리', Icons.verified_user_outlined, AdminScreen()) : _Tab('대화', Icons.chat_bubble_outline, const ChatsScreen(), s.unread));
       tabs.add(const _Tab('내 정보', Icons.person_outline, MyScreen()));
     }

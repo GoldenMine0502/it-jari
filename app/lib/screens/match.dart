@@ -9,7 +9,9 @@ import '../ui/theme.dart';
 import '../ui/widgets.dart';
 
 class MatchScreen extends StatefulWidget {
-  const MatchScreen({super.key});
+  /// 홈의 "가게를 이어받고 싶어요"로 들어오면 true — 전에 고른 값이 있어도 빈 상태로 시작해요 (웹과 같아요).
+  final bool fresh;
+  const MatchScreen({super.key, this.fresh = false});
   @override
   State<MatchScreen> createState() => _MatchScreenState();
 }
@@ -22,6 +24,7 @@ class _MatchScreenState extends State<MatchScreen> {
   @override
   void initState() {
     super.initState();
+    if (widget.fresh) return;
     context.read<Session>().loadPreferences().then((p) {
       if (p != null && mounted) {
         setState(() {

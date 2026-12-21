@@ -1,4 +1,4 @@
-// 화면 흐름 — 가짜 서버(MockClient)로 홈 → 가게 찾기 → 로그인 → 탭이 청년용으로 바뀌는지
+// 화면 흐름 — 가짜 서버(MockClient)로 홈 → 조건 고르기 → 가게 찾기 → 로그인 → 탭이 청년용으로 바뀌는지
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -38,7 +38,7 @@ final listingJson = {
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
-  testWidgets('홈 → 가게 찾기 → 로그인 → 청년 탭', (tester) async {
+  testWidgets('홈 → 조건 고르기 → 가게 찾기 → 로그인 → 청년 탭', (tester) async {
     final user = {'id': 3, 'email': 'seeker@itjari.test', 'name': '예시 청년', 'role': 'seeker', 'phone': null};
     final client = MockClient((req) async {
       final path = req.url.path;
@@ -57,16 +57,34 @@ void main() {
     });
     final session = Session(Api(base: 'http://t/api', client: client, store: MemoryTokenStore()), realtimeEnabled: false);
     await session.init();
+    // 조건 네 개가 한 화면에 다 보이도록 긴 화면으로
+    tester.view.physicalSize = const Size(1080, 4200);
+    tester.view.devicePixelRatio = 2;
+    addTearDown(tester.view.reset);
+
     await tester.pumpWidget(ItjariApp(session: session));
     await tester.pumpAndSettle();
 
     expect(find.text('잇-자리'), findsOneWidget);
     expect(find.text('가게를 이어받고 싶어요'), findsOneWidget);
 
+    // 홈에서 들어오면 조건 고르기부터 — 아무것도 고르지 않은 상태
     await tester.tap(find.text('가게를 이어받고 싶어요'));
     await tester.pumpAndSettle();
+    expect(find.text('내 조건 알려 주기'), findsOneWidget);
+    expect(find.text('4개만 더 골라 주세요'), findsOneWidget);
+
+    for (final choice in ['카페·디저트', '바꿔 잇기', '1,000만~3,000만 원', '이사할 생각이에요']) {
+      await tester.tap(find.text(choice));
+      await tester.pump();
+    }
+    await tester.tap(find.text('맞는 가게 보기'));
+    await tester.pumpAndSettle();
+
+    // 고르고 나면 '가게 찾기' 탭 — 방금 고른 조건으로 다시 불러온 목록
     expect(find.text('강화읍 떡집 A'), findsOneWidget);
-    expect(find.text('내 조건을 알려 주세요'), findsOneWidget);
+    expect(find.text('조건 바꾸기'), findsOneWidget);
+    expect(find.text('내 조건을 알려 주세요'), findsNothing);
 
     // 아래 탭 '로그인'
     await tester.tap(find.text('로그인').last);

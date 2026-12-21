@@ -1,6 +1,6 @@
 // 내 조건 입력 — 질문 네 개, 모두 눌러서 골라요. 로그인한 청년이면 계정에도 저장돼요.
 import { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { BUDGETS, RESIDENCES, WANT_CATEGORIES, type Preferences } from '@shared/domain';
 import Button from '../../components/Button';
 import ChoiceGroup from '../../components/ChoiceGroup';
@@ -24,9 +24,13 @@ export default function MatchPage() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  // 홈의 "가게를 이어받고 싶어요"로 들어오면 아무것도 고르지 않은 상태로 시작해요.
+  // 그 밖에(조건 바꾸기, 목록에서 뒤로)는 전에 고른 값을 그대로 보여 줘요.
+  const fresh = (useLocation().state as { fresh?: boolean } | null)?.fresh === true;
+
   useEffect(() => {
-    loadPreferences(isSeeker).then((p) => p && setDraft(p));
-  }, [isSeeker]);
+    if (!fresh) loadPreferences(isSeeker).then((p) => p && setDraft(p));
+  }, [isSeeker, fresh]);
 
   // 이미 고른 걸 한 번 더 누르면 선택이 풀려요.
   const set = <K extends keyof Draft>(k: K) => (v: Preferences[K]) =>
@@ -46,6 +50,8 @@ export default function MatchPage() {
       const p = draft as Preferences;
       await savePreferences(p, isSeeker);
       track('match_submit', { category: p.category, mode: p.mode, budget: p.budget, residence: p.residence });
+      // '빈 상태로 시작' 표시를 지워 둬요 — 목록에서 뒤로 돌아왔을 때 방금 고른 값이 보이게
+      if (fresh) navigate('/match', { replace: true, state: null });
       timer.current = setTimeout(() => navigate('/shops'), 900);
     } catch (e) {
       setError(errorMessage(e));
