@@ -3,12 +3,14 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../core/domain.dart';
+import '../core/match.dart';
 import '../core/models.dart';
 import '../core/session.dart';
 import '../ui/theme.dart';
 import '../ui/widgets.dart';
 import 'auth.dart';
 import 'chats.dart';
+import 'match.dart';
 import 'owner.dart';
 
 class ReportScreen extends StatefulWidget {
@@ -30,10 +32,14 @@ class _ReportScreenState extends State<ReportScreen> {
   }
 
   Future<void> load() async {
-    final api = context.read<Session>().api;
+    final s = context.read<Session>();
+    final api = s.api;
     try {
-      final r = await api.get('/listings/${widget.id}');
+      // 고른 조건을 같이 보내면 서버가 '맞는 정도'까지 매겨 줘요.
+      final prefs = await s.loadPreferences();
+      final r = await api.get('/listings/${widget.id}${prefsQuery(prefs)}');
       final listing = Listing.fromJson(r['listing'] as Json);
+      logMatch(listing);
       if (l == null) api.track('shop_view', {'listingId': widget.id, 'unlocked': listing.private != null});
       if (mounted) setState(() => l = listing);
     } catch (e) {
@@ -95,7 +101,18 @@ class _ReportScreenState extends State<ReportScreen> {
           _Summary(x),
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
-            child: Column(children: [_Place(x), _Assets(x), _Money(x, onInquire: inquire), const _Legend()]),
+            child: Column(children: [
+              if (x.match != null)
+                _Score(x.match!, onSetPrefs: s.user == null || s.isSeeker
+                    ? () async {
+                        if (await push<bool>(context, const MatchScreen()) == true) load();
+                      }
+                    : null),
+              _Place(x),
+              _Assets(x),
+              _Money(x, onInquire: inquire),
+              const _Legend(),
+            ]),
           ),
         ]),
       ),
@@ -172,6 +189,48 @@ Widget _stat(String label, String value) => Expanded(
         ]),
       ),
     );
+
+/// 점수 — 서버가 매긴 세 축과 항목별 이유. 매출·임대 조건이 풀리면 그 값까지 넣어 다시 계산돼요.
+class _Score extends StatelessWidget {
+  final ListingMatch m;
+  final VoidCallback? onSetPrefs; // 조건을 고를 수 있는 사람(청년·로그인 전)에게만
+  const _Score(this.m, {this.onSetPrefs});
+
+  @override
+  Widget build(BuildContext context) => SectionCard(title: '한눈에 보는 점수', children: [
+        for (final (key, label, hint) in matchAxes)
+          if (m.axis(key) case final a?)
+            _Row('$label · $hint', child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+                Text('${a.score}점', style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: C.brand)),
+                const SizedBox(width: 10),
+                Expanded(child: Text(a.reason, style: const TextStyle(fontSize: 14, height: 1.35))),
+              ]),
+              Container(
+                width: double.infinity,
+                margin: const EdgeInsets.only(top: 10),
+                padding: const EdgeInsets.all(14),
+                decoration: BoxDecoration(color: C.mist, borderRadius: BorderRadius.circular(16)),
+                child: Column(children: [
+                  for (final p in a.parts)
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 3),
+                      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        SizedBox(width: 96, child: Text(p.label, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: C.sub))),
+                        Expanded(child: Text(p.note, style: TextStyle(fontSize: 13, height: 1.35, color: p.value == null ? C.sub : C.ink))),
+                        if (p.status != null && p.value != null) Padding(padding: const EdgeInsets.only(left: 6), child: StatusMark(p.status!)),
+                      ]),
+                    ),
+                ]),
+              ),
+            ]))
+          else if (onSetPrefs != null)
+            _Row('$label · $hint', child: GestureDetector(
+              onTap: onSetPrefs,
+              child: const Text('내 조건을 알려 주면 보여 드려요', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: C.accent, decoration: TextDecoration.underline)),
+            )),
+      ]);
+}
 
 class _Place extends StatelessWidget {
   final Listing l;
