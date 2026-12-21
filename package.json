@@ -1,7 +1,7 @@
 {
   "name": "itjari",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "type": "module",
   "description": "잇자리 모노레포 — web(React) · app(Flutter) · server(Node) · shared · deploy(Docker)",
   "scripts": {
