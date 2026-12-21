@@ -10,7 +10,7 @@ frontend  itjari/frontend    :80 → 127.0.0.1:WEB_PORT  /it_jari/ 화면 + /it_
 ```
 
 바깥에서는 **서버(우분투)에 이미 깔린 nginx** 로만 들어온다:
-`https://home.goldenmine.kr/it_jari/` → `127.0.0.1:18081`(frontend) → 컨테이너 nginx 가 `/it_jari/api/` 를 `backend:8787` 로.
+`https://<운영 주소>/` → `127.0.0.1:18081`(frontend) → 컨테이너 nginx 가 `/it_jari/api/` 를 `backend:8787` 로.
 backend·db 는 compose 네트워크 안에만 있다.
 
 ## env
@@ -42,7 +42,7 @@ cp env/local.env.example env/local.env
 DB 만 띄우고 코드를 바로 고치며 개발할 때: `./scripts/start.sh local db` → 저장소 맨 위에서 `npm run dev:api` + `npm run dev:web`
 (backend 컨테이너가 떠 있으면 같은 8787 이라 먼저 `docker stop itjari-backend-local`).
 
-## 운영 배포 (home.goldenmine.kr)
+## 운영 배포
 
 **개발 머신에서 직접 배포하지 않는다.** 이미지만 보내고, 서버에 들어가서 교체한다.
 
@@ -51,10 +51,10 @@ DB 만 띄우고 코드를 바로 고치며 개발할 때: `./scripts/start.sh l
 cd deploy
 ./scripts/setup.sh prod
 ./scripts/send_server.sh prod       # 서버 아키텍처로 빌드 → docker save | ssh docker load → compose·scripts·env 전송
-                                    # 기본 목적지: taewon@home.goldenmine.kr:/servers/it_jari  (SEND_HOST/SEND_PORT/SEND_PATH 로 바꿈)
+                                    # 기본 목적지: itjari:/servers/it_jari — itjari 는 ~/.ssh/config 의 호스트 별칭 (SEND_HOST/SEND_PORT/SEND_PATH 로 바꿈)
 
 # 서버
-ssh taewon@home.goldenmine.kr
+ssh itjari
 cd /servers/it_jari/deploy && ITJARI_ALLOW_REMOTE_ENV=1 ./scripts/start.sh prod
 ```
 

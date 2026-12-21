@@ -1,7 +1,7 @@
 #!/bin/sh
 # 앱 실행 — env 파일(env/<env>.json)의 API 주소로.
 #   ./scripts/run.sh local              # 로컬 도커 백엔드 (iOS 127.0.0.1 / 안드로이드 에뮬레이터 10.0.2.2 :8787)
-#   ./scripts/run.sh prod               # 운영 API (https://home.goldenmine.kr/it_jari/api)
+#   ./scripts/run.sh prod               # 운영 API (env/prod.json 의 API_BASE)
 #   ./scripts/run.sh local -d <기기id>  # 뒤 인자는 flutter run 으로 그대로
 set -eu
 cd "$(dirname "$0")/.."

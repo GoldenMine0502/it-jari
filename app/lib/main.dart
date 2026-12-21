@@ -1,4 +1,4 @@
-// 잇자리 앱 — 웹(https://home.goldenmine.kr/it_jari/)과 같은 기능, 같은 API(JWT).
+// 잇자리 앱 — 웹과 같은 기능, 같은 API(JWT).
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
