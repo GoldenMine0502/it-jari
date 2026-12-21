@@ -52,10 +52,8 @@
   --animate-splash-out: splash-out 0.5s var(--ease-ios) 1.4s both;
   --animate-banner-in: banner-in 0.6s var(--ease-spring) both;
   --animate-draw: draw 0.9s var(--ease-ios) both;
-  /* 로고가 그려져요: 고리(끝) → 줄기 → 잎(시작) */
-  --animate-logo-ring: logo-draw 1.1s var(--ease-ios) 0.15s both;
-  --animate-logo-stem: logo-draw 0.55s var(--ease-ios) 0.95s both;
-  --animate-logo-leaf: logo-leaf 0.7s var(--ease-spring) 1.3s both;
+  /* 로고가 그려져요: 무한대가 한 줄로 이어져요 (끝 → 시작) */
+  --animate-logo-ring: logo-draw 1.6s var(--ease-ios) 0.15s both;
   --animate-sheen: sheen 5.5s ease-in-out 1.6s infinite; /* 빛이 비스듬히 지나가요 */
   --animate-nudge: nudge 1.8s ease-in-out infinite; /* 화살표가 살짝 앞으로 */
   --animate-breathe: breathe 5s ease-in-out infinite; /* 빛이 숨 쉬듯 */
@@ -72,16 +70,6 @@
     to {
       stroke-dashoffset: 0;
       opacity: 1;
-    }
-  }
-  @keyframes logo-leaf {
-    from {
-      opacity: 0;
-      transform: scale(0.2) rotate(-28deg);
-    }
-    to {
-      opacity: 1;
-      transform: none;
     }
   }
   @keyframes sheen {

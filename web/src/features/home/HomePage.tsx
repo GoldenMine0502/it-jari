@@ -1,5 +1,5 @@
 // 시작 화면 — "끝과 시작을 함께"
-// 머리글 → 모토 히어로(로고가 그려져요) → 두 갈래 타일(시작하는 분 / 마무리하는 분)
+// 머리글 → 모토 히어로(무한대 로고가 그려져요) → 두 갈래 타일(시작하는 분 / 마무리하는 분)
 // → 지금 올라온 가게(가로로 넘겨요) → 끝에서 시작까지 네 걸음 → 세 가지 약속
 import type { ComponentType, ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -39,7 +39,7 @@ export default function HomePage() {
       {/* 머리글 — 로고 + 이름 */}
       <header className="glass sticky top-0 z-20 border-b border-line/70 pt-[env(safe-area-inset-top)]">
         <div className="flex h-14 items-center gap-2 px-5">
-          <AppIcon variant="mark" size={30} />
+          <AppIcon variant="mark" size={22} />
           <h1 className="text-[21px] text-ink">
             <BrandName />
           </h1>
@@ -68,7 +68,7 @@ export default function HomePage() {
       </header>
 
       <main className="stagger relative flex-1 px-4 pt-4">
-        {/* 히어로 — 모토. 오른쪽에서 로고가 그려져요: 고리(끝) → 줄기 → 잎(시작) */}
+        {/* 히어로 — 모토. 오른쪽에서 무한대 로고가 한 줄로 그려져요 (끝 → 시작) */}
         <section style={nth(0)} className="glass-hero relative overflow-hidden rounded-[30px] bg-hero px-6 pb-16 pt-6 text-white">
           <div aria-hidden className="absolute -left-10 -top-16 size-48 animate-float rounded-full bg-white/12 blur-2xl" />
           <div aria-hidden className="absolute -bottom-20 -right-10 size-56 animate-float-slow rounded-full bg-brand-light/25 blur-3xl" />
@@ -81,7 +81,7 @@ export default function HomePage() {
             <span className="absolute inset-0 animate-breathe rounded-full bg-white/10 blur-xl" />
             <span className="glass-chip absolute inset-2 rounded-full" />
             <span className="relative animate-float-slow">
-              <AppIcon variant="mark" tone="light" size={84} animated />
+              <AppIcon variant="mark" tone="light" size={50} animated />
             </span>
           </div>
 
