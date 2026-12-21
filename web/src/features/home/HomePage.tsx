@@ -147,9 +147,6 @@ export default function HomePage() {
           ))}
         </ol>
 
-        <p style={nth(3)} className="mt-8 border-t border-line pt-4 text-center text-[12px] text-sub">
-          시연용 화면입니다. 가게 정보는 모두 가상입니다.
-        </p>
       </main>
 
       <div className="relative mt-2">

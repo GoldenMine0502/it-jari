@@ -17,6 +17,7 @@ import { payerLabel, stageMeta } from '../../data/labels';
 import { api, errorMessage } from '../../lib/api';
 import { useAuth } from '../../lib/auth';
 import { onServerEvent } from '../../lib/realtime';
+import { isNearBottom, onAppScroll, scrollToBottom } from '../../lib/scrollRoot';
 
 export default function ChatRoomPage() {
   const { id } = useParams();
@@ -73,15 +74,15 @@ export default function ChatRoomPage() {
 
   // 새 메시지가 오면 아래로 (내가 위를 보고 있지 않을 때만)
   useLayoutEffect(() => {
-    if (atBottom.current) window.scrollTo(0, document.body.scrollHeight);
+    if (atBottom.current) scrollToBottom();
   }, [conv?.messages.length]);
-  useEffect(() => {
-    const onScroll = () => {
-      atBottom.current = window.innerHeight + window.scrollY >= document.body.scrollHeight - 80;
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  useEffect(
+    () =>
+      onAppScroll(() => {
+        atBottom.current = isNearBottom();
+      }),
+    [],
+  );
 
   const send = async () => {
     const body = text.trim();
@@ -251,7 +252,7 @@ function ActionPanel({ conv, onChanged }: { conv: ConversationDetail; onChanged:
         <b className="text-accent-deep">이어받기가 성사됐어요.</b>
         {mine && (
           <span className="block">
-            {payerLabel[conv.myRole]} 중개료 <b>{formatWon(mine.amountWon)}</b> (양도대금의 {mine.ratePercent}%) — 잇자리가 따로 안내해 드려요.
+            {payerLabel[conv.myRole]} 중개료 <b>{formatWon(mine.amountWon)}</b> (양도대금의 {mine.ratePercent}%) — 잇-자리가 따로 안내해 드려요.
           </span>
         )}
       </div>

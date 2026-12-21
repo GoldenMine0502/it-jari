@@ -1,12 +1,16 @@
-// 서비스 이름 [잇자리]와 로고.
+// 서비스 이름 "잇-자리"와 로고. 가운데 줄표(이어 주는 선)만 골드로 칠해요.
 // 로고: 에메랄드에서 골드로 이어지는 둥근 고리(끝) 안에 초록 새싹(시작)이 걸쳐 ∞/S 모양을 이뤄요.
 //       "끝과 시작을 잇는다". 24px 에서도 뭉개지지 않게 선 두 개 + 잎 하나로만 그려요.
 import { useId } from 'react';
 
-export const BRAND = '잇자리';
+export const BRAND = '잇-자리';
 
 export function BrandName({ className = '' }: { className?: string }) {
-  return <span className={`font-extrabold tracking-tight ${className}`}>{BRAND}</span>;
+  return (
+    <span className={`font-extrabold tracking-tight ${className}`}>
+      잇<span className="text-accent">-</span>자리
+    </span>
+  );
 }
 
 type Tone = 'color' | 'light';

@@ -30,7 +30,7 @@ export default function Splash() {
   return (
     <div
       aria-hidden
-      className="pointer-events-none fixed inset-0 z-50 flex animate-splash-out flex-col items-center justify-center bg-hero text-white"
+      className="pointer-events-none fixed inset-0 z-50 sm:absolute flex animate-splash-out flex-col items-center justify-center bg-hero text-white"
     >
       <div className="absolute -left-16 -top-10 size-64 rounded-full bg-white/10 blur-3xl" />
       <div className="animate-pop">

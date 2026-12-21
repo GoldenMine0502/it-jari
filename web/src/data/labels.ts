@@ -90,7 +90,7 @@ export const stageMeta: Record<Stage, { label: string; desc: string }> = {
   disclosed: { label: '정보 공개', desc: '사장님이 매출과 임대 조건을 보여 줬어요.' },
   trial: { label: '2주 체험', desc: '사장님과 2주 동안 같이 일해 봐요.' },
   contract: { label: '계약', desc: '임대차 계약은 제휴 공인중개사가 진행해요.' },
-  done: { label: '이어받기 성사', desc: '잇자리가 안착 6개월을 함께해요.' },
+  done: { label: '이어받기 성사', desc: '잇-자리가 안착 6개월을 함께해요.' },
   cancelled: { label: '마무리됨', desc: '이 대화는 끝났어요.' },
 };
 
