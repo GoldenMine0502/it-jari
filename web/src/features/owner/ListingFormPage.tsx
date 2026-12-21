@@ -22,6 +22,7 @@ import Screen from '../../components/Screen';
 import { ErrorBox, Loading } from '../../components/States';
 import { categoryLabel, handoverLabel, landlordLabel, modeLabel, revenueDocsLabel } from '../../data/labels';
 import { api, errorMessage } from '../../lib/api';
+import { useAuth } from '../../lib/auth';
 import { track } from '../../lib/track';
 
 const thisYear = new Date().getFullYear();
@@ -75,6 +76,25 @@ const empty: Form = {
   revenueDocs: null,
 };
 
+// 가입 전에 적은 내용을 이 탭에만 잠깐 남겨 둬요 (가입하고 돌아오면 그대로 이어서). 서버로는 보내지 않아요.
+const DRAFT_KEY = 'itjari_listing_draft';
+function loadDraft(): Form | null {
+  try {
+    const raw = sessionStorage.getItem(DRAFT_KEY);
+    return raw ? { ...empty, ...(JSON.parse(raw) as Partial<Form>) } : null;
+  } catch {
+    return null;
+  }
+}
+function saveDraft(f: Form | null) {
+  try {
+    if (f) sessionStorage.setItem(DRAFT_KEY, JSON.stringify(f));
+    else sessionStorage.removeItem(DRAFT_KEY);
+  } catch {
+    // 저장이 막혀도 괜찮아요
+  }
+}
+
 const num = (s: string) => Number(s.replace(/[^\d]/g, ''));
 const toggle = <T,>(list: T[], v: T) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
 
@@ -109,7 +129,10 @@ export default function ListingFormPage() {
   const { id } = useParams();
   const editing = !!id;
   const navigate = useNavigate();
-  const [form, setForm] = useState<Form>(empty);
+  const { user } = useAuth();
+  const guest = !user; // 가입 전 — 적어 볼 수는 있고, 등록 신청할 때 가입을 받아요
+  const [restored] = useState(() => (editing ? null : loadDraft()));
+  const [form, setForm] = useState<Form>(restored ?? empty);
   const [loading, setLoading] = useState(editing);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -127,6 +150,11 @@ export default function ListingFormPage() {
       .catch((e) => setError(errorMessage(e)))
       .finally(() => setLoading(false));
   }, [editing, id]);
+
+  // 새로 올리는 중이면 적는 대로 이 탭에 남겨 둬요
+  useEffect(() => {
+    if (!editing && form !== empty) saveDraft(form);
+  }, [editing, form]);
 
   // 업종을 고르면 '가능한 업종'에 자동으로 넣어 줘요
   useEffect(() => {
@@ -149,6 +177,12 @@ export default function ListingFormPage() {
 
   const submit = async () => {
     if (missing.length) return;
+    if (guest) {
+      // 누구의 가게인지 알아야 저장할 수 있어서 여기서 가입을 받아요. 가입하면 이 화면으로 돌아와요.
+      saveDraft(form);
+      navigate('/signup?role=owner');
+      return;
+    }
     const body: ListingInput = {
       alias: form.alias.trim(),
       category: form.category!,
@@ -176,7 +210,10 @@ export default function ListingFormPage() {
     setError(null);
     try {
       const r = await api<{ status: string }>(editing ? `/listings/${id}` : '/listings', { method: editing ? 'PUT' : 'POST', body });
-      if (!editing) track('listing_submit', { category: body.category, area: body.area });
+      if (!editing) {
+        track('listing_submit', { category: body.category, area: body.area });
+        saveDraft(null);
+      }
       setDone(r.status);
     } catch (e) {
       setError(errorMessage(e));
@@ -221,11 +258,21 @@ export default function ListingFormPage() {
         <>
           {missing.length > 0 && <p className="mb-2 text-center text-[13px] text-sub">아직 안 고른 것: {missing.join(', ')}</p>}
           <Button onClick={submit} disabled={missing.length > 0} loading={busy}>
-            {editing ? '저장하기' : '등록 신청'}
+            {editing ? '저장하기' : guest ? '가입하고 등록 신청' : '등록 신청'}
           </Button>
         </>
       }
     >
+      {guest && (
+        <p className="mb-3 animate-fade-up rounded-[18px] bg-accent-soft px-4 py-3 text-[14px] font-semibold leading-relaxed text-accent-deep">
+          가입 없이 먼저 적어 볼 수 있어요. 마지막에 등록 신청할 때만 가입하면, 적은 내용이 그대로 올라가요.
+        </p>
+      )}
+      {!guest && !editing && restored && (
+        <p className="mb-3 animate-fade-up rounded-[18px] bg-accent-soft px-4 py-3 text-[14px] font-semibold leading-relaxed text-accent-deep">
+          적어 두던 내용을 불러왔어요. 확인하고 등록 신청을 눌러 주세요.
+        </p>
+      )}
       <p className="animate-fade-up rounded-[18px] bg-brand/6 px-4 py-3 text-[14px] leading-relaxed text-ink">
         사장님 대신 상인회 간사님이나 가족이 입력해도 돼요. 실제 상호·전화번호는 적지 마세요.
       </p>
