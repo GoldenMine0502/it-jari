@@ -90,7 +90,10 @@ class HomeScreen extends StatelessWidget {
               child: Column(
                 children: [
                   if (u == null) ...[
-                    Btn('가게를 이어받고 싶어요', onPressed: () => onTab(1)),
+                    // 조건 고르기부터 — 고르고 나면 '가게 찾기' 탭으로
+                    Btn('가게를 이어받고 싶어요', onPressed: () async {
+                      if (await push<bool>(context, const MatchScreen(fresh: true)) == true) onTab(1);
+                    }),
                     const SizedBox(height: 12),
                     Btn(
                       '가게를 넘기고 싶어요',

@@ -70,7 +70,8 @@ export default function HomePage() {
             <div className="mt-6 space-y-2.5">
               {!user && (
                 <>
-                  <Button onClick={() => navigate('/shops')}>
+                  {/* 조건 고르기부터 — 전에 고른 값이 남아 있어도 빈 상태로 시작해요 */}
+                  <Button onClick={() => navigate('/match', { state: { fresh: true } })}>
                     가게를 이어받고 싶어요
                     <ArrowRightIcon />
                   </Button>
