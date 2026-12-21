@@ -55,9 +55,11 @@ main() {
         *) echo "알 수 없는 옵션: $1  (--status | --force)" >&2; exit 2 ;;
     esac
 
-    # 한 번에 하나만 (빌드가 2분보다 오래 걸려도 겹치지 않게)
-    exec 9> "$STATE/lock"
+    # 한 번에 하나만 — start.sh · shutdown.sh 와 같은 잠금 파일을 쓴다 (compose.sh 의 deploy_lock).
+    # 누가 직접 배포하고 있거나 앞선 자동 배포가 아직 빌드 중이면 이번 차례는 건너뛴다.
+    exec 9> "$DEPLOY/.deploy.lock"
     flock -n 9 || exit 0
+    export ITJARI_DEPLOY_LOCKED=1 # 아래에서 부르는 start.sh 가 같은 잠금을 다시 기다리지 않게
 
     if [ -e "$OFF" ] && [ -z "$FORCE" ]; then
         exit 0 # 멈춰 둠 — 조용히 끝

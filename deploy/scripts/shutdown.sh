@@ -6,5 +6,6 @@ set -eu
 resolve_env "${1:-}"
 shift || true
 assert_runnable_here
+deploy_lock
 
 compose down "$@"

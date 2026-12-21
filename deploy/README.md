@@ -96,6 +96,7 @@ rm    /servers/it_jari/AUTODEPLOY_OFF            # 다시 켜기
 되돌리기: 멈춘 뒤(`AUTODEPLOY_OFF`) `IMAGE_VERSION` 에 예전 태그(`--status` 의 '남아 있는 태그')를 적고
 `ITJARI_ALLOW_REMOTE_ENV=1 ./scripts/start.sh prod`. 멈추지 않으면 다음 차례에 다시 최신으로 올라간다.
 
+- 직접 배포(`start.sh` · `shutdown.sh`)와 자동 배포는 같은 잠금(`deploy/.deploy.lock`)을 써서 동시에 돌지 않는다. 한쪽이 도는 동안 직접 실행하면 끝날 때까지 기다리고, 자동 배포는 그 차례를 건너뛴다. `docker compose` 를 스크립트 없이 직접 부르면 잠금이 걸리지 않으니 스크립트로 실행한다.
 - `send_server.sh` 로 직접 올린 버전도 `main` 이 다음에 바뀌면 자동 배포가 덮어쓴다. 다른 브랜치를 올려 둘 때는 먼저 멈춘다.
 - 이미 적용된 마이그레이션 파일을 고친 것은 다시 실행되지 않는다. DB 는 되돌릴 때도 그대로다.
 - 기록: `/servers/it_jari/autodeploy/log`, 빌드·기동 출력은 같은 폴더의 `build.log` · `start.log`.

@@ -13,6 +13,7 @@ set -eu
 resolve_env "${1:-}"
 shift || true
 assert_runnable_here
+deploy_lock
 
 if [ "$ENV_NAME" = local ]; then
     compose up -d --build --wait "$@"
