@@ -1,5 +1,5 @@
 // 눌러서 고르는 선택지 묶음. 하나만(single) / 여러 개(multi) 둘 다 써요.
-// 아이폰 설정 앱처럼 흰 카드에 고르면 초록으로 바뀌고 체크가 톡 튀어나와요.
+// 고르면 옅은 초록 바탕에 초록 테두리가 생기고 체크가 톡 튀어나와요 (짙게 뒤집지 않아 글자가 그대로 잘 읽혀요).
 import { CheckIcon } from './icons';
 
 interface Option<T extends string> {
@@ -31,14 +31,14 @@ export default function ChoiceGroup<T extends string>({ options, value, onChange
             onClick={() => onChange(o.value)}
             className={`press flex items-center gap-3 rounded-[18px] px-4 py-3.5 text-left ${
               on
-                ? 'bg-gradient-to-br from-brand-dark to-brand-deep text-white shadow-lift'
-                : 'bg-white text-ink shadow-card hover:bg-white/80'
+                ? 'bg-brand/10 text-brand-deep ring-2 ring-brand'
+                : 'bg-white text-ink ring-1 ring-line hover:bg-mist'
             }`}
           >
             <span className="min-w-0 flex-1">
               <span className="block text-[15px] font-semibold">{o.label}</span>
               {o.hint && (
-                <span className={`mt-0.5 block text-[13px] leading-snug ${on ? 'text-white/75' : 'text-sub'}`}>
+                <span className={`mt-0.5 block text-[13px] leading-snug ${on ? 'text-brand-dark' : 'text-sub'}`}>
                   {o.hint}
                 </span>
               )}
@@ -46,7 +46,7 @@ export default function ChoiceGroup<T extends string>({ options, value, onChange
             <span
               aria-hidden
               className={`flex size-[22px] shrink-0 items-center justify-center rounded-full ${
-                on ? 'animate-pop bg-white text-brand-dark' : 'border-2 border-line'
+                on ? 'animate-pop bg-brand-dark text-white' : 'border-2 border-line'
               }`}
             >
               {on && <CheckIcon size={13} />}

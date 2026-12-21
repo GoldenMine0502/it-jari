@@ -47,6 +47,20 @@ export function LogoMark({ size = 32, tone = 'color', animated = false }: { size
         strokeLinejoin="round"
         {...(animated && { pathLength: 1, strokeDasharray: 1, className: 'animate-logo-ring' })}
       />
+      {/* 다 그려진 뒤에는 선을 따라 빛 한 점이 계속 흘러요 — 끝이 다시 시작으로 */}
+      {animated && (
+        <path
+          d={LOGO_PATH}
+          fill="none"
+          stroke="rgb(255 255 255 / 0.7)"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          pathLength={1}
+          strokeDasharray="0.09 0.91"
+          strokeDashoffset={1}
+          className="animate-flow"
+        />
+      )}
     </svg>
   );
 }
@@ -72,7 +86,7 @@ export function AppIcon({
     <span
       aria-hidden
       style={{ width: size, height: size, borderRadius: size * 0.27 }}
-      className="relative inline-flex shrink-0 items-center justify-center overflow-hidden bg-gradient-to-br from-white to-mist shadow-lift ring-1 ring-line/60"
+      className="relative inline-flex shrink-0 items-center justify-center overflow-hidden bg-white shadow-lift"
     >
       <LogoMark size={size * 0.46} animated={animated} />
     </span>

@@ -63,17 +63,17 @@ export default function AdminListingPage() {
             리포트로 보기
           </Link>
         </div>
-        <h2 className="mt-3 text-[15px] font-bold text-brand-dark">사장님 연락처</h2>
+        <h2 className="mt-3 text-[15px] font-bold text-ink">사장님 연락처</h2>
         <p className="text-[14px] text-ink">
           {l.owner.name} · {l.owner.email} {l.owner.phone && `· ${l.owner.phone}`}
         </p>
-        <h2 className="mt-3 text-[15px] font-bold text-brand-dark">요약</h2>
+        <h2 className="mt-3 text-[15px] font-bold text-ink">요약</h2>
         <p className="text-[14px] leading-relaxed text-ink">
           {categoryLabel[l.category]} · {l.years}년 · {l.area} {l.areaDetail} · 연 매출 {l.revenueBand}
           <br />
           {l.modes.map((m) => modeLabel[m]).join('·')} 잇기 · 양도대금 {formatManwon(l.transferMin)}~{formatManwon(l.transferMax)} · {handoverLabel[l.handoverWhen]}
         </p>
-        <h2 className="mt-3 text-[15px] font-bold text-brand-dark">비공개 정보</h2>
+        <h2 className="mt-3 text-[15px] font-bold text-ink">비공개 정보</h2>
         <p className="text-[14px] leading-relaxed text-ink">
           매출 {p.revenue.length ? p.revenue.map((r) => `${r.year}년 ${formatManwon(r.amount)}`).join(' / ') : '없음'} (자료 {revenueDocsLabel[p.revenueDocs]})
           <br />
@@ -109,7 +109,7 @@ function ReviewBox({ l, onDone }: { l: AdminListing; onDone: () => void }) {
   if (l.status === 'closed') return null;
   return (
     <section className="mt-3 rounded-[22px] bg-white shadow-card p-4">
-      <h2 className="text-[15px] font-bold text-brand-dark">심사</h2>
+      <h2 className="text-[15px] font-bold text-ink">심사</h2>
       <p className="mt-1 text-[13px] text-sub">찾아뵙고 확인한 뒤 승인해 주세요. 반려·내리기는 이유가 사장님께 보여요.</p>
       <div className="mt-3">
         <TextInput value={reason} onChange={(e) => setReason(e.target.value)} placeholder="반려·내리기 이유" maxLength={300} />
@@ -180,7 +180,7 @@ function VerificationBox({ l, onDone }: { l: AdminListing; onDone: () => void })
 
   return (
     <section className="mt-3 rounded-[22px] bg-white shadow-card p-4">
-      <h2 className="text-[15px] font-bold text-brand-dark">확인 표시</h2>
+      <h2 className="text-[15px] font-bold text-ink">확인 표시</h2>
       <p className="mt-1 text-[13px] text-sub">자료로 확인한 항목은 '확인함'으로. 사장님이 고치면 그 항목만 '사장님 말씀'으로 돌아가요.</p>
       <ul className="mt-3 space-y-3">
         {VERIFIABLE_FIELDS.map((f) => (
@@ -193,7 +193,7 @@ function VerificationBox({ l, onDone }: { l: AdminListing; onDone: () => void })
         ))}
       </ul>
 
-      <h2 className="mt-6 text-[15px] font-bold text-brand-dark">자리와 평판</h2>
+      <h2 className="mt-6 text-[15px] font-bold text-ink">자리와 평판</h2>
       <label className="mt-2 flex items-center gap-2 text-[14px]">
         <input type="checkbox" checked={usePlace} onChange={(e) => setUsePlace(e.target.checked)} className="size-5 accent-brand-dark" />
         공공 데이터·지도 리뷰로 채우기

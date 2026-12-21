@@ -233,12 +233,12 @@ export default function ListingFormPage() {
         }
       >
         <div className="flex flex-col items-center pt-14 text-center">
-          <span className="flex size-20 animate-pop items-center justify-center rounded-full bg-gradient-to-br from-brand-dark to-brand-deep text-white shadow-lift">
+          <span className="flex size-20 animate-pop items-center justify-center rounded-full bg-brand-dark text-white shadow-lift">
             <span className="flex size-full animate-pulse-ring items-center justify-center rounded-full">
               <CheckIcon size={34} />
             </span>
           </span>
-          <h2 className="mt-6 animate-fade-up text-[24px] font-extrabold text-brand-dark [animation-delay:150ms]">{editing ? '고친 내용을 저장했어요.' : '등록 신청을 받았어요.'}</h2>
+          <h2 className="mt-6 animate-fade-up text-[24px] font-bold text-ink [animation-delay:150ms]">{editing ? '고친 내용을 저장했어요.' : '등록 신청을 받았어요.'}</h2>
           <p className="mt-3 text-[16px] leading-relaxed text-ink">
             {done === 'pending' ? '코디네이터가 찾아뵙고 확인한 뒤 목록에 올려 드려요.' : '바뀐 내용이 바로 보여요.'}
           </p>
@@ -277,7 +277,7 @@ export default function ListingFormPage() {
         사장님 대신 상인회 간사님이나 가족이 입력해도 돼요. 실제 상호·전화번호는 적지 마세요.
       </p>
 
-      <h2 className="mt-7 text-[19px] font-extrabold text-brand-dark">누구나 보는 요약</h2>
+      <h2 className="mt-7 text-[19px] font-bold text-ink">누구나 보는 요약</h2>
       <div className="mt-4 space-y-6">
         <Field label="가게 별칭" hint="예: 강화읍 떡집 — 실제 상호 말고">
           <TextInput maxLength={30} value={form.alias} onChange={(e) => set('alias', e.target.value)} placeholder="강화읍 떡집" />
@@ -366,7 +366,7 @@ export default function ListingFormPage() {
         </Field>
       </div>
 
-      <h2 className="mt-10 text-[19px] font-extrabold text-brand-dark">정보 공개를 누른 청년에게만</h2>
+      <h2 className="mt-10 text-[19px] font-bold text-ink">정보 공개를 누른 청년에게만</h2>
       <p className="mt-1 text-[13px] text-sub">대화에서 사장님이 '정보 공개'를 눌러야 보여요.</p>
       <div className="mt-4 space-y-6">
         <Field label="최근 매출" hint="만 원 · 아는 해만">
@@ -398,7 +398,7 @@ export default function ListingFormPage() {
         </Field>
 
         <section className="rounded-[26px] bg-white p-5 shadow-card ring-2 ring-brand/15">
-          <h3 className="text-[16px] font-bold text-brand-dark">가게 정보는 단계별로 보여 드려요</h3>
+          <h3 className="text-[16px] font-bold text-ink">가게 정보는 단계별로 보여 드려요</h3>
           <ol className="mt-3 space-y-3 text-[14px] leading-relaxed text-ink">
             <li><b className="text-brand-dark">1. 처음에는</b> 업종·햇수·매출 구간만 이름 없이 올라가요.</li>
             <li><b className="text-brand-dark">2. 사장님이 정보 공개를 누른 청년에게만</b> 매출·임대 조건을 보여 드려요.</li>

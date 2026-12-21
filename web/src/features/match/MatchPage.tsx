@@ -89,7 +89,7 @@ export default function MatchPage() {
           className="h-1.5 flex-1 overflow-hidden rounded-full bg-line"
         >
           <div
-            className="h-full rounded-full bg-gradient-to-r from-accent-light to-accent transition-[width] duration-500 ease-spring"
+            className="h-full rounded-full bg-accent transition-[width] duration-500 ease-spring"
             style={{ width: `${(answered / 4) * 100}%` }}
           />
         </div>
@@ -148,7 +148,7 @@ function Question({
 }) {
   return (
     <section style={nth(i)}>
-      <h2 className="mb-3 flex items-center gap-2 px-1 text-[17px] font-bold text-brand-dark">
+      <h2 className="mb-3 flex items-center gap-2 px-1 text-[17px] font-bold text-ink">
         <span
           className={`flex size-6 items-center justify-center rounded-full text-[12px] font-bold text-white transition-colors duration-300 ${
             done ? 'bg-brand-light' : 'bg-accent'

@@ -7,10 +7,9 @@ import { categoryLabel, handoverLabel } from '../../../data/labels';
 export default function SummarySection({ listing: l }: { listing: ListingDetail }) {
   return (
     <section className="relative -mx-4 -mt-5 overflow-hidden rounded-b-[32px] bg-hero-soft px-5 pb-6 pt-5 text-white">
-      <div aria-hidden className="absolute -right-16 -top-16 size-56 animate-float rounded-full bg-accent/30 blur-3xl" />
       <div className="relative">
       <p className="text-[13px] font-semibold text-white/90">가게 리포트</p>
-      <h1 className="mt-1 text-[26px] font-extrabold leading-tight">{l.alias}</h1>
+      <h1 className="mt-1 text-[26px] font-bold leading-tight">{l.alias}</h1>
       <p className="mt-2 text-[15px] text-white/90">
         {categoryLabel[l.category]} · {l.years}년째 · 연 매출 {l.revenueBand}
       </p>

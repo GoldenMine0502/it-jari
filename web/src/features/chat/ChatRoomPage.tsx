@@ -162,7 +162,7 @@ export default function ChatRoomPage() {
               onClick={send}
               disabled={!text.trim() || sending}
               aria-label="보내기"
-              className="press flex size-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-accent-light to-accent text-brand-deep shadow-glow disabled:opacity-40 disabled:shadow-none"
+              className="press flex size-11 shrink-0 items-center justify-center rounded-full bg-accent text-brand-deep shadow-glow disabled:opacity-40 disabled:shadow-none"
             >
               <SendIcon />
             </button>
@@ -180,7 +180,7 @@ function RoomHeader({ title, sub, onBack, right }: { title: string; sub?: string
         <BackIcon />
       </button>
       <div className="min-w-0 flex-1">
-        <h1 className="truncate text-[16px] font-bold leading-tight text-brand-dark">{title}</h1>
+        <h1 className="truncate text-[16px] font-bold leading-tight text-ink">{title}</h1>
         {sub && <p className="truncate text-[12px] text-sub">{sub}</p>}
       </div>
       {right}

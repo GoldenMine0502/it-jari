@@ -52,7 +52,7 @@ export default function ChatListPage() {
             <Link to={`/chats/${c.id}`} className="flex items-center gap-3 px-4 py-3.5 transition-colors hover:bg-mist/60">
               <span
                 className={`flex size-11 shrink-0 items-center justify-center rounded-full text-[15px] font-bold ${
-                  c.stage === 'cancelled' ? 'bg-mist text-sub' : 'bg-gradient-to-br from-brand-dark to-brand-deep text-white'
+                  c.stage === 'cancelled' ? 'bg-mist text-sub' : 'bg-brand-dark text-white'
                 }`}
               >
                 {c.counterpartName.slice(0, 1)}
