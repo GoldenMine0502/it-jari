@@ -34,7 +34,7 @@ openssl rand -base64 48   # JWT_SECRET
 cd deploy
 cp env/local.env.example env/local.env
 ./scripts/start.sh local          # 전체 빌드 + 기동 → http://localhost:8088/it_jari/
-./scripts/seed.sh local           # 예시 계정 3개 + 가상 가게 4곳 (비밀번호 itjari1234)
+./scripts/seed.sh local           # 청년·관리자 예시 계정 (비밀번호 itjari1234). 예시 사장님 + 가상 가게 10곳은 DB 를 처음 만들 때 들어감
 ./scripts/logs.sh local backend
 ./scripts/shutdown.sh local
 ```

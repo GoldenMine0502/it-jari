@@ -77,6 +77,16 @@ export async function waitForDb(log: (msg: string) => void): Promise<void> {
   }
 }
 
+/** SQL 여러 문장을 한 번에 실행해요 (예시 데이터를 다시 넣을 때). 문장 사이에 @변수를 이어 쓰려고 연결 하나로 돌려요. */
+export async function runScript(sql: string): Promise<void> {
+  const conn = await mysql.createConnection({ ...connOpts, charset: 'utf8mb4', timezone: 'Z', multipleStatements: true });
+  try {
+    await conn.query(sql);
+  } finally {
+    await conn.end();
+  }
+}
+
 /** server/migrations/*.sql 을 이름 순서로, 아직 안 한 것만 실행해요. */
 export async function migrate(log: (msg: string) => void): Promise<void> {
   const dir = new URL('../migrations/', import.meta.url);
