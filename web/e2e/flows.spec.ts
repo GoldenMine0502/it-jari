@@ -50,7 +50,7 @@ test('비로그인: 홈 → 가게 목록 → 리포트 (매출은 잠김, 숫�
   await noHorizontalScroll(page);
 
   // 아래 탭 '가게 찾기'도 조건을 아직 안 골랐으면 조건 고르기부터
-  await page.getByRole('link', { name: '가게 찾기' }).click();
+  await page.getByRole('link', { name: '가게 찾기', exact: true }).click();
   await expect(page).toHaveURL(/#\/match/);
   await page.goBack();
 

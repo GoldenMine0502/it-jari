@@ -68,7 +68,7 @@ export default function MatchPage() {
           {busy ? (
             <>
               <span aria-hidden className="size-5 animate-spin rounded-full border-[2.5px] border-white/40 border-t-white" />
-              강화 가게를 찾고 있어요
+              맞는 가게를 찾고 있어요
             </>
           ) : ready ? (
             '맞는 가게 보기'
@@ -119,9 +119,9 @@ export default function MatchPage() {
             onChange={set('budget')}
           />
         </Question>
-        <Question i={3} n={4} title="강화에 사나요?" done={!!draft.residence}>
+        <Question i={3} n={4} title="가게가 있는 동네에 사나요?" done={!!draft.residence}>
           <ChoiceGroup
-            name="강화에 사나요"
+            name="가게가 있는 동네에 사나요"
             columns={1}
             options={RESIDENCES.map((v) => ({ value: v, label: residenceLabel[v] }))}
             value={draft.residence}
