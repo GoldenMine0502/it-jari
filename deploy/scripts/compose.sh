@@ -62,6 +62,23 @@ MSG
     exit 3
 }
 
+# 운영 서버에서 컨테이너를 바꾸는 일(start.sh · shutdown.sh · 자동 배포)은 한 번에 하나만 한다.
+# 둘이 동시에 돌면 compose 가 컨테이너를 바꾸다가 이름이 충돌해서 실패한다.
+#   - 잠금 파일: <배포폴더>/.deploy.lock (autodeploy.sh 와 같은 파일)
+#   - 다른 배포가 돌고 있으면 끝날 때까지 기다린다 (최대 15분)
+#   - 자동 배포가 start.sh 를 부를 때는 이미 잠금을 쥐고 있어서 ITJARI_DEPLOY_LOCKED=1 로 건너뛴다
+#   - local 과, flock 이 없는 머신(맥)에서는 잠그지 않는다
+deploy_lock() {
+    [ "$ENV_NAME" != local ] || return 0
+    [ "${ITJARI_DEPLOY_LOCKED:-}" != 1 ] || return 0
+    command -v flock > /dev/null 2>&1 || return 0
+    exec 9> "$DEPLOY_DIR/.deploy.lock"
+    if ! flock -n 9; then
+        echo "다른 배포가 진행 중입니다 — 끝날 때까지 기다립니다 (최대 15분)..." >&2
+        flock -w 900 9 || { echo "15분을 기다렸지만 끝나지 않았습니다. 잠시 뒤 다시 실행하세요." >&2; exit 1; }
+    fi
+}
+
 # 저장소 맨 위 package.json 의 version — 이미지 태그의 정본. 배포마다 여기만 올린다.
 # 배포 서버엔 소스가 없으므로 send_server.sh 가 보낸 deploy/IMAGE_VERSION 을 읽는다.
 app_version() {
