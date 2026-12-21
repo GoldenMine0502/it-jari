@@ -28,12 +28,12 @@ export default function Screen({ title, back, right, children, bottom, tabs, ton
                 type="button"
                 aria-label="뒤로"
                 onClick={() => (typeof back === 'string' ? navigate(back) : navigate(-1))}
-                className="press absolute left-1.5 flex size-10 items-center justify-center rounded-full text-brand-light hover:bg-brand/6"
+                className="press absolute left-1.5 flex size-10 items-center justify-center rounded-full text-brand-dark hover:bg-brand/6"
               >
                 <BackIcon />
               </button>
             )}
-            <h1 className="truncate text-[17px] font-semibold tracking-tight text-brand">{title}</h1>
+            <h1 className="truncate text-[17px] font-semibold tracking-tight text-brand-dark">{title}</h1>
             {right && <div className="absolute right-2">{right}</div>}
           </div>
         </header>

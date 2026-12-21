@@ -8,7 +8,7 @@ const m = (v: number) => (v === 0 ? '시장 안' : `${n(v)}m`);
 
 export default function PlaceSection({ listing }: { listing: ListingDetail }) {
   const badge = (
-    <span className="inline-flex items-center gap-1 rounded-full border border-brand/25 px-2 py-0.5 text-[11px] font-semibold text-brand">
+    <span className="inline-flex items-center gap-1 rounded-full border border-brand/25 px-2 py-0.5 text-[11px] font-semibold text-brand-dark">
       <SparkIcon />
       공공 데이터와 지도 리뷰로 작성
     </span>
@@ -47,7 +47,7 @@ export default function PlaceSection({ listing }: { listing: ListingDetail }) {
 
       <Row label="손님 평" status={reviews.status}>
         <p>
-          <span className="text-[20px] font-bold text-brand"><span className="text-accent">★</span> {reviews.rating.toFixed(1)}</span>
+          <span className="text-[20px] font-bold text-brand-dark"><span aria-hidden className="text-accent">★</span> {reviews.rating.toFixed(1)}</span>
           <span className="ml-1.5 text-[13px] text-sub">리뷰 {n(reviews.count)}개</span>
         </p>
         <div className="mt-2 flex flex-wrap gap-1.5">
@@ -66,7 +66,7 @@ function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-[14px] bg-mist px-3 py-2">
       <p className="text-[11px] leading-tight text-sub">{label}</p>
-      <p className="mt-0.5 text-[16px] font-bold text-brand">{value}</p>
+      <p className="mt-0.5 text-[16px] font-bold text-brand-dark">{value}</p>
     </div>
   );
 }

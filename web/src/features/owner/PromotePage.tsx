@@ -64,26 +64,26 @@ export default function PromotePage() {
         )
       }
     >
-      <div className="rounded-[26px] bg-gradient-to-br from-brand-light via-brand to-brand-dark p-5 text-white shadow-lift">
-        <p className="text-[13px] font-semibold text-white/70">가게 찾기 목록 맨 위에</p>
+      <div className="rounded-[26px] bg-hero-soft p-5 text-white shadow-lift">
+        <p className="text-[13px] font-semibold text-white/90">가게 찾기 목록 맨 위에</p>
         <p className="mt-1 text-[21px] font-extrabold leading-snug">더 많은 청년에게 먼저 보여요</p>
-        <p className="mt-2 text-[14px] leading-relaxed text-white/80">
+        <p className="mt-2 text-[14px] leading-relaxed text-white/90">
           '광고' 표시와 함께 목록 맨 위에 올라가요. 청년의 조건과 맞는 정도는 그대로 보여요.
         </p>
       </div>
 
       {requested || pending ? (
         <section className="mt-5 rounded-[26px] bg-white p-5 shadow-card ring-2 ring-accent/40">
-          <h2 className="text-[17px] font-bold text-accent">신청을 받았어요</h2>
+          <h2 className="text-[17px] font-bold text-accent-deep">신청을 받았어요</h2>
           <p className="mt-2 text-[15px] leading-relaxed text-ink">아래 계좌로 입금해 주시면, 확인한 때부터 노출이 시작돼요.</p>
-          <p className="mt-3 rounded-[16px] bg-mist px-4 py-3 text-[15px] font-semibold text-brand">
-            {requested?.bankInfo ?? data?.bankInfo ?? '입금 계좌는 잇-자리가 문자로 따로 안내해 드려요.'}
+          <p className="mt-3 rounded-[16px] bg-mist px-4 py-3 text-[15px] font-semibold text-brand-dark">
+            {requested?.bankInfo ?? data?.bankInfo ?? '입금 계좌는 잇자리가 문자로 따로 안내해 드려요.'}
           </p>
           {requested && <p className="mt-2 text-[14px] text-sub">입금할 금액 {formatWon(requested.amountWon)}</p>}
         </section>
       ) : (
         <section className="mt-6">
-          <h2 className="mb-3 text-[16px] font-bold text-brand">기간 고르기</h2>
+          <h2 className="mb-3 text-[16px] font-bold text-brand-dark">기간 고르기</h2>
           <ChoiceGroup<AdPlan>
             name="기간"
             columns={1}
@@ -103,7 +103,7 @@ export default function PromotePage() {
 
       {err && <div className="mt-4"><ErrorBox message={err} /></div>}
 
-      <h2 className="mb-2 mt-8 text-[16px] font-bold text-brand">신청 내역</h2>
+      <h2 className="mb-2 mt-8 text-[16px] font-bold text-brand-dark">신청 내역</h2>
       {loading && !data && <Loading />}
       {error && <ErrorBox message={error} onRetry={reload} />}
       {data && data.orders.length === 0 && <p className="text-[14px] text-sub">아직 없어요.</p>}
@@ -111,14 +111,14 @@ export default function PromotePage() {
         {data?.orders.map((o) => (
           <li key={o.id} className="flex items-center justify-between py-3 text-[14px]">
             <span>
-              <b className="text-brand">{PRICING.adPlans[o.plan]?.label ?? `${o.days}일`}</b> · {formatWon(o.amountWon)}
+              <b className="text-brand-dark">{PRICING.adPlans[o.plan]?.label ?? `${o.days}일`}</b> · {formatWon(o.amountWon)}
               {o.startsAt && (
                 <span className="ml-1 text-sub">
                   ({fmt(o.startsAt)}~{fmt(o.endsAt)})
                 </span>
               )}
             </span>
-            <span className={`rounded-full px-2 py-0.5 text-[12px] font-semibold ${o.status === 'active' ? 'bg-accent text-white' : 'bg-mist text-sub'}`}>
+            <span className={`rounded-full px-2 py-0.5 text-[12px] font-semibold ${o.status === 'active' ? 'bg-accent text-brand-deep' : 'bg-mist text-sub'}`}>
               {adStatusLabel[o.status]}
             </span>
           </li>

@@ -125,7 +125,7 @@ export default function ChatRoomPage() {
         sub={conv.listingAlias}
         onBack={() => navigate('/chats')}
         right={
-          <Link to={`/shops/${conv.listingId}`} className="rounded-lg px-2 py-1 text-[13px] font-semibold text-brand hover:bg-mist">
+          <Link to={`/shops/${conv.listingId}`} className="rounded-lg px-2 py-1 text-[13px] font-semibold text-brand-dark hover:bg-mist">
             리포트
           </Link>
         }
@@ -161,7 +161,7 @@ export default function ChatRoomPage() {
               onClick={send}
               disabled={!text.trim() || sending}
               aria-label="보내기"
-              className="press flex size-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-accent-light to-accent text-white shadow-glow disabled:opacity-40 disabled:shadow-none"
+              className="press flex size-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-accent-light to-accent text-brand-deep shadow-glow disabled:opacity-40 disabled:shadow-none"
             >
               <SendIcon />
             </button>
@@ -175,11 +175,11 @@ export default function ChatRoomPage() {
 function RoomHeader({ title, sub, onBack, right }: { title: string; sub?: string; onBack: () => void; right?: React.ReactNode }) {
   return (
     <header className="glass sticky top-0 z-20 flex h-14 items-center gap-1 border-b border-black/5 px-2 pt-[env(safe-area-inset-top)]">
-      <button type="button" aria-label="뒤로" onClick={onBack} className="press flex size-10 items-center justify-center rounded-full text-brand-light hover:bg-brand/6">
+      <button type="button" aria-label="뒤로" onClick={onBack} className="press flex size-10 items-center justify-center rounded-full text-brand-dark hover:bg-brand/6">
         <BackIcon />
       </button>
       <div className="min-w-0 flex-1">
-        <h1 className="truncate text-[16px] font-bold leading-tight text-brand">{title}</h1>
+        <h1 className="truncate text-[16px] font-bold leading-tight text-brand-dark">{title}</h1>
         {sub && <p className="truncate text-[12px] text-sub">{sub}</p>}
       </div>
       {right}
@@ -203,12 +203,12 @@ function StageBar({ conv }: { conv: ConversationDetail }) {
             <li key={s} className="flex flex-1 flex-col items-center gap-1">
               <span
                 className={`flex size-6 items-center justify-center rounded-full text-[11px] font-bold ${
-                  done ? 'bg-brand text-white' : now ? (accent ? 'bg-accent text-white' : 'bg-brand text-white') : 'border-2 border-line text-sub'
+                  done ? 'bg-brand-dark text-white' : now ? (accent ? 'bg-accent text-brand-deep' : 'bg-brand-dark text-white') : 'border-2 border-line text-sub'
                 } ${now ? 'ring-4 ring-accent/20' : ''}`}
               >
                 {done ? <CheckIcon size={12} /> : i + 1}
               </span>
-              <span className={`text-[11px] font-semibold ${now ? 'text-brand' : 'text-sub'}`}>{stageMeta[s].label}</span>
+              <span className={`text-[11px] font-semibold ${now ? 'text-brand-dark' : 'text-sub'}`}>{stageMeta[s].label}</span>
             </li>
           );
         })}
@@ -248,10 +248,10 @@ function ActionPanel({ conv, onChanged }: { conv: ConversationDetail; onChanged:
     const mine = fees.find((f) => f.payer === conv.myRole);
     return (
       <div className="border-b border-line bg-accent-soft px-4 py-3 text-[14px] leading-relaxed text-ink">
-        <b className="text-accent">이어받기가 성사됐어요.</b>
+        <b className="text-accent-deep">이어받기가 성사됐어요.</b>
         {mine && (
           <span className="block">
-            {payerLabel[conv.myRole]} 중개료 <b>{formatWon(mine.amountWon)}</b> (양도대금의 {mine.ratePercent}%) — 잇-자리가 따로 안내해 드려요.
+            {payerLabel[conv.myRole]} 중개료 <b>{formatWon(mine.amountWon)}</b> (양도대금의 {mine.ratePercent}%) — 잇자리가 따로 안내해 드려요.
           </span>
         )}
       </div>
@@ -294,7 +294,7 @@ function ActionPanel({ conv, onChanged }: { conv: ConversationDetail; onChanged:
       )}
       {completing && (
         <div className="rounded-[18px] bg-mist p-3">
-          <p className="mb-2 text-[14px] font-bold text-brand">최종 양도대금</p>
+          <p className="mb-2 text-[14px] font-bold text-brand-dark">최종 양도대금</p>
           <TextInput inputMode="numeric" suffix="만 원" value={price} onChange={(e) => setPrice(e.target.value)} placeholder="예: 2000" />
           {preview.length > 0 && (
             <p className="mt-2 text-[13px] leading-relaxed text-sub">
@@ -314,14 +314,14 @@ function ActionPanel({ conv, onChanged }: { conv: ConversationDetail; onChanged:
       )}
 
       {conv.stage === 'disclosed' && !owner && (
-        <Link to={`/shops/${conv.listingId}`} className="block text-center text-[13px] font-semibold text-brand underline">
+        <Link to={`/shops/${conv.listingId}`} className="block text-center text-[13px] font-semibold text-brand-dark underline">
           리포트에서 매출·임대 조건 보기
         </Link>
       )}
 
       {confirmCancel ? (
-        <div className="flex items-center gap-2 rounded-[18px] bg-[#fdecec] p-2 pl-3">
-          <p className="flex-1 text-[13px] text-[#b42318]">정말 이 대화를 마칠까요? 상대에게도 알려져요.</p>
+        <div className="flex items-center gap-2 rounded-[18px] bg-danger-soft p-2 pl-3">
+          <p className="flex-1 text-[13px] text-danger">정말 이 대화를 마칠까요? 상대에게도 알려져요.</p>
           <Button size="sm" variant="ghost" className="w-auto" onClick={() => setConfirmCancel(false)}>
             아니요
           </Button>
@@ -349,12 +349,12 @@ function Bubble({ m, mine, prev }: { m: Message; mine: boolean; prev?: Message }
         </p>
       )}
       {m.kind === 'system' ? (
-        <p className="mx-auto max-w-[90%] rounded-2xl bg-brand/8 px-4 py-2 text-center text-[13px] leading-relaxed text-brand">{m.body}</p>
+        <p className="mx-auto max-w-[90%] rounded-2xl bg-brand/8 px-4 py-2 text-center text-[13px] leading-relaxed text-brand-dark">{m.body}</p>
       ) : (
         <div className={`flex items-end gap-1.5 ${mine ? 'flex-row-reverse' : ''}`}>
           <p
             className={`max-w-[75%] whitespace-pre-wrap break-words rounded-2xl px-3.5 py-2 text-[15px] leading-relaxed ${
-              mine ? 'rounded-br-md bg-brand text-white' : 'rounded-bl-md bg-white text-ink'
+              mine ? 'rounded-br-md bg-brand-dark text-white' : 'rounded-bl-md bg-white text-ink'
             }`}
           >
             {m.body}

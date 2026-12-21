@@ -52,7 +52,7 @@ export default function AdminPage() {
             key={k}
             type="button"
             onClick={() => setParams({ tab: k })}
-            className={`shrink-0 border-b-2 px-3 py-3 text-[15px] font-bold ${tab === k ? 'border-brand text-brand' : 'border-transparent text-sub'}`}
+            className={`shrink-0 border-b-2 px-3 py-3 text-[15px] font-bold ${tab === k ? 'border-brand text-brand-dark' : 'border-transparent text-sub'}`}
           >
             {label}
           </button>
@@ -119,7 +119,7 @@ function ListingsTab() {
             key={s}
             type="button"
             onClick={() => setStatus(s)}
-            className={`rounded-full px-3 py-1.5 text-[13px] font-semibold ${status === s ? 'bg-brand text-white' : 'bg-white text-sub'}`}
+            className={`rounded-full px-3 py-1.5 text-[13px] font-semibold ${status === s ? 'bg-brand-dark text-white' : 'bg-white text-sub'}`}
           >
             {s === 'all' ? '전체' : listingStatusMeta[s].label}
           </button>
@@ -133,7 +133,7 @@ function ListingsTab() {
           <li key={l.id}>
             <Link to={`/admin/listings/${l.id}`} className="block rounded-[22px] bg-white shadow-card p-4 hover:ring-2 hover:ring-brand/20">
               <div className="flex items-center justify-between gap-2">
-                <p className="truncate text-[16px] font-bold text-brand">
+                <p className="truncate text-[16px] font-bold text-brand-dark">
                   #{l.id} {l.alias}
                 </p>
                 <span className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold ${listingStatusMeta[l.status].tone}`}>
@@ -194,10 +194,10 @@ function AdRow({ o, onChanged }: { o: AdOrder; onChanged: () => void }) {
   return (
     <li className="rounded-[22px] bg-white shadow-card p-4">
       <div className="flex items-center justify-between gap-2">
-        <Link to={`/admin/listings/${o.listingId}`} className="truncate text-[15px] font-bold text-brand underline-offset-2 hover:underline">
+        <Link to={`/admin/listings/${o.listingId}`} className="truncate text-[15px] font-bold text-brand-dark underline-offset-2 hover:underline">
           {o.listingAlias}
         </Link>
-        <span className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold ${o.status === 'requested' ? 'bg-accent text-white' : 'bg-mist text-sub'}`}>
+        <span className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold ${o.status === 'requested' ? 'bg-accent text-brand-deep' : 'bg-mist text-sub'}`}>
           {adStatusLabel[o.status]}
         </span>
       </div>
@@ -261,10 +261,10 @@ function FeeRow({ f, onChanged }: { f: FeeRecord; onChanged: () => void }) {
   return (
     <li className="rounded-[22px] bg-white shadow-card p-4">
       <div className="flex items-center justify-between gap-2">
-        <p className="truncate text-[15px] font-bold text-brand">
+        <p className="truncate text-[15px] font-bold text-brand-dark">
           {f.listingAlias} · {payerLabel[f.payer]}
         </p>
-        <span className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold ${open ? 'bg-accent text-white' : 'bg-mist text-sub'}`}>
+        <span className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold ${open ? 'bg-accent text-brand-deep' : 'bg-mist text-sub'}`}>
           {feeStatusLabel[f.status]}
         </span>
       </div>
@@ -319,7 +319,7 @@ function UsersTab() {
       <ul className="divide-y divide-line/80 overflow-hidden rounded-[22px] bg-white shadow-card">
         {data?.users.map((u) => (
           <li key={u.id} className="px-4 py-3">
-            <p className="text-[15px] font-bold text-brand">
+            <p className="text-[15px] font-bold text-brand-dark">
               {u.name} <span className="ml-1 text-[12px] font-semibold text-sub">{roleLabel[u.role]}</span>
             </p>
             <p className="text-[13px] text-ink">
@@ -337,9 +337,9 @@ function UsersTab() {
 
 function Kpi({ label, value, to, accent }: { label: string; value: number; to: string; accent: boolean }) {
   return (
-    <Link to={to} className={`press rounded-[18px] p-3 shadow-card ${accent ? 'bg-gradient-to-br from-accent-light to-accent text-white' : 'bg-white text-brand'}`}>
+    <Link to={to} className={`press rounded-[18px] p-3 shadow-card ${accent ? 'bg-gradient-to-br from-accent-light to-accent text-brand-deep' : 'bg-white text-brand-dark'}`}>
       <p className="text-[24px] font-extrabold leading-none">{value}</p>
-      <p className={`mt-1.5 text-[12px] leading-tight ${accent ? 'text-white/90' : 'text-sub'}`}>{label}</p>
+      <p className={`mt-1.5 text-[12px] leading-tight ${accent ? 'text-brand-deep/85' : 'text-sub'}`}>{label}</p>
     </Link>
   );
 }
@@ -347,7 +347,7 @@ function Kpi({ label, value, to, accent }: { label: string; value: number; to: s
 function Card({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="rounded-[22px] bg-white shadow-card p-4">
-      <h2 className="mb-2 text-[15px] font-bold text-brand">{title}</h2>
+      <h2 className="mb-2 text-[15px] font-bold text-brand-dark">{title}</h2>
       <dl className="space-y-1.5">{children}</dl>
     </section>
   );
@@ -357,7 +357,7 @@ function Line({ label, value, muted, mono }: { label: string; value: string; mut
   return (
     <div className="flex justify-between gap-2 text-[14px]">
       <dt className={`${muted ? 'text-sub' : 'text-ink'} ${mono ? 'font-mono text-[12px]' : ''}`}>{label}</dt>
-      <dd className={`font-semibold ${muted ? 'text-sub' : 'text-brand'}`}>{value}</dd>
+      <dd className={`font-semibold ${muted ? 'text-sub' : 'text-brand-dark'}`}>{value}</dd>
     </div>
   );
 }

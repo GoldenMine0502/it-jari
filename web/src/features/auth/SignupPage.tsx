@@ -91,7 +91,7 @@ export default function SignupPage() {
 
         <div className="rounded-[22px] bg-white p-4 shadow-card">
           <Checkbox checked={agreeTerms && agreePrivacy} onChange={(v) => { setAgreeTerms(v); setAgreePrivacy(v); }}>
-            <b className="font-bold text-brand">모두 동의</b>
+            <b className="font-bold text-brand-dark">모두 동의</b>
           </Checkbox>
           <hr className="my-2 border-line" />
           <Checkbox checked={agreeTerms} onChange={setAgreeTerms}>
@@ -108,7 +108,7 @@ export default function SignupPage() {
         </Button>
         <p className="text-center text-[14px] text-sub">
           이미 회원이에요?{' '}
-          <Link to="/login" className="font-bold text-brand underline">
+          <Link to="/login" className="font-bold text-brand-dark underline">
             로그인
           </Link>
         </p>

@@ -7,7 +7,7 @@ export function Section({ title, extra, children }: { title: string; extra?: Rea
   return (
     <section className="rounded-[26px] bg-white p-5 shadow-card">
       <div className="mb-4 flex flex-wrap items-center gap-2">
-        <h2 className="text-[18px] font-bold tracking-tight text-brand">{title}</h2>
+        <h2 className="text-[18px] font-bold tracking-tight text-brand-dark">{title}</h2>
         {extra}
       </div>
       {children}

@@ -28,15 +28,15 @@ export default function ShopListPage() {
     <Screen title="가게 찾기" tone="mist" tabs>
       {prefs ? (
         <div className="flex animate-fade-up items-end justify-between gap-3 px-1">
-          <p className="text-[24px] font-extrabold leading-snug tracking-tight text-brand">
-            맞는 가게 <span className="text-accent">{results.length}곳</span>
+          <p className="text-[24px] font-extrabold leading-snug tracking-tight text-brand-dark">
+            맞는 가게 <span className="text-accent-deep">{results.length}곳</span>
           </p>
           <Link to="/match" className="shrink-0 text-[13px] font-semibold text-sub underline">
             조건 바꾸기
           </Link>
         </div>
       ) : (
-        <Link to="/match" className="press block animate-fade-up rounded-[22px] bg-gradient-to-br from-brand-light to-brand px-5 py-4 text-white shadow-lift">
+        <Link to="/match" className="press block animate-fade-up rounded-[22px] bg-gradient-to-br from-brand-dark to-brand-deep px-5 py-4 text-white shadow-lift">
           <p className="text-[16px] font-bold">내 조건을 알려 주세요</p>
           <p className="mt-0.5 text-[13px] text-white/75">네 가지만 고르면 잘 맞는 순서로 보여 드려요 →</p>
         </Link>
@@ -73,7 +73,7 @@ function ShopCard({ result: { listing: l, score, reason }, top }: { result: Matc
             {score !== null ? (
               <div className="flex items-center gap-2.5">
                 <ScoreRing score={score} top={top} />
-                <p className="text-[14px] font-bold text-brand">
+                <p className="text-[14px] font-bold text-brand-dark">
                   내 조건과 <span className="text-[17px]">{score}%</span> 맞아요
                 </p>
               </div>
@@ -81,10 +81,10 @@ function ShopCard({ result: { listing: l, score, reason }, top }: { result: Matc
               <span />
             )}
             {l.featured ? (
-              <span className="rounded-full border border-accent px-2 py-0.5 text-[11px] font-bold text-accent">광고</span>
+              <span className="rounded-full border border-accent px-2 py-0.5 text-[11px] font-bold text-accent-deep">광고</span>
             ) : (
               top && (
-                <span className="animate-pop rounded-full bg-gradient-to-r from-accent-light to-accent px-2.5 py-1 text-[11px] font-bold text-white shadow-glow [animation-delay:400ms]">
+                <span className="animate-pop rounded-full bg-gradient-to-r from-accent-light to-accent px-2.5 py-1 text-[11px] font-bold text-brand-deep shadow-glow [animation-delay:400ms]">
                   가장 잘 맞아요
                 </span>
               )
@@ -97,7 +97,7 @@ function ShopCard({ result: { listing: l, score, reason }, top }: { result: Matc
 
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
-          <h2 className="text-[19px] font-bold text-brand">{l.alias}</h2>
+          <h2 className="text-[19px] font-bold text-brand-dark">{l.alias}</h2>
           <p className="mt-1 text-[14px] text-ink">
             {categoryLabel[l.category]} · <b className="font-semibold">{l.years}년</b> · 연 매출 {l.revenueBand}
           </p>
@@ -120,7 +120,7 @@ function ShopCard({ result: { listing: l, score, reason }, top }: { result: Matc
 
       {l.ownerNote && (
         <p className="mt-4 rounded-[16px] bg-mist px-4 py-3 text-[14px] leading-relaxed text-ink">
-          <span className="mr-1 font-semibold text-brand">사장님 한마디</span>“{l.ownerNote}”
+          <span className="mr-1 font-semibold text-brand-dark">사장님 한마디</span>“{l.ownerNote}”
         </p>
       )}
     </Link>
@@ -139,13 +139,13 @@ function ScoreRing({ score, top }: { score: number; top: boolean }) {
 
   return (
     <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden>
-      <circle cx="20" cy="20" r={r} fill="none" stroke="#E8EEEA" strokeWidth="5" />
+      <circle cx="20" cy="20" r={r} fill="none" className="stroke-line" strokeWidth="5" />
       <circle
         cx="20"
         cy="20"
         r={r}
         fill="none"
-        stroke={top ? '#F36A3D' : '#1F6B4C'}
+        className={top ? 'stroke-accent' : 'stroke-brand'}
         strokeWidth="5"
         strokeLinecap="round"
         strokeDasharray={`${(c * shown) / 100} ${c}`}

@@ -2,26 +2,37 @@
 @import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 @import 'tailwindcss';
 
-/* 발표 자료와 같은 색 (명세서 5장) */
+/* 새 브랜드 시안 색 — 에메랄드(고리) · 딥그린(카드) · 골드(누를 것) · 민트 화이트(배경) */
 @theme {
-  --color-brand: #123d2c; /* 주 색 — 짙은 초록 */
-  --color-brand-dark: #0b2a1e;
-  --color-brand-light: #1f6b4c;
-  --color-accent: #f36a3d; /* 강조 — "누를 것"과 차별점에만 */
-  --color-accent-light: #ff8a5c;
-  --color-accent-soft: #fdebe4;
-  --color-ink: #3d5247; /* 본문 글자 */
-  --color-sub: #6b7c73; /* 보조 글자 */
-  --color-mist: #f1f5f2; /* 옅은 배경 (아이폰 '그룹' 배경처럼) */
-  --color-line: #dfe7e2;
+  --color-brand: #18a673; /* 에메랄드 — 로고 고리·포인트·아이콘 (흰 바탕 글자엔 brand-dark) */
+  --color-brand-dark: #0f6e55; /* 딥그린 — 제목·글자·진한 면 */
+  --color-brand-deep: #0b3f31; /* 가장 짙은 초록 — 골드 위 글자, 그라데이션 끝 */
+  --color-brand-light: #3cc28d;
+  --color-accent: #e0a93b; /* 골드 — "누를 것"과 차별점에만 */
+  --color-accent-light: #f2c766;
+  --color-accent-soft: #fbf1da;
+  --color-accent-deep: #8a6212; /* 골드 계열 글자 (흰·옅은 바탕에서 4.5:1 이상) */
+  --color-ink: #1e2b26; /* 본문 글자 */
+  --color-sub: #5f7068; /* 보조 글자 (민트 배경에서도 4.5:1) */
+  --color-mist: #eef7f2; /* 민트 화이트 배경 */
+  --color-line: #dcebe3;
+
+  /* 뜻이 정해진 색 (브랜드와 별개) — 오류·지우기, 확인 표시 */
+  --color-danger: #b42318;
+  --color-danger-strong: #d92d20;
+  --color-danger-soft: #fdecec;
+  --color-stated: #34508a; /* 사장님 말씀 */
+  --color-stated-soft: #eef2fb;
+  --color-unknown: #6d6553; /* 미확인 */
+  --color-unknown-soft: #f3f1ec;
 
   --font-sans: 'Pretendard Variable', Pretendard, 'Noto Sans KR', -apple-system, BlinkMacSystemFont,
     system-ui, sans-serif;
 
   /* 아이폰 느낌의 부드러운 그림자 */
-  --shadow-card: 0 1px 2px rgb(18 61 44 / 0.04), 0 6px 20px -6px rgb(18 61 44 / 0.12);
-  --shadow-lift: 0 2px 4px rgb(18 61 44 / 0.05), 0 16px 36px -12px rgb(18 61 44 / 0.22);
-  --shadow-glow: 0 10px 24px -8px rgb(243 106 61 / 0.55);
+  --shadow-card: 0 1px 2px rgb(15 110 85 / 0.05), 0 6px 20px -6px rgb(15 110 85 / 0.14);
+  --shadow-lift: 0 2px 4px rgb(15 110 85 / 0.06), 0 16px 36px -12px rgb(15 110 85 / 0.26);
+  --shadow-glow: 0 10px 24px -8px rgb(224 169 59 / 0.6); /* 골드 빛 */
 
   /* 튕기듯 멈추는 곡선 (iOS 스프링 흉내) */
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -80,10 +91,10 @@
   }
   @keyframes pulse-ring {
     0% {
-      box-shadow: 0 0 0 0 rgb(243 106 61 / 0.45);
+      box-shadow: 0 0 0 0 rgb(224 169 59 / 0.5);
     }
     100% {
-      box-shadow: 0 0 0 14px rgb(243 106 61 / 0);
+      box-shadow: 0 0 0 14px rgb(224 169 59 / 0);
     }
   }
   @keyframes wiggle {
@@ -140,6 +151,19 @@
   }
 }
 
+/* 히어로 그라데이션 — 에메랄드 → 딥그린 → 골드(왼쪽 아래 모서리에서 번지는 빛).
+   글자가 놓이는 가운데는 딥그린이라 흰 글자 대비가 유지돼요. */
+:root {
+  --gradient-hero:
+    radial-gradient(circle 220px at 0% 100%, rgb(201 162 63 / 0.85) 0%, rgb(201 162 63 / 0) 100%),
+    radial-gradient(circle 190px at 100% 0%, rgb(201 162 63 / 0.4) 0%, rgb(201 162 63 / 0) 100%),
+    linear-gradient(150deg, #1a9a72 0%, #0f6e55 36%, #0c5a46 100%);
+  /* 정보 카드(리포트 머리·내 정보·광고)용 — 글자가 왼쪽에 몰려 있어서 골드는 오른쪽 아래 모서리에만 */
+  --gradient-hero-soft:
+    radial-gradient(circle 170px at 100% 100%, rgb(201 162 63 / 0.75) 0%, rgb(201 162 63 / 0) 100%),
+    linear-gradient(150deg, #189670 0%, #0e6a52 32%, #0b4f3e 100%);
+}
+
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
@@ -147,7 +171,7 @@
     word-break: keep-all; /* 한글이 단어 중간에서 끊기지 않게 */
   }
   body {
-    @apply bg-brand-dark font-sans text-ink antialiased;
+    @apply bg-mist font-sans text-ink antialiased;
   }
   button {
     cursor: pointer;
@@ -174,6 +198,31 @@
   background-color: rgb(255 255 255 / 0.72);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
   backdrop-filter: saturate(180%) blur(20px);
+}
+
+/* 히어로 카드 배경 (그라데이션) */
+@utility bg-hero {
+  background-image: var(--gradient-hero);
+}
+@utility bg-hero-soft {
+  background-image: var(--gradient-hero-soft);
+}
+
+/* 히어로 위에 얹는 유리 막 — 위쪽은 살짝 밝게, 테두리는 빛 반사처럼 */
+@utility glass-hero {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    inset 0 0 0 1px rgb(255 255 255 / 0.14),
+    0 24px 48px -18px rgb(15 110 85 / 0.55);
+}
+
+/* 히어로 위 반투명 버튼 */
+@utility glass-chip {
+  /* 흰 유리 대신 딥그린을 살짝 깔아서, 아래가 골드여도 흰 글자 대비가 4.5:1 을 넘게 */
+  background-color: rgb(11 63 49 / 0.32);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.3);
 }
 
 /* 자식들이 차례로 떠오르게: 각 자식에 style={{'--i': n}} */

@@ -1,15 +1,17 @@
-// 버튼: primary(주황, 누를 것) / outline(옅은 초록 바탕) / dark(짙은 초록) / ghost(글자만) / danger(지우기·탈퇴)
+// 버튼: primary(골드, 누를 것) / outline(옅은 초록 바탕) / dark(딥그린) / glass(히어로 위 반투명) / ghost(글자만) / danger(지우기·탈퇴)
+// 골드 위 글자는 흰색이 아니라 가장 짙은 초록(brand-deep) — 흰 글자는 대비가 2.1:1 밖에 안 나와요.
 // 누르면 살짝 눌렸다가 튕기듯 돌아와요(press).
 import type { ButtonHTMLAttributes } from 'react';
 
-type Variant = 'primary' | 'outline' | 'dark' | 'ghost' | 'danger';
+type Variant = 'primary' | 'outline' | 'dark' | 'glass' | 'ghost' | 'danger';
 
 const styles: Record<Variant, string> = {
-  primary: 'bg-gradient-to-b from-accent-light to-accent text-white shadow-glow hover:brightness-105',
-  outline: 'bg-brand/8 text-brand hover:bg-brand/12',
-  dark: 'bg-gradient-to-b from-brand-light to-brand text-white shadow-lift hover:brightness-110',
-  ghost: 'text-brand hover:bg-brand/6',
-  danger: 'bg-[#fdecec] text-[#d92d20] hover:bg-[#fbdcdc]',
+  primary: 'bg-gradient-to-b from-accent-light to-accent text-brand-deep shadow-glow hover:brightness-105',
+  outline: 'bg-brand/8 text-brand-dark hover:bg-brand/12',
+  dark: 'bg-gradient-to-b from-brand-dark to-brand-deep text-white shadow-lift hover:brightness-110',
+  glass: 'glass-chip text-white hover:brightness-110',
+  ghost: 'text-brand-dark hover:bg-brand/6',
+  danger: 'bg-danger-soft text-danger-strong hover:brightness-95',
 };
 
 const sizes = {

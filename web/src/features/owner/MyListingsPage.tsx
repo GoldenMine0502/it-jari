@@ -20,7 +20,7 @@ export default function MyListingsPage() {
       tone="mist"
       tabs
       right={
-        <button type="button" onClick={() => navigate('/owner/listings/new')} className="flex items-center gap-1 rounded-lg px-2 py-1 text-[14px] font-bold text-accent">
+        <button type="button" onClick={() => navigate('/owner/listings/new')} className="flex items-center gap-1 rounded-lg px-2 py-1 text-[14px] font-bold text-accent-deep">
           <PlusIcon />
           올리기
         </button>
@@ -34,7 +34,7 @@ export default function MyListingsPage() {
           <div className="mt-5">
             <Button onClick={() => navigate('/owner/listings/new')}>가게 올리기</Button>
           </div>
-          <p className="mt-3 font-bold text-accent">못 넘기면 비용은 0원이에요.</p>
+          <p className="mt-3 font-bold text-accent-deep">못 넘기면 비용은 0원이에요.</p>
         </Empty>
       )}
       <ul className="space-y-3">
@@ -74,7 +74,7 @@ function ListingCard({ l, onChanged }: { l: MyListing; onChanged: () => void }) 
     <div className="rounded-[26px] bg-white p-5 shadow-card">
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
-          <Link to={`/shops/${l.id}`} className="text-[19px] font-bold text-brand hover:underline">
+          <Link to={`/shops/${l.id}`} className="text-[19px] font-bold text-brand-dark hover:underline">
             {l.alias}
           </Link>
           <p className="mt-0.5 text-[13px] text-sub">
@@ -88,7 +88,7 @@ function ListingCard({ l, onChanged }: { l: MyListing; onChanged: () => void }) 
         <p className="mt-3 rounded-[16px] bg-mist px-4 py-3 text-[14px] text-ink">코디네이터가 찾아뵙고 확인한 뒤 목록에 올려 드려요.</p>
       )}
       {l.status === 'rejected' && l.rejectReason && (
-        <p className="mt-3 rounded-[16px] bg-[#fdecec] px-4 py-3 text-[14px] text-[#b42318]">
+        <p className="mt-3 rounded-[16px] bg-danger-soft px-4 py-3 text-[14px] text-danger">
           <b>고쳐 주세요:</b> {l.rejectReason}
         </p>
       )}
@@ -126,14 +126,14 @@ function ListingCard({ l, onChanged }: { l: MyListing; onChanged: () => void }) 
             </button>
           )}
           {l.status === 'paused' && !l.rejectReason && (
-            <button type="button" className="font-semibold text-brand underline" disabled={!!busy} onClick={() => setStatus('active')}>
+            <button type="button" className="font-semibold text-brand-dark underline" disabled={!!busy} onClick={() => setStatus('active')}>
               다시 올리기
             </button>
           )}
           {confirmClose ? (
             <span className="flex items-center gap-2">
-              <span className="text-[#b42318]">목록에서 완전히 내릴까요?</span>
-              <button type="button" className="font-bold text-[#b42318] underline" onClick={() => setStatus('closed')}>
+              <span className="text-danger">목록에서 완전히 내릴까요?</span>
+              <button type="button" className="font-bold text-danger underline" onClick={() => setStatus('closed')}>
                 네
               </button>
               <button type="button" className="text-sub underline" onClick={() => setConfirmClose(false)}>
@@ -156,7 +156,7 @@ function Stat({ label, value }: { label: string; value: number | string }) {
   return (
     <div className="rounded-[14px] bg-mist px-2 py-2">
       <dt className="text-[11px] text-sub">{label}</dt>
-      <dd className="mt-0.5 text-[15px] font-bold text-brand">{value}</dd>
+      <dd className="mt-0.5 text-[15px] font-bold text-brand-dark">{value}</dd>
     </div>
   );
 }

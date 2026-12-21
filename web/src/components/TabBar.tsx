@@ -32,13 +32,13 @@ export default function TabBar() {
           to={to}
           end={to === '/'}
           className={({ isActive }) =>
-            `press relative flex flex-col items-center gap-0.5 py-2 text-[11px] font-semibold ${isActive ? 'text-brand' : 'text-sub/70'}`
+            `press relative flex flex-col items-center gap-0.5 py-2 text-[11px] font-semibold ${isActive ? 'text-brand-dark' : 'text-sub'}`
           }
         >
           <Icon />
           {label}
           {!!badge && (
-            <span className="absolute left-1/2 top-1 ml-2 min-w-[18px] rounded-full bg-accent px-1 text-center text-[10px] font-bold leading-[18px] text-white">
+            <span className="absolute left-1/2 top-1 ml-2 min-w-[18px] rounded-full bg-accent px-1 text-center text-[10px] font-bold leading-[18px] text-brand-deep">
               {badge > 99 ? '99+' : badge}
             </span>
           )}
