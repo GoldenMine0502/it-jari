@@ -70,6 +70,36 @@ cd /servers/it_jari/deploy && ITJARI_ALLOW_REMOTE_ENV=1 ./scripts/start.sh prod
 ./scripts/admin.sh prod grant you@example.com     # 개발 머신에서 (SSH 로 서버에서 실행됨)
 ```
 
+## 자동 배포 (서버가 당겨오기)
+
+`main` 이 바뀌면 서버가 2분 안에 알아채고, 직접 받아 와서 빌드하고 컨테이너를 바꾼다.
+밖에서 서버로 들어오는 권한이나 비밀값이 필요 없다 (공개 저장소를 서버가 읽기만 한다).
+
+- 그 커밋의 **검사(CI)가 모두 통과했을 때만** 올린다. 진행 중이면 기다리고, 실패면 건너뛴다.
+- 이미지 태그는 커밋 해시 앞 12자. 최근 5개를 남겨 둔다.
+- 새 버전이 제대로 뜨지 않으면 이전 태그로 되돌린다. 빌드가 실패하면 지금 화면은 그대로다.
+- 서버 nginx 설정과 `env/prod.env` 는 건드리지 않는다. `nginx/it_jari.conf` 가 바뀌면 기록에만 남긴다.
+
+```bash
+# 서버에서 — 최초 1회 (경로·계정이 다르면 deploy/systemd/*.service 를 고쳐서)
+sudo apt-get install -y docker-buildx            # 서버에서 이미지를 빌드하려면 필요
+sudo cp /servers/it_jari/deploy/systemd/itjari-autodeploy.* /etc/systemd/system/
+sudo systemctl daemon-reload && sudo systemctl enable --now itjari-autodeploy.timer
+
+cd /servers/it_jari/deploy
+./scripts/autodeploy.sh --status                 # 지금 태그, 올린 커밋, 멈춤 여부, 마지막 기록
+./scripts/autodeploy.sh --force                  # 검사를 기다리지 않고 지금 main 을 올림
+touch /servers/it_jari/AUTODEPLOY_OFF            # 멈추기 — 발표 직전처럼 화면이 바뀌면 안 될 때
+rm    /servers/it_jari/AUTODEPLOY_OFF            # 다시 켜기
+```
+
+되돌리기: 멈춘 뒤(`AUTODEPLOY_OFF`) `IMAGE_VERSION` 에 예전 태그(`--status` 의 '남아 있는 태그')를 적고
+`ITJARI_ALLOW_REMOTE_ENV=1 ./scripts/start.sh prod`. 멈추지 않으면 다음 차례에 다시 최신으로 올라간다.
+
+- `send_server.sh` 로 직접 올린 버전도 `main` 이 다음에 바뀌면 자동 배포가 덮어쓴다. 다른 브랜치를 올려 둘 때는 먼저 멈춘다.
+- 이미 적용된 마이그레이션 파일을 고친 것은 다시 실행되지 않는다. DB 는 되돌릴 때도 그대로다.
+- 기록: `/servers/it_jari/autodeploy/log`, 빌드·기동 출력은 같은 폴더의 `build.log` · `start.log`.
+
 ## 서버 nginx (최초 1회)
 
 운영 중인 nginx 다. `nginx -t` 가 통과할 때만 `reload` 한다.

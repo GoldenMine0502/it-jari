@@ -1,0 +1,14 @@
+# 잇자리 자동 배포 — main 이 바뀌면 서버가 받아 와서 빌드하고 컨테이너를 바꾼다.
+# 설치: deploy/README.md "자동 배포". 경로(/servers/it_jari)와 계정(ubuntu)이 다르면 고쳐서 쓴다.
+[Unit]
+Description=itjari autodeploy (pull main, build, restart containers)
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+ExecStart=/servers/it_jari/deploy/scripts/autodeploy.sh
+# 빌드까지 포함한 시간. 넘으면 그만두고 다음 차례에 다시 한다.
+TimeoutStartSec=30min
+Nice=10

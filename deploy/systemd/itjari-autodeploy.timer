@@ -1,0 +1,10 @@
+# 2분마다 main 이 바뀌었는지 확인한다. 앞선 실행(빌드)이 아직 돌고 있으면 그 차례는 건너뛴다.
+[Unit]
+Description=itjari autodeploy check (every 2 minutes)
+
+[Timer]
+OnCalendar=*:0/2
+AccuracySec=15s
+
+[Install]
+WantedBy=timers.target
