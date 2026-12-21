@@ -1,5 +1,5 @@
 // 내 조건 입력 — 질문 네 개, 모두 눌러서 골라요. 로그인한 청년이면 계정에도 저장돼요.
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { BUDGETS, RESIDENCES, WANT_CATEGORIES, type Preferences } from '@shared/domain';
 import Button from '../../components/Button';
@@ -28,21 +28,27 @@ export default function MatchPage() {
     loadPreferences(isSeeker).then((p) => p && setDraft(p));
   }, [isSeeker]);
 
-  const set = <K extends keyof Draft>(k: K) => (v: Preferences[K]) => setDraft((d) => ({ ...d, [k]: v }));
+  // 이미 고른 걸 한 번 더 누르면 선택이 풀려요.
+  const set = <K extends keyof Draft>(k: K) => (v: Preferences[K]) =>
+    setDraft((d) => ({ ...d, [k]: d[k] === v ? null : v }));
   const answered = Object.values(draft).filter(Boolean).length;
   const ready = answered === 4;
 
+  // 저장한 뒤 바로 넘어가지 않고 잠깐 "찾는 중"을 보여 줘요.
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+
   const submit = async () => {
-    if (!ready) return;
+    if (!ready || busy) return;
     setBusy(true);
+    setError(null);
     try {
       const p = draft as Preferences;
       await savePreferences(p, isSeeker);
       track('match_submit', { category: p.category, mode: p.mode, budget: p.budget, residence: p.residence });
-      navigate('/shops');
+      timer.current = setTimeout(() => navigate('/shops'), 900);
     } catch (e) {
       setError(errorMessage(e));
-    } finally {
       setBusy(false);
     }
   };
@@ -52,8 +58,17 @@ export default function MatchPage() {
       title="내 조건 알려 주기"
       back
       bottom={
-        <Button onClick={submit} disabled={!ready} loading={busy}>
-          {ready ? '맞는 가게 보기' : `${4 - answered}개만 더 골라 주세요`}
+        <Button onClick={submit} disabled={!ready} aria-busy={busy}>
+          {busy ? (
+            <>
+              <span aria-hidden className="size-5 animate-spin rounded-full border-[2.5px] border-white/40 border-t-white" />
+              강화 가게를 찾고 있어요
+            </>
+          ) : ready ? (
+            '맞는 가게 보기'
+          ) : (
+            `${4 - answered}개만 더 골라 주세요`
+          )}
         </Button>
       }
     >

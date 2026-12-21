@@ -3,6 +3,7 @@
 import { useEffect, type ReactNode } from 'react';
 import { useLocation } from 'react-router-dom';
 import { AppIcon, BrandName } from './Brand';
+import Splash from './Splash';
 
 export default function AppShell({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
@@ -12,6 +13,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="relative min-h-dvh overflow-x-clip bg-brand-dark sm:flex sm:justify-center">
+      <Splash />
       <div aria-hidden className="pointer-events-none fixed inset-0 hidden overflow-hidden sm:block">
         <div className="absolute -left-40 -top-40 size-[520px] animate-float rounded-full bg-brand-light/50 blur-3xl" />
         <div className="absolute -bottom-48 right-[-10%] size-[560px] animate-float-slow rounded-full bg-accent/25 blur-3xl" />
@@ -27,7 +29,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
           <br />
           강화로 들어오는 청년이 이어받아요.
         </p>
-        <p className="mt-10 text-sm text-white/40">팀 인잇 · 인천대학교</p>
+        <p className="mt-10 text-sm text-white/40">in-it · 인천대학교</p>
       </aside>
 
       <div className="relative flex min-h-dvh w-full flex-col bg-white sm:max-w-[480px] sm:shadow-2xl">

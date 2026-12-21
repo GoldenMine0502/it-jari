@@ -73,7 +73,7 @@ export function PrivacyPage() {
         <p>대화 상대에게는 닉네임만 보여요(사장님은 가게 별칭으로). 법에 따른 요청이 아니면 다른 곳에 주지 않아요.</p>
       </Article>
       <Article title="5. 문의">
-        <p>개인정보 담당: 팀 인잇 (연락처는 출시 전에 적을 예정)</p>
+        <p>개인정보 담당: 팀 in-it (연락처는 출시 전에 적을 예정)</p>
       </Article>
     </Screen>
   );

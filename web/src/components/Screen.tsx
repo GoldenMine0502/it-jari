@@ -64,7 +64,7 @@ export function Footer() {
         개인정보처리방침
       </Link>
       <span className="mx-1.5">·</span>
-      팀 인잇
+      in-it
     </footer>
   );
 }

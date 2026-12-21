@@ -22,7 +22,7 @@ export default function HomePage() {
   return (
     <div className="flex flex-1 flex-col bg-mist">
       {/* 위쪽 짙은 초록 영역 — 빛이 천천히 떠다녀요 */}
-      <section className="relative overflow-hidden rounded-b-[36px] bg-gradient-to-br from-brand-light via-brand to-brand-dark px-6 pb-14 pt-[max(56px,calc(env(safe-area-inset-top)+24px))] text-white">
+      <section className="relative overflow-hidden rounded-b-[36px] bg-gradient-to-br from-brand-light via-brand to-brand-dark px-6 pb-14 pt-[max(56px,calc(env(safe-area-inset-top)+2.5rem))] text-white">
         <div aria-hidden className="absolute -right-16 -top-20 size-64 animate-float rounded-full bg-accent/35 blur-3xl" />
         <div aria-hidden className="absolute -bottom-24 -left-10 size-64 animate-float-slow rounded-full bg-[#3fa077]/40 blur-3xl" />
         <div aria-hidden className="absolute -right-8 top-24 size-40 rounded-full border-[16px] border-white/6" />

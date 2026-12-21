@@ -34,6 +34,7 @@ class _MatchScreenState extends State<MatchScreen> {
     });
   }
 
+  // 이미 고른 걸 한 번 더 누르면 선택이 풀려요 (웹과 같아요).
   int get answered => [category, mode, budget, residence].where((v) => v != null).length;
 
   Future<void> submit() async {
@@ -71,10 +72,10 @@ class _MatchScreenState extends State<MatchScreen> {
         const Text('네 가지만 눌러 주시면 맞는 가게를 찾아 드려요.', style: TextStyle(color: C.sub, fontSize: 15)),
         const SizedBox(height: 20),
         if (error != null) ErrorBox(error!),
-        q(1, '하고 싶은 일', ChoiceGroup<String>(options: [for (final e in wantCategoryLabel.entries) Choice(e.key, e.value)], isOn: (v) => v == category, onTap: (v) => setState(() => category = v))),
-        q(2, '잇는 방식', ChoiceGroup<String>(columns: 1, options: [for (final (v, l, h) in modeOptions) Choice(v, l, h)], isOn: (v) => v == mode, onTap: (v) => setState(() => mode = v))),
-        q(3, '준비한 돈', ChoiceGroup<String>(columns: 1, options: [for (final e in budgetLabel.entries) Choice(e.key, e.value)], isOn: (v) => v == budget, onTap: (v) => setState(() => budget = v))),
-        q(4, '강화에 사나요?', ChoiceGroup<String>(columns: 1, options: [for (final e in residenceLabel.entries) Choice(e.key, e.value)], isOn: (v) => v == residence, onTap: (v) => setState(() => residence = v))),
+        q(1, '하고 싶은 일', ChoiceGroup<String>(options: [for (final e in wantCategoryLabel.entries) Choice(e.key, e.value)], isOn: (v) => v == category, onTap: (v) => setState(() => category = category == v ? null : v))),
+        q(2, '잇는 방식', ChoiceGroup<String>(columns: 1, options: [for (final (v, l, h) in modeOptions) Choice(v, l, h)], isOn: (v) => v == mode, onTap: (v) => setState(() => mode = mode == v ? null : v))),
+        q(3, '준비한 돈', ChoiceGroup<String>(columns: 1, options: [for (final e in budgetLabel.entries) Choice(e.key, e.value)], isOn: (v) => v == budget, onTap: (v) => setState(() => budget = budget == v ? null : v))),
+        q(4, '강화에 사나요?', ChoiceGroup<String>(columns: 1, options: [for (final e in residenceLabel.entries) Choice(e.key, e.value)], isOn: (v) => v == residence, onTap: (v) => setState(() => residence = residence == v ? null : v))),
       ]),
       bottomNavigationBar: BottomBar(children: [
         Btn(answered == 4 ? '맞는 가게 보기' : '${4 - answered}개만 더 골라 주세요', loading: busy, onPressed: answered == 4 ? submit : null),
