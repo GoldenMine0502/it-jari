@@ -115,9 +115,9 @@ export default function HomePage() {
               <EntryTile
                 chip="마무리하는 사장님"
                 title="가게를 넘기고 싶어요"
-                sub="못 넘기면 비용은 0원이에요"
+                sub="가입 없이 먼저 적어 볼 수 있어요"
                 Icon={StoreIcon}
-                onClick={() => navigate('/signup?role=owner')}
+                onClick={() => navigate('/owner/listings/new')}
               />
             </>
           )}

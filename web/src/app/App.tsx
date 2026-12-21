@@ -40,7 +40,8 @@ export default function App() {
             <Route path="/my" element={<RequireAuth><MyPage /></RequireAuth>} />
 
             <Route path="/owner/listings" element={<RequireAuth roles={['owner']}><MyListingsPage /></RequireAuth>} />
-            <Route path="/owner/listings/new" element={<RequireAuth roles={['owner']}><ListingFormPage /></RequireAuth>} />
+            {/* 가게 올리기는 가입 전에도 적어 볼 수 있어요 — 등록 신청할 때 가입을 받아요 */}
+            <Route path="/owner/listings/new" element={<RequireAuth roles={['owner']} guestOk><ListingFormPage /></RequireAuth>} />
             <Route path="/owner/listings/:id/edit" element={<RequireAuth roles={['owner']}><ListingFormPage /></RequireAuth>} />
             <Route path="/owner/listings/:id/promote" element={<RequireAuth roles={['owner']}><PromotePage /></RequireAuth>} />
 
