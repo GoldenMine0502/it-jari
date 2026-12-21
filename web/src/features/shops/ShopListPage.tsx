@@ -1,28 +1,36 @@
 // 가게 목록 — 1단계 공개: 이름 없는 요약만. 상위 노출(광고) 가게는 맨 위에 '광고' 표시와 함께.
+// 점수와 순서는 서버가 정해서 보내요. 화면은 받은 대로 보여 줘요.
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { formatManwon, type ListingPublic, type Preferences } from '@shared/domain';
+import { formatManwon, type MatchAxis, type Preferences, type RankedListing } from '@shared/domain';
 import { ModeBadges } from '../../components/Badges';
 import { ChevronIcon, PinIcon } from '../../components/icons';
 import Screen from '../../components/Screen';
 import { Empty, ErrorBox, Loading } from '../../components/States';
 import { categoryLabel } from '../../data/labels';
 import { useAuth } from '../../lib/auth';
-import { rankListings, type MatchResult } from '../../lib/match';
+import { logRanking, prefsQuery } from '../../lib/match';
 import { loadPreferences } from '../../lib/preferences';
 import { nth } from '../../lib/stagger';
 import { useApi } from '../../lib/useApi';
 
 export default function ShopListPage() {
   const { user } = useAuth();
-  const { data, error, loading, reload } = useApi<{ listings: ListingPublic[] }>('/listings');
-  const [prefs, setPrefs] = useState<Preferences | null>(null);
+  // undefined = 조건을 아직 불러오는 중. 조건을 알아야 목록을 한 번만 부를 수 있어요.
+  const [prefs, setPrefs] = useState<Preferences | null | undefined>(undefined);
+  const { data, error, loading, reload } = useApi<{ listings: RankedListing[] }>(
+    prefs === undefined ? null : `/listings${prefsQuery(prefs)}`,
+  );
 
   useEffect(() => {
     loadPreferences(user?.role === 'seeker').then(setPrefs);
   }, [user?.role]);
 
-  const results = data ? rankListings(data.listings, prefs) : [];
+  useEffect(() => {
+    if (data) logRanking(data.listings, prefs ?? null);
+  }, [data]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const results = data?.listings ?? [];
 
   return (
     <Screen title="가게 찾기" tone="mist" tabs>
@@ -44,13 +52,13 @@ export default function ShopListPage() {
       <p className="mt-2 px-1 text-[13px] text-sub">처음에는 가게 이름 없이 요약만 보여 드려요.</p>
 
       <div className="mt-5">
-        {loading && !data && <Loading />}
+        {(prefs === undefined || (loading && !data)) && !error && <Loading />}
         {error && <ErrorBox message={error} onRetry={reload} />}
         {data && results.length === 0 && <Empty title="아직 올라온 가게가 없어요">확인을 마친 가게가 곧 올라와요.</Empty>}
         <ul className="stagger space-y-3.5">
-          {results.map((r, i) => (
-            <li key={r.listing.id} style={nth(i + 1)}>
-              <ShopCard result={r} top={i === 0 && !!prefs && !r.listing.featured} />
+          {results.map((l, i) => (
+            <li key={l.id} style={nth(i + 1)}>
+              <ShopCard listing={l} top={i === 0 && !!prefs && !l.featured} />
             </li>
           ))}
         </ul>
@@ -59,7 +67,9 @@ export default function ShopListPage() {
   );
 }
 
-function ShopCard({ result: { listing: l, score, reason }, top }: { result: MatchResult; top: boolean }) {
+function ShopCard({ listing: l, top }: { listing: RankedListing; top: boolean }) {
+  const score = l.match.fit ? l.match.fit.score : null;
+  const reason = l.match.fit?.reason;
   return (
     <Link
       to={`/shops/${l.id}`}
@@ -91,6 +101,12 @@ function ShopCard({ result: { listing: l, score, reason }, top }: { result: Matc
             )}
           </div>
           {reason && <p className="mt-1.5 text-[13px] text-sub">{reason}</p>}
+          {score !== null && (
+            <div className="mt-2.5 flex flex-wrap gap-1.5">
+              <AxisChip label="버틸 가능성" axis={l.match.viability} />
+              <AxisChip label="성사 가능성" axis={l.match.feasibility} />
+            </div>
+          )}
           <hr className="my-4 border-line/80" />
         </>
       )}
@@ -124,6 +140,15 @@ function ShopCard({ result: { listing: l, score, reason }, top }: { result: Matc
         </p>
       )}
     </Link>
+  );
+}
+
+/** 가게 자체의 점수 — 내 조건과 따로 매겨요 */
+function AxisChip({ label, axis }: { label: string; axis: MatchAxis }) {
+  return (
+    <span title={axis.reason} className="rounded-full bg-mist px-2.5 py-1 text-[12px] text-sub">
+      {label} <b className="font-bold text-brand">{axis.score}점</b>
+    </span>
   );
 }
 
