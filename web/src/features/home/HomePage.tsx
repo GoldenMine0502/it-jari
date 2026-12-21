@@ -9,6 +9,7 @@ import { Footer } from '../../components/Screen';
 import TabBar from '../../components/TabBar';
 import { roleLabel } from '../../data/labels';
 import { useAuth } from '../../lib/auth';
+import { shopsEntry } from '../../lib/preferences';
 import { nth } from '../../lib/stagger';
 
 const promises: { Icon: ComponentType; text: string; sub: string; accent?: boolean }[] = [
@@ -88,7 +89,7 @@ export default function HomePage() {
               )}
               {user?.role === 'seeker' && (
                 <>
-                  <Button onClick={() => navigate('/shops')}>
+                  <Button onClick={() => navigate(shopsEntry())}>
                     맞는 가게 보기
                     <ArrowRightIcon />
                   </Button>

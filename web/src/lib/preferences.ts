@@ -15,6 +15,14 @@ export function loadLocalPreferences(): Preferences | null {
   }
 }
 
+/**
+ * '가게 찾기'로 들어갈 때 어디로 갈지 — 아직 조건을 고르지 않았으면 조건 고르기부터, 골랐으면 바로 목록.
+ * (주소로 /shops 에 직접 오면 조건 없이도 목록을 둘러볼 수 있어요.)
+ */
+export function shopsEntry(): '/shops' | '/match' {
+  return loadLocalPreferences() ? '/shops' : '/match';
+}
+
 export function saveLocalPreferences(p: Preferences): void {
   localStorage.setItem(KEY, JSON.stringify(p));
 }

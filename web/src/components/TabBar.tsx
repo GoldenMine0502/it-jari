@@ -1,6 +1,8 @@
 // 아래 탭 막대 — 역할에 따라 칸이 달라요.
-import { NavLink } from 'react-router-dom';
+import { useEffect, type MouseEvent } from 'react';
+import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../lib/auth';
+import { loadPreferences, shopsEntry } from '../lib/preferences';
 import { ChatIcon, HomeIcon, SearchIcon, ShieldIcon, StoreIcon, UserIcon } from './icons';
 
 interface Item {
@@ -12,6 +14,19 @@ interface Item {
 
 export default function TabBar() {
   const { user, unread } = useAuth();
+  const navigate = useNavigate();
+
+  // 청년이 다른 기기에서 고른 조건을 이 기기에도 받아 둬요 (아래 '가게 찾기'가 조건이 있는지 바로 알 수 있게)
+  useEffect(() => {
+    if (user?.role === 'seeker') void loadPreferences(true);
+  }, [user?.id, user?.role]);
+
+  // '가게 찾기' — 아직 조건을 고르지 않았으면 조건 고르기부터. 관리자는 조건이 없으니 그냥 목록.
+  const pickFirst = (e: MouseEvent, to: string) => {
+    if (to !== '/shops' || user?.role === 'admin' || shopsEntry() === '/shops') return;
+    e.preventDefault();
+    navigate('/match');
+  };
 
   const items: Item[] = [{ to: '/', label: '홈', Icon: HomeIcon }];
   if (!user) {
@@ -31,6 +46,7 @@ export default function TabBar() {
           key={to}
           to={to}
           end={to === '/'}
+          onClick={(e) => pickFirst(e, to)}
           className={({ isActive }) =>
             `press relative flex flex-col items-center gap-0.5 py-2 text-[11px] font-semibold ${isActive ? 'text-brand-dark' : 'text-sub'}`
           }

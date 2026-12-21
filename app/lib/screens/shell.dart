@@ -4,10 +4,12 @@ import 'package:provider/provider.dart';
 
 import '../core/session.dart';
 import '../ui/theme.dart';
+import '../ui/widgets.dart';
 import 'admin.dart';
 import 'auth.dart';
 import 'chats.dart';
 import 'home.dart';
+import 'match.dart';
 import 'my.dart';
 import 'owner.dart';
 import 'shops.dart';
@@ -32,6 +34,20 @@ class _ShellState extends State<Shell> {
 
   void go(int i) => setState(() => index = i);
 
+  /// 탭 고르기. '가게 찾기'는 아직 조건을 고르지 않았으면 조건 고르기부터 (웹과 같아요).
+  /// 관리자는 조건이 없으니 그냥 목록. 고르지 않고 돌아오면 지금 탭 그대로.
+  Future<void> select(int i, String label) async {
+    final s = context.read<Session>();
+    if (label == shopsLabel && !s.isAdmin && await s.loadPreferences() == null) {
+      if (!mounted) return;
+      if (await push<bool>(context, const MatchScreen()) != true) return;
+    }
+    if (mounted) go(i);
+  }
+
+  static const shopsLabel = '가게 찾기';
+  List<_Tab> tabs = const [];
+
   @override
   Widget build(BuildContext context) {
     final s = context.watch<Session>();
@@ -45,11 +61,11 @@ class _ShellState extends State<Shell> {
 
     // 조건이 바뀌면 키가 달라져서 목록 화면이 새로 만들어지고, 서버에서 다시 받아 와요.
     final shops = ShopsScreen(key: ValueKey('shops-${s.prefsVersion}'));
-    final tabs = <_Tab>[_Tab('홈', Icons.home_outlined, HomeScreen(onTab: go))];
+    tabs = <_Tab>[_Tab('홈', Icons.home_outlined, HomeScreen(onTab: (i) => select(i, tabs[i].label)))];
     if (s.user == null) {
-      tabs.addAll([_Tab('가게 찾기', Icons.search, shops), const _Tab('로그인', Icons.person_outline, LoginScreen(embedded: true))]);
+      tabs.addAll([_Tab(shopsLabel, Icons.search, shops), const _Tab('로그인', Icons.person_outline, LoginScreen(embedded: true))]);
     } else {
-      tabs.add(s.isOwner ? const _Tab('내 가게', Icons.storefront_outlined, OwnerListingsScreen()) : _Tab('가게 찾기', Icons.search, shops));
+      tabs.add(s.isOwner ? const _Tab('내 가게', Icons.storefront_outlined, OwnerListingsScreen()) : _Tab(shopsLabel, Icons.search, shops));
       tabs.add(s.isAdmin ? const _Tab('관리', Icons.verified_user_outlined, AdminScreen()) : _Tab('대화', Icons.chat_bubble_outline, const ChatsScreen(), s.unread));
       tabs.add(const _Tab('내 정보', Icons.person_outline, MyScreen()));
     }
@@ -59,7 +75,7 @@ class _ShellState extends State<Shell> {
       body: IndexedStack(index: index, children: [for (final t in tabs) t.page]),
       bottomNavigationBar: NavigationBar(
         selectedIndex: index,
-        onDestinationSelected: go,
+        onDestinationSelected: (i) => select(i, tabs[i].label),
         height: 64,
         destinations: [
           for (final t in tabs)

@@ -68,6 +68,15 @@ void main() {
     expect(find.text('잇-자리'), findsOneWidget);
     expect(find.text('가게를 이어받고 싶어요'), findsOneWidget);
 
+    // 아래 탭 '가게 찾기' — 아직 조건을 안 골랐으면 조건 고르기부터. 고르지 않고 돌아오면 홈 그대로
+    await tester.tap(find.text('가게 찾기'));
+    await tester.pumpAndSettle();
+    expect(find.text('내 조건 알려 주기'), findsOneWidget);
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    expect(find.text('가게를 이어받고 싶어요'), findsOneWidget);
+    expect(find.text('강화읍 떡집 A'), findsNothing);
+
     // 홈에서 들어오면 조건 고르기부터 — 아무것도 고르지 않은 상태
     await tester.tap(find.text('가게를 이어받고 싶어요'));
     await tester.pumpAndSettle();
@@ -85,6 +94,14 @@ void main() {
     expect(find.text('강화읍 떡집 A'), findsOneWidget);
     expect(find.text('조건 바꾸기'), findsOneWidget);
     expect(find.text('내 조건을 알려 주세요'), findsNothing);
+
+    // 조건을 고른 뒤에는 탭이 바로 목록으로 가요
+    await tester.tap(find.text('홈'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('가게 찾기'));
+    await tester.pumpAndSettle();
+    expect(find.text('내 조건 알려 주기'), findsNothing);
+    expect(find.text('강화읍 떡집 A'), findsOneWidget);
 
     // 아래 탭 '로그인'
     await tester.tap(find.text('로그인').last);

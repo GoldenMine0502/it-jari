@@ -49,6 +49,11 @@ test('비로그인: 홈 → 가게 목록 → 리포트 (매출은 잠김, 숫�
   await expect(page.getByRole('heading', { name: '잇-자리' })).toBeVisible();
   await noHorizontalScroll(page);
 
+  // 아래 탭 '가게 찾기'도 조건을 아직 안 골랐으면 조건 고르기부터
+  await page.getByRole('link', { name: '가게 찾기' }).click();
+  await expect(page).toHaveURL(/#\/match/);
+  await page.goBack();
+
   // 홈에서 들어오면 조건 고르기부터 — 아무것도 고르지 않은 상태
   await page.getByRole('button', { name: '가게를 이어받고 싶어요' }).click();
   await expect(page).toHaveURL(/#\/match/);
