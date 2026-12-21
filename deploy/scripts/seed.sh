@@ -1,5 +1,6 @@
 #!/bin/sh
-# 예시 데이터 (사장님·청년·관리자 계정 + 가상 가게 4곳). local 전용.
+# 예시 데이터 (청년·관리자 계정 + 예시 사장님과 가상 가게 10곳 다시 맞추기). local 전용.
+# 사장님과 가게 10곳은 DB 를 처음 만들 때 이미 들어가요 (server/migrations/001_init.sql 맨 아래).
 #   ./scripts/seed.sh local
 # DB 만 띄우고 npm 으로 개발할 때는 저장소 맨 위에서: npm run seed
 set -eu

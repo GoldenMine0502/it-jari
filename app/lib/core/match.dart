@@ -1,67 +1,45 @@
-// 맞는 정도 계산 — 웹(web/src/lib/match.ts)과 같은 규칙.
-//   업종 일치 40 · 잇는 방식 가능 30 · 예산 범위 안 20 · 기본 10 = 100점
-import 'domain.dart';
+// 추천 점수는 서버가 매겨요(server/src/lib/match.ts). 웹(web/src/lib/match.ts)과 같은 역할:
+// 조건을 주소에 붙이고, 받은 점수를 로그에 남겨요.
+import 'package:flutter/foundation.dart';
+
 import 'models.dart';
 
-const budgetRange = {
-  'low': (0, 1000),
-  'mid': (1000, 3000),
-  'high': (3000, 1 << 30),
-};
+/// 조건을 목록·상세 주소 뒤에 붙여요. 조건이 없으면 빈 글자.
+String prefsQuery(Preferences? p) =>
+    p == null ? '' : '?${Uri(queryParameters: p.toJson().map((k, v) => MapEntry(k, '$v'))).query}';
 
-const _toCategory = {'food': '음식점으로', 'cafe': '카페·디저트로', 'retail': '판매 가게로', 'stay': '숙박·체험으로'};
+/// 세 축 (키, 이름, 설명)
+const matchAxes = [
+  ('fit', '맞는 정도', '내가 고른 조건과 맞는지'),
+  ('viability', '버틸 가능성', '가게가 계속 잘될 수 있는지'),
+  ('feasibility', '성사 가능성', '실제로 넘겨받기 쉬운지'),
+];
 
-class MatchResult {
-  final Listing listing;
-  final int? score;
-  final String? reason;
-  MatchResult(this.listing, this.score, this.reason);
+String _n(int? v) => v == null ? '-' : '$v';
+
+/// 목록: 가게마다 몇 점을 받았는지 받은 순서대로
+void logRanking(List<Listing> listings, Preferences? prefs) {
+  debugPrint('[잇-자리 점수] 가게 ${listings.length}곳 ${prefs?.toJson() ?? '(조건 없음)'}');
+  for (var i = 0; i < listings.length; i++) {
+    final l = listings[i];
+    final m = l.match;
+    if (m == null) continue;
+    debugPrint('  ${i + 1}. #${l.id} ${l.alias}${l.featured ? ' (광고)' : ''} — 종합 ${_n(m.overall)} · '
+        '맞는 정도 ${_n(m.fit?.score)} · 버틸 가능성 ${m.viability.score} · 성사 가능성 ${m.feasibility.score}');
+  }
 }
 
-MatchResult scoreListing(Listing l, Preferences p) {
-  var score = 10;
-  final bool? modeOk = p.mode == 'unsure' ? null : l.modes.contains(p.mode);
-  score += modeOk == null ? 15 : (modeOk ? 30 : 0);
-
-  final canConvert = p.mode != 'keep' && (l.modes.contains('change') || l.modes.contains('placeOnly'));
-  var hit = 'none';
-  if (p.category == 'undecided') {
-    hit = 'undecided';
-  } else if (l.category == p.category) {
-    hit = 'same';
-  } else if (canConvert && l.convertibleTo.contains(p.category)) {
-    hit = 'converted';
+/// 리포트: 가게 한 곳의 축별 점수와 항목별 값
+void logMatch(Listing l) {
+  final m = l.match;
+  if (m == null) return;
+  debugPrint('[잇-자리 점수] #${l.id} ${l.alias} — 종합 ${_n(m.overall)}');
+  for (final (key, label, _) in matchAxes) {
+    final a = m.axis(key);
+    if (a == null) continue;
+    debugPrint('  $label ${a.score}점${a.capped ? ' (상한)' : ''} — ${a.reason}');
+    for (final p in a.parts) {
+      debugPrint('    ${p.label} [가중치 ${p.weight}] 값 ${p.value ?? '-'}${p.status == null ? '' : ' · ${p.status}'}${p.locked ? ' · 잠김' : ''} — ${p.note}');
+    }
   }
-  score += switch (hit) { 'same' => 40, 'converted' => 30, 'undecided' => 20, _ => 0 };
-
-  final (bMin, bMax) = budgetRange[p.budget]!;
-  final budgetOk = bMin < l.transferMax && l.transferMin < bMax;
-  if (budgetOk) score += 20;
-
-  String reason;
-  if (hit == 'converted' && modeOk != false) {
-    reason = '${_toCategory[p.category]} 바꿔 잇기가 가능한 자리예요';
-  } else if (hit == 'same' && modeOk == true) {
-    reason = '${categoryLabel[l.category]} 가게를 ${modeLabel[p.mode]} 이을 수 있어요';
-  } else if (!budgetOk) {
-    reason = '예상 양도대금이 준비한 돈과 차이가 있어요';
-  } else if (modeOk == false) {
-    reason = '${l.modes.map((m) => modeLabel[m]).join('·')} 잇기만 가능한 가게예요';
-  } else {
-    reason = '준비한 돈 안에서 시작할 수 있는 가게예요';
-  }
-  return MatchResult(l, score, reason);
-}
-
-/// 상위 노출(광고) 먼저, 그다음 점수 순, 같으면 업력이 긴 가게
-List<MatchResult> rankListings(List<Listing> listings, Preferences? p) {
-  final out = listings.map((l) => p == null ? MatchResult(l, null, null) : scoreListing(l, p)).toList();
-  out.sort((a, b) {
-    final f = (b.listing.featured ? 1 : 0) - (a.listing.featured ? 1 : 0);
-    if (f != 0) return f;
-    final s = (b.score ?? 0) - (a.score ?? 0);
-    if (s != 0) return s;
-    return b.listing.years - a.listing.years;
-  });
-  return out;
 }

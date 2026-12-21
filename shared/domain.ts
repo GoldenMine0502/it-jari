@@ -125,6 +125,7 @@ export interface ListingViewer {
 export interface ListingDetail extends ListingPublic {
   private: ListingPrivate | null; // 볼 수 없으면 null — 숫자를 아예 보내지 않아요
   viewer: ListingViewer;
+  match: ListingMatch;
 }
 
 export interface MyListing extends ListingPublic {
@@ -174,6 +175,44 @@ export const WANT_CATEGORIES: WantCategory[] = [...CATEGORIES, 'undecided'];
 export const WANT_MODES: WantMode[] = [...MODES, 'unsure'];
 export const BUDGETS: Budget[] = ['low', 'mid', 'high'];
 export const RESIDENCES: Residence[] = ['living', 'moving', 'commuting'];
+
+// ── 추천 점수 ──────────────────────────────────────────────────────────
+// 계산은 서버가 해요(server/src/lib/match.ts). 화면은 받은 값을 보여 주기만 해요.
+
+/** 점수를 이루는 항목 하나. value 는 0~1, 자료가 없으면 null(점수에서 빠져요). */
+export interface MatchPart {
+  key: string;
+  label: string;
+  weight: number;
+  value: number | null;
+  status: Status | null; // 이 항목이 기대는 자료의 확인 표시. 확인 표시가 없는 항목은 null
+  locked: boolean; // 사장님이 정보를 공개해야 계산할 수 있는 항목
+  note: string;
+}
+
+/** 축 하나의 점수(0~100)와 그 이유 */
+export interface MatchAxis {
+  score: number;
+  capped: boolean; // 치명적인 항목 때문에 점수 상한이 걸렸어요
+  reason: string;
+  parts: MatchPart[];
+}
+
+/**
+ * 세 축을 따로 매겨요 — 맞는 정도(내 조건) · 버틸 가능성(가게 자체) · 성사 가능성(넘겨받기).
+ * fit 과 overall 은 청년이 조건을 골랐을 때만 있어요. overall 은 목록 순서를 정할 때만 써요.
+ */
+export interface ListingMatch {
+  fit: MatchAxis | null;
+  viability: MatchAxis;
+  feasibility: MatchAxis;
+  overall: number | null;
+}
+
+/** 공개 목록의 한 줄 — 서버가 점수를 매기고 순서를 정해서 보내요. */
+export interface RankedListing extends ListingPublic {
+  match: ListingMatch;
+}
 
 // ── 대화 ───────────────────────────────────────────────────────────────
 

@@ -16,7 +16,6 @@ COPY server/package.json ./
 COPY shared /app/shared
 COPY server/src ./src
 COPY server/migrations ./migrations
-COPY server/seed ./seed
 USER node
 EXPOSE 8787
 HEALTHCHECK --interval=15s --timeout=5s --start-period=40s --retries=5 \

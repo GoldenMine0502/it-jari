@@ -44,12 +44,13 @@ cd deploy && ./scripts/start.sh local && ./scripts/seed.sh local && cd ..
 
 ### 테스트용 계정
 
-`seed.sh local`(또는 `npm run seed`)이 만들어요. **로컬 전용**이고 운영 서버에는 없어요.
+예시 사장님과 예시 가게 10곳은 DB 를 처음 만들 때 같이 들어가요 (`server/migrations/001_init.sql` 맨 아래 — **운영 서버도 마찬가지**라, 밖에서 들어올 수 있는 서버에서는 사장님 비밀번호를 바꿔 주세요).
+청년·관리자 계정은 `seed.sh local`(또는 `npm run seed`)이 만들어요. 이 둘은 **로컬 전용**이고 운영 서버에는 없어요.
 
 | 역할 | 아이디(이메일) | 비밀번호 | 로그인하면 |
 |---|---|---|---|
 | 청년 | `seeker@itjari.test` | `itjari1234` | 가게 찾기 · 문의 · 대화 |
-| 사장님 | `owner@itjari.test` | `itjari1234` | 내 가게(예시 가게 4곳의 주인) · 상위 노출 · 대화 |
+| 사장님 | `owner@itjari.test` | `itjari1234` | 내 가게(예시 가게 10곳의 주인) · 상위 노출 · 대화 |
 | 관리자 | `admin@itjari.test` | `itjari1234` | 아래 탭 **관리** (`#/admin`) — 매물 심사 · 광고 입금 확인 · 중개료 |
 
 - 웹: http://localhost:8088/it_jari/#/login · 앱: 아래 탭 **로그인**

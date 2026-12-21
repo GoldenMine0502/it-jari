@@ -34,7 +34,7 @@ openssl rand -base64 48   # JWT_SECRET
 cd deploy
 cp env/local.env.example env/local.env
 ./scripts/start.sh local          # 전체 빌드 + 기동 → http://localhost:8088/it_jari/
-./scripts/seed.sh local           # 예시 계정 3개 + 가상 가게 4곳 (비밀번호 itjari1234)
+./scripts/seed.sh local           # 청년·관리자 예시 계정 (비밀번호 itjari1234). 예시 사장님 + 가상 가게 10곳은 DB 를 처음 만들 때 들어감
 ./scripts/logs.sh local backend
 ./scripts/shutdown.sh local
 ```
@@ -72,26 +72,30 @@ cd /servers/it_jari/deploy && ITJARI_ALLOW_REMOTE_ENV=1 ./scripts/start.sh prod
 
 ## 서버 nginx (최초 1회)
 
-운영 중인 nginx 다. 기존 설정은 **한 줄(include)만** 추가하고, `nginx -t` 가 통과할 때만 `reload` 한다.
-`home.goldenmine.kr` 은 `arcadestat.app` 등과 같은 server 블록이라, snippet 안에서 Host 를 검사해 다른 도메인의 `/it_jari/` 는 404 를 준다.
+운영 중인 nginx 다. `nginx -t` 가 통과할 때만 `reload` 한다.
+snippet(`deploy/nginx/it_jari.conf`)은 **도메인 맨 위(`/`)에서 바로** 받고, **도메인 제한이 없다** — include 한 server 블록으로 들어오는 요청을 전부 frontend 컨테이너로 넘긴다.
+그래서 이미 `location /` 가 있는 server 블록(`arcadestat.app` 등과 같이 쓰는 블록)에는 넣을 수 없고(`nginx -t` 가 "duplicate location" 으로 막는다), 잇자리 전용 server 블록에 넣는다.
 
 ```bash
 # 서버에서
-CONF=$(sudo grep -rl "home.goldenmine.kr" /etc/nginx/sites-enabled/ | head -1); echo "$CONF"
-sudo cp "$CONF" ~/nginx-backup-$(date +%F-%H%M).conf                     # 1) 백업
-sudo cp /servers/it_jari/deploy/nginx/it_jari.conf /etc/nginx/snippets/it_jari.conf   # 2) snippet
-sudo nano "$CONF"
-#   listen 443 ssl; server_name ... home.goldenmine.kr ...; 블록 안, client_max_body_size 줄 아래에:
+sudo cp /servers/it_jari/deploy/nginx/it_jari.conf /etc/nginx/snippets/it_jari.conf   # 1) snippet
+sudo nano /etc/nginx/sites-available/it_jari                                          # 2) 전용 server 블록
+#   server {
+#       listen 443 ssl;                 # 인증서·server_name 은 쓰는 도메인에 맞게
+#       server_name _;
 #       include /etc/nginx/snippets/it_jari.conf;
+#   }
+sudo ln -s /etc/nginx/sites-available/it_jari /etc/nginx/sites-enabled/it_jari
 sudo nginx -t && sudo systemctl reload nginx                               # 3) 검사 통과 시에만
-curl -sI https://home.goldenmine.kr/it_jari/ | head -1                     # 200
-curl -s  https://home.goldenmine.kr/it_jari/api/health                     # {"ok":true,...}
-curl -sI https://arcadestat.app/it_jari/ | head -1                         # 404 (다른 도메인은 막힘)
+curl -sI https://<도메인>/ | head -1                                       # 302 → /it_jari/
+curl -sI https://<도메인>/it_jari/ | head -1                               # 200
+curl -s  https://<도메인>/it_jari/api/health                               # {"ok":true,...}
 ```
 
-되돌리기: include 줄을 지우고(또는 백업으로 덮고) `sudo nginx -t && sudo systemctl reload nginx`.
+되돌리기: `sudo rm /etc/nginx/sites-enabled/it_jari && sudo nginx -t && sudo systemctl reload nginx`.
 
-- snippet 은 `^~` 로 잡아서 같은 블록의 정규식 location 이 `/it_jari/` 를 가로채지 못한다.
+- 화면 주소는 `/it_jari/` 로 남는다. 컨테이너 nginx 가 `/` 를 `/it_jari/` 로 보낸다 (화면이 그 경로로 빌드돼 있다 — `web/vite.config.ts` 의 `base`).
+- snippet 은 `^~` 로 잡아서 같은 블록의 정규식 location 이 요청을 가로채지 못한다.
 - snippet 에는 `add_header` 가 없어 server 블록의 보안 헤더(HSTS 등)가 그대로 붙는다.
 - 실시간 알림(SSE)은 backend 가 `X-Accel-Buffering: no` 를 보내고 25초마다 ping 해서 별도 설정이 필요 없다.
 - `WEB_PORT` 를 바꾸면 snippet 의 `127.0.0.1:18081` 도 같이 바꾼다 (`setup.sh prod` 가 확인).

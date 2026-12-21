@@ -72,6 +72,51 @@ class ListingPrivate {
       );
 }
 
+/// 추천 점수 — 계산은 서버가 해요(server/src/lib/match.ts). 이름은 shared/domain.ts 의 Match* 와 같아요.
+class MatchPart {
+  final String key;
+  final String label;
+  final int weight;
+  final double? value; // 0~1, 자료가 없으면 null
+  final String? status;
+  final bool locked; // 사장님이 정보를 공개해야 계산할 수 있는 항목
+  final String note;
+  MatchPart.fromJson(Json j)
+      : key = j['key'] as String,
+        label = j['label'] as String,
+        weight = _i(j['weight']),
+        value = (j['value'] as num?)?.toDouble(),
+        status = j['status'] as String?,
+        locked = j['locked'] == true,
+        note = j['note'] as String? ?? '';
+}
+
+class MatchAxis {
+  final int score;
+  final bool capped;
+  final String reason;
+  final List<MatchPart> parts;
+  MatchAxis.fromJson(Json j)
+      : score = _i(j['score']),
+        capped = j['capped'] == true,
+        reason = j['reason'] as String? ?? '',
+        parts = (j['parts'] as List? ?? []).map((p) => MatchPart.fromJson(_m(p)!)).toList();
+}
+
+class ListingMatch {
+  final MatchAxis? fit; // 청년이 조건을 골랐을 때만
+  final MatchAxis viability;
+  final MatchAxis feasibility;
+  final int? overall;
+  ListingMatch.fromJson(Json j)
+      : fit = j['fit'] == null ? null : MatchAxis.fromJson(_m(j['fit'])!),
+        viability = MatchAxis.fromJson(_m(j['viability'])!),
+        feasibility = MatchAxis.fromJson(_m(j['feasibility'])!),
+        overall = _ni(j['overall']);
+
+  MatchAxis? axis(String key) => switch (key) { 'fit' => fit, 'viability' => viability, 'feasibility' => feasibility, _ => null };
+}
+
 class Listing {
   final int id;
   final String alias;
@@ -93,6 +138,7 @@ class Listing {
   final Map<String, String> verification;
   final String status;
   final bool featured;
+  final ListingMatch? match; // 공개 목록·상세에만
   // 상세 / 내 매물 / 관리자
   final ListingPrivate? private;
   final Json? viewer;
@@ -124,6 +170,7 @@ class Listing {
         verification = (_m(j['verification']) ?? {}).map((k, v) => MapEntry(k, '$v')),
         status = j['status'] as String,
         featured = j['featured'] == true,
+        match = j['match'] == null ? null : ListingMatch.fromJson(_m(j['match'])!),
         private = j['private'] == null ? null : ListingPrivate.fromJson(_m(j['private'])!),
         viewer = _m(j['viewer']),
         viewCount = _i(j['viewCount']),

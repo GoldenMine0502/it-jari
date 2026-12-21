@@ -1,4 +1,5 @@
 // 가게 찾기 — 이름 없는 요약. 상위 노출(광고) 가게는 맨 위에 '광고' 표시.
+// 점수와 순서는 서버가 정해서 보내요. 화면은 받은 대로 보여 줘요.
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -31,11 +32,13 @@ class _ShopsScreenState extends State<ShopsScreen> {
   Future<void> load() async {
     final s = context.read<Session>();
     try {
-      final r = await s.api.get('/listings');
       final p = await s.loadPreferences();
+      final r = await s.api.get('/listings${prefsQuery(p)}');
+      final got = (r['listings'] as List).map((j) => Listing.fromJson(j as Json)).toList();
+      logRanking(got, p);
       if (!mounted) return;
       setState(() {
-        listings = (r['listings'] as List).map((j) => Listing.fromJson(j as Json)).toList();
+        listings = got;
         prefs = p;
         error = null;
       });
@@ -46,7 +49,7 @@ class _ShopsScreenState extends State<ShopsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final results = listings == null ? <MatchResult>[] : rankListings(listings!, prefs);
+    final results = listings ?? <Listing>[];
     return Scaffold(
       backgroundColor: C.mist,
       appBar: AppBar(title: const Text('가게 찾기')),
@@ -85,7 +88,7 @@ class _ShopsScreenState extends State<ShopsScreen> {
           if (error != null) ErrorBox(error!, onRetry: load),
           if (listings == null && error == null) const Loading(),
           if (listings != null && results.isEmpty) const EmptyView('아직 올라온 가게가 없어요', body: '확인을 마친 가게가 곧 올라와요.'),
-          for (var i = 0; i < results.length; i++) ShopCard(results[i], top: i == 0 && prefs != null && !results[i].listing.featured, onChanged: load),
+          for (var i = 0; i < results.length; i++) ShopCard(results[i], top: i == 0 && prefs != null && !results[i].featured, onChanged: load),
         ]),
       ),
     );
@@ -93,14 +96,15 @@ class _ShopsScreenState extends State<ShopsScreen> {
 }
 
 class ShopCard extends StatelessWidget {
-  final MatchResult r;
+  final Listing l;
   final bool top;
   final VoidCallback onChanged;
-  const ShopCard(this.r, {super.key, required this.top, required this.onChanged});
+  const ShopCard(this.l, {super.key, required this.top, required this.onChanged});
 
   @override
   Widget build(BuildContext context) {
-    final l = r.listing;
+    final fit = l.match?.fit;
+    final m = l.match;
     return GestureDetector(
       onTap: () async {
         await push(context, ReportScreen(id: l.id));
@@ -115,21 +119,30 @@ class ShopCard extends StatelessWidget {
           border: Border.all(color: l.featured ? C.accent.withValues(alpha: 0.5) : (top ? C.brand : Colors.transparent), width: 2),
         ),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          if (r.score != null || l.featured) ...[
+          if (fit != null || l.featured) ...[
             Row(children: [
-              if (r.score != null) ...[
+              if (fit != null) ...[
                 SizedBox(
                   width: 32,
                   height: 32,
-                  child: CircularProgressIndicator(value: r.score! / 100, strokeWidth: 4, color: C.brand, backgroundColor: C.line),
+                  child: CircularProgressIndicator(value: fit.score / 100, strokeWidth: 4, color: C.brand, backgroundColor: C.line),
                 ),
                 const SizedBox(width: 10),
-                Text('내 조건과 ${r.score}% 맞아요', style: const TextStyle(fontWeight: FontWeight.w700, color: C.brand)),
+                Text('내 조건과 ${fit.score}% 맞아요', style: const TextStyle(fontWeight: FontWeight.w700, color: C.brand)),
               ],
               const Spacer(),
               if (l.featured) const Pill('광고', fg: C.accent, outline: true) else if (top) const Pill('가장 잘 맞아요', bg: C.brand, fg: Colors.white),
             ]),
-            if (r.reason != null) Padding(padding: const EdgeInsets.only(top: 6), child: Text(r.reason!, style: const TextStyle(fontSize: 13, color: C.sub))),
+            if (fit != null) Padding(padding: const EdgeInsets.only(top: 6), child: Text(fit.reason, style: const TextStyle(fontSize: 13, color: C.sub))),
+            // 가게 자체의 점수 — 내 조건과 따로 매겨요
+            if (fit != null && m != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 10),
+                child: Wrap(spacing: 6, runSpacing: 6, children: [
+                  Pill('버틸 가능성 ${m.viability.score}점', fg: C.brand),
+                  Pill('성사 가능성 ${m.feasibility.score}점', fg: C.brand),
+                ]),
+              ),
             const Divider(height: 28, color: C.line),
           ],
           Text(l.alias, style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700, color: C.brand)),

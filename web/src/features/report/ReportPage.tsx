@@ -8,12 +8,15 @@ import { ErrorBox, Loading } from '../../components/States';
 import { listingStatusMeta, stageMeta } from '../../data/labels';
 import { api, errorMessage } from '../../lib/api';
 import { useAuth } from '../../lib/auth';
+import { logMatch, prefsQuery } from '../../lib/match';
+import { loadLocalPreferences } from '../../lib/preferences';
 import { track } from '../../lib/track';
 import { useApi } from '../../lib/useApi';
 import AssetsSection from './sections/AssetsSection';
 import LegendSection from './sections/LegendSection';
 import MoneySection from './sections/MoneySection';
 import PlaceSection from './sections/PlaceSection';
+import ScoreSection from './sections/ScoreSection';
 import SummarySection from './sections/SummarySection';
 import { nth } from '../../lib/stagger';
 
@@ -21,13 +24,19 @@ export default function ReportPage() {
   const { id } = useParams();
   const navigate = useNavigate();
   const { user } = useAuth();
-  const { data, error, loading, reload } = useApi<{ listing: ListingDetail }>(`/listings/${id}`);
+  // 이 기기에 남아 있는 조건을 같이 보내면 서버가 '맞는 정도'까지 매겨 줘요.
+  const [prefs] = useState(loadLocalPreferences);
+  const { data, error, loading, reload } = useApi<{ listing: ListingDetail }>(`/listings/${id}${prefsQuery(prefs)}`);
   const [busy, setBusy] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
 
   useEffect(() => {
     if (data) track('shop_view', { listingId: Number(id), unlocked: !!data.listing.private });
   }, [data?.listing.id]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    if (data) logMatch(data.listing, data.listing.match);
+  }, [data]);
 
   // 로그인/역할이 바뀌면 보이는 범위가 달라져요
   useEffect(() => {
@@ -96,15 +105,18 @@ export default function ReportPage() {
       <div className="stagger space-y-3.5 [&>*:first-child]:animate-none">
         <SummarySection listing={l} />
         <div style={nth(1)}>
-          <PlaceSection listing={l} />
+          <ScoreSection match={l.match} canSetPrefs={!user || user.role === 'seeker'} />
         </div>
         <div style={nth(2)}>
-          <AssetsSection listing={l} />
+          <PlaceSection listing={l} />
         </div>
         <div style={nth(3)}>
-          <MoneySection listing={l} loggedIn={!!user} onInquire={inquire} />
+          <AssetsSection listing={l} />
         </div>
         <div style={nth(4)}>
+          <MoneySection listing={l} loggedIn={!!user} onInquire={inquire} />
+        </div>
+        <div style={nth(5)}>
           <LegendSection />
         </div>
       </div>
