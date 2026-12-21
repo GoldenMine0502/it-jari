@@ -13,7 +13,7 @@ export function ModeBadges({ modes }: { modes: Mode[] }) {
   return (
     <div className="flex flex-wrap gap-1.5">
       {modes.map((m) => (
-        <span key={m} className="rounded-full bg-brand/8 px-2.5 py-1 text-xs font-semibold text-brand">
+        <span key={m} className="rounded-full bg-brand/8 px-2.5 py-1 text-xs font-semibold text-brand-dark">
           {modeLabel[m]} 잇기
         </span>
       ))}
@@ -26,10 +26,10 @@ export function StatusMark({ status, compact = false }: { status: Status; compac
   const Icon = statusIcon[status];
   const tone =
     status === 'verified'
-      ? 'bg-brand/8 text-brand'
+      ? 'bg-brand/8 text-brand-dark'
       : status === 'stated'
-        ? 'bg-[#eef2fb] text-[#34508a]'
-        : 'bg-[#f3f1ec] text-[#6d6553]';
+        ? 'bg-stated-soft text-stated'
+        : 'bg-unknown-soft text-unknown';
   return (
     <span
       title={meta.desc}

@@ -20,7 +20,7 @@ export default function MoneySection({ listing, loggedIn, onInquire }: Props) {
       title="매출과 임대 조건"
       extra={
         !p && (
-          <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-brand-light to-brand px-2 py-0.5 text-[11px] font-semibold text-white">
+          <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-brand-dark to-brand-deep px-2 py-0.5 text-[11px] font-semibold text-white">
             <LockIcon size={11} />
             잠김
           </span>
@@ -57,7 +57,7 @@ function Locked({ listing, loggedIn, onInquire }: Props) {
         <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
           <div className="h-full w-full animate-shimmer bg-gradient-to-r from-transparent via-white/60 to-transparent" />
         </div>
-        <div className="absolute inset-0 flex items-center justify-center bg-white/30 text-brand">
+        <div className="absolute inset-0 flex items-center justify-center bg-white/30 text-brand-dark">
           <span className="flex size-16 animate-wiggle items-center justify-center rounded-[20px] bg-white shadow-lift">
             <LockIcon />
           </span>
@@ -66,10 +66,10 @@ function Locked({ listing, loggedIn, onInquire }: Props) {
 
       <p className="mt-4 text-[15px] leading-relaxed text-ink">
         최근 3년 매출, 월세와 보증금, 건물주 확인 내용은{' '}
-        <b className="font-semibold text-brand">사장님과 대화를 시작하고, 사장님이 '정보 공개'를 누르면</b> 볼 수 있어요.
+        <b className="font-semibold text-brand-dark">사장님과 대화를 시작하고, 사장님이 '정보 공개'를 누르면</b> 볼 수 있어요.
       </p>
       {waiting ? (
-        <p className="mt-3 rounded-[16px] bg-accent-soft px-4 py-3 text-[14px] font-semibold text-accent">
+        <p className="mt-3 rounded-[16px] bg-accent-soft px-4 py-3 text-[14px] font-semibold text-accent-deep">
           문의를 보냈어요. 사장님이 정보를 공개하면 여기가 풀려요.
         </p>
       ) : (
@@ -104,23 +104,23 @@ function Unlocked({ listing, p }: { listing: ListingDetail; p: ListingPrivate })
             <div className="mt-2 h-44 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={data} margin={{ top: 24, right: 8, left: 8, bottom: 0 }}>
-                  <XAxis dataKey="year" axisLine={false} tickLine={false} tick={{ fill: '#6B7C73', fontSize: 13 }} />
+                  <XAxis dataKey="year" axisLine={false} tickLine={false} tick={{ fill: 'var(--color-sub)', fontSize: 13 }} />
                   <Bar dataKey="amount" radius={[8, 8, 0, 0]} maxBarSize={56} isAnimationActive={!reduceMotion} animationDuration={700}>
                     {data.map((_, i) => (
-                      <Cell key={i} fill={i === last ? '#123D2C' : '#A9BDB2'} />
+                      <Cell key={i} fill={i === last ? 'var(--color-brand-dark)' : 'var(--color-line)'} />
                     ))}
                     <LabelList
                       dataKey="amount"
                       position="top"
                       formatter={(v) => formatManwon(Number(v)).replace(' 원', '')}
-                      style={{ fill: '#3D5247', fontSize: 12, fontWeight: 600 }}
+                      style={{ fill: 'var(--color-ink)', fontSize: 12, fontWeight: 600 }}
                     />
                   </Bar>
                 </BarChart>
               </ResponsiveContainer>
             </div>
             {trend !== null && (
-              <p className="mt-2 animate-fade-up rounded-[16px] bg-mist px-4 py-3 text-[15px] font-semibold text-brand">
+              <p className="mt-2 animate-fade-up rounded-[16px] bg-mist px-4 py-3 text-[15px] font-semibold text-brand-dark">
                 지난해보다 {trend > 0 ? `+${trend}` : trend}% {trend < 0 ? '줄었어요' : trend > 0 ? '늘었어요' : '같아요'}
               </p>
             )}

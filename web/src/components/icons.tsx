@@ -151,3 +151,16 @@ export const LeafIcon = ({ size = 20 }: { size?: number }) => (
     <path d="M5 19l7-7" />
   </svg>
 );
+
+export const CalendarIcon = ({ size = 20 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" {...base} aria-hidden>
+    <rect x="4" y="5" width="16" height="15" rx="2.5" />
+    <path d="M8 3v4M16 3v4M4 10h16M8 14h3M8 17h6" />
+  </svg>
+);
+
+export const ArrowRightIcon = ({ size = 18 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" {...base} strokeWidth={2.4} aria-hidden>
+    <path d="M5 12h14M13 6l6 6-6 6" />
+  </svg>
+);

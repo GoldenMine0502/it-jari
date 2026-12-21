@@ -30,17 +30,17 @@ export default function Splash() {
   return (
     <div
       aria-hidden
-      className="pointer-events-none fixed inset-0 z-50 flex animate-splash-out flex-col items-center justify-center bg-gradient-to-br from-brand-light via-brand to-brand-dark text-white"
+      className="pointer-events-none fixed inset-0 z-50 flex animate-splash-out flex-col items-center justify-center bg-hero text-white"
     >
-      <div className="absolute -right-16 top-10 size-64 rounded-full bg-accent/30 blur-3xl" />
+      <div className="absolute -left-16 -top-10 size-64 rounded-full bg-white/10 blur-3xl" />
       <div className="animate-pop">
         <AppIcon size={96} />
       </div>
-      <p className="mt-6 animate-fade-up text-[40px] font-extrabold tracking-tight [animation-delay:250ms]">
+      <p className="mt-6 animate-fade-up text-[40px] [animation-delay:250ms]">
         <BrandName />
       </p>
-      <p className="mt-2 animate-fade-up text-[15px] text-white/70 [animation-delay:400ms]">닫힐 자리를, 이을 자리로</p>
-      <p className="absolute bottom-10 animate-fade-up text-[13px] font-semibold tracking-[0.2em] text-white/45 [animation-delay:550ms]">
+      <p className="mt-2 animate-fade-up text-[15px] text-white/85 [animation-delay:400ms]">닫힐 자리를, 이을 자리로</p>
+      <p className="absolute bottom-10 animate-fade-up text-[13px] font-semibold tracking-[0.2em] text-white/60 [animation-delay:550ms]">
         in-it
       </p>
     </div>

@@ -4,12 +4,12 @@ import type { InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTML
 export function Field({ label, hint, error, children }: { label: string; hint?: string; error?: string | null; children: ReactNode }) {
   return (
     <div className="px-0.5">
-      <p className="mb-2 text-[15px] font-bold text-brand">
+      <p className="mb-2 text-[15px] font-bold text-brand-dark">
         {label}
         {hint && <span className="ml-2 text-[12px] font-medium text-sub">{hint}</span>}
       </p>
       {children}
-      {error && <p className="mt-1.5 text-[13px] text-[#d92d20]">{error}</p>}
+      {error && <p className="mt-1.5 text-[13px] text-danger-strong">{error}</p>}
     </div>
   );
 }
@@ -48,7 +48,7 @@ export function Checkbox({ checked, onChange, children }: { checked: boolean; on
         type="checkbox"
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
-        className="mt-0.5 size-5 shrink-0 accent-[#123d2c]"
+        className="mt-0.5 size-5 shrink-0 accent-brand-dark"
       />
       <span className="text-[14px] leading-relaxed text-ink">{children}</span>
     </label>

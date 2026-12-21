@@ -31,7 +31,7 @@ export default function ChoiceGroup<T extends string>({ options, value, onChange
             onClick={() => onChange(o.value)}
             className={`press flex items-center gap-3 rounded-[18px] px-4 py-3.5 text-left ${
               on
-                ? 'bg-gradient-to-br from-brand-light to-brand text-white shadow-lift'
+                ? 'bg-gradient-to-br from-brand-dark to-brand-deep text-white shadow-lift'
                 : 'bg-white text-ink shadow-card hover:bg-white/80'
             }`}
           >
@@ -46,7 +46,7 @@ export default function ChoiceGroup<T extends string>({ options, value, onChange
             <span
               aria-hidden
               className={`flex size-[22px] shrink-0 items-center justify-center rounded-full ${
-                on ? 'animate-pop bg-white text-brand' : 'border-2 border-line'
+                on ? 'animate-pop bg-white text-brand-dark' : 'border-2 border-line'
               }`}
             >
               {on && <CheckIcon size={13} />}

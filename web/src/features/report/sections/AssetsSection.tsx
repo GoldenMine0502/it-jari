@@ -18,7 +18,7 @@ export default function AssetsSection({ listing: l }: { listing: ListingDetail }
         <div className="grid grid-cols-2 gap-2">
           {cells.map((c) => (
             <div key={c.key} className="rounded-[18px] bg-mist p-3.5">
-              <p className="text-[15px] font-bold text-brand">{c.key}</p>
+              <p className="text-[15px] font-bold text-brand-dark">{c.key}</p>
               <p className="mt-1 text-[13px] leading-snug text-ink">{c.text}</p>
             </div>
           ))}
@@ -26,7 +26,7 @@ export default function AssetsSection({ listing: l }: { listing: ListingDetail }
       )}
       <div className="mt-3 flex items-start justify-between gap-2 rounded-[18px] border border-line/80 px-4 py-3">
         <p className="text-[14px] leading-relaxed text-ink">
-          <span className="font-semibold text-brand">가능한 업종 </span>
+          <span className="font-semibold text-brand-dark">가능한 업종 </span>
           {l.convertibleTo.map((c) => categoryLabel[c]).join('·')}
           {l.allowedUse && <span className="block text-[13px] text-sub">{l.allowedUse}</span>}
         </p>

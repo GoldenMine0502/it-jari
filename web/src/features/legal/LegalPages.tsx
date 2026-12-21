@@ -5,7 +5,7 @@ import Screen from '../../components/Screen';
 
 function Draft() {
   return (
-    <p className="mb-5 rounded-[18px] bg-[#fff4e5] px-4 py-3 text-[13px] font-semibold text-[#9a5b00]">
+    <p className="mb-5 rounded-[18px] bg-accent-soft px-4 py-3 text-[13px] font-semibold text-accent-deep">
       초안이에요. 정식 출시 전에 법률 검토를 받아 고칠 예정이에요.
     </p>
   );
@@ -14,7 +14,7 @@ function Draft() {
 function Article({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="mb-6">
-      <h2 className="mb-2 text-[16px] font-bold text-brand">{title}</h2>
+      <h2 className="mb-2 text-[16px] font-bold text-brand-dark">{title}</h2>
       <div className="space-y-2 text-[14px] leading-relaxed text-ink">{children}</div>
     </section>
   );
@@ -27,7 +27,7 @@ export function TermsPage() {
     <Screen title="이용약관" back tone="white">
       <Draft />
       <Article title="1. 서비스">
-        <p>잇-자리는 강화군에서 은퇴하려는 사장님의 가게(자리·단골·설비·방식)를 이어받을 사람과 연결하는 서비스예요.</p>
+        <p>잇자리는 강화군에서 은퇴하려는 사장님의 가게(자리·단골·설비·방식)를 이어받을 사람과 연결하는 서비스예요.</p>
       </Article>
       <Article title="2. 회원">
         <p>청년(이어받을 사람)과 사장님(넘길 사람)으로 가입해요. 사장님 대신 상인회 간사님이나 가족이 가입할 수 있어요.</p>
@@ -45,10 +45,10 @@ export function TermsPage() {
         <p>
           상위 노출(광고)은 {Object.values(PRICING.adPlans).map((p) => `${p.label} ${formatWon(p.priceWon)}`).join(', ')}이에요. 입금을 확인한 때부터 시작돼요.
         </p>
-        <p>부동산 임대차 계약은 잇-자리가 아니라 제휴 공인중개사가 진행하고, 그 중개보수는 공인중개사에게 따로 내요.</p>
+        <p>부동산 임대차 계약은 잇자리가 아니라 제휴 공인중개사가 진행하고, 그 중개보수는 공인중개사에게 따로 내요.</p>
       </Article>
       <Article title="5. 책임">
-        <p>잇-자리는 정보 확인과 연결을 돕지만, 최종 계약은 당사자끼리 맺어요. '사장님 말씀'·'미확인' 표시가 붙은 내용은 직접 확인해 주세요.</p>
+        <p>잇자리는 정보 확인과 연결을 돕지만, 최종 계약은 당사자끼리 맺어요. '사장님 말씀'·'미확인' 표시가 붙은 내용은 직접 확인해 주세요.</p>
       </Article>
     </Screen>
   );

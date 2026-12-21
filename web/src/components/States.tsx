@@ -12,7 +12,7 @@ export function Loading({ label = '불러오는 중…' }: { label?: string }) {
 
 export function ErrorBox({ message, onRetry }: { message: string; onRetry?: () => void }) {
   return (
-    <div className="rounded-[18px] bg-[#fdecec] px-4 py-3 text-[14px] text-[#b42318]" role="alert">
+    <div className="rounded-[18px] bg-danger-soft px-4 py-3 text-[14px] text-danger" role="alert">
       {message}
       {onRetry && (
         <button type="button" onClick={onRetry} className="ml-2 font-bold underline">
@@ -26,7 +26,7 @@ export function ErrorBox({ message, onRetry }: { message: string; onRetry?: () =
 export function Empty({ title, children }: { title: string; children?: ReactNode }) {
   return (
     <div className="flex flex-col items-center px-4 py-14 text-center">
-      <p className="text-[17px] font-bold text-brand">{title}</p>
+      <p className="text-[17px] font-bold text-brand-dark">{title}</p>
       {children && <div className="mt-2 text-[14px] leading-relaxed text-sub">{children}</div>}
     </div>
   );

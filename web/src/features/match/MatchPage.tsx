@@ -142,7 +142,7 @@ function Question({
 }) {
   return (
     <section style={nth(i)}>
-      <h2 className="mb-3 flex items-center gap-2 px-1 text-[17px] font-bold text-brand">
+      <h2 className="mb-3 flex items-center gap-2 px-1 text-[17px] font-bold text-brand-dark">
         <span
           className={`flex size-6 items-center justify-center rounded-full text-[12px] font-bold text-white transition-colors duration-300 ${
             done ? 'bg-brand-light' : 'bg-accent'

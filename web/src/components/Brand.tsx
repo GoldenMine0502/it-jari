@@ -1,28 +1,78 @@
-// 서비스 이름 "잇-자리". 가운데 줄표(이어 주는 선)만 주황으로 칠해요.
-export const BRAND = '잇-자리';
+// 서비스 이름 [잇자리]와 로고.
+// 로고: 에메랄드에서 골드로 이어지는 둥근 고리(끝) 안에 초록 새싹(시작)이 걸쳐 ∞/S 모양을 이뤄요.
+//       "끝과 시작을 잇는다". 24px 에서도 뭉개지지 않게 선 두 개 + 잎 하나로만 그려요.
+import { useId } from 'react';
+
+export const BRAND = '잇자리';
 
 export function BrandName({ className = '' }: { className?: string }) {
+  return <span className={`font-extrabold tracking-tight ${className}`}>{BRAND}</span>;
+}
+
+type Tone = 'color' | 'light';
+
+// 로고 색 — CSS 변수(index.css @theme)를 그대로 써서 토큰과 어긋나지 않게
+const tones: Record<Tone, { ring: [string, string]; leaf: [string, string]; vein: string; stem: [string, string] }> = {
+  color: {
+    ring: ['var(--color-brand)', 'var(--color-accent)'],
+    leaf: ['var(--color-brand-light)', 'var(--color-brand-dark)'],
+    vein: 'rgb(255 255 255 / 0.85)',
+    stem: ['var(--color-accent)', 'var(--color-brand)'],
+  },
+  // 짙은 초록·그라데이션 위에 올릴 때
+  light: {
+    ring: ['#ffffff', 'var(--color-accent-light)'],
+    leaf: ['var(--color-mist)', 'var(--color-brand-light)'],
+    vein: 'rgb(15 110 85 / 0.55)',
+    stem: ['var(--color-accent-light)', '#ffffff'],
+  },
+};
+
+/** 로고 마크만 (배경 없음) */
+export function LogoMark({ size = 32, tone = 'color' }: { size?: number; tone?: Tone }) {
+  const id = useId().replace(/[^a-zA-Z0-9_-]/g, '');
+  const t = tones[tone];
   return (
-    <span className={className}>
-      잇<span className="text-accent">-</span>자리
-    </span>
+    <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden focusable="false" className="shrink-0">
+      <defs>
+        <linearGradient id={`${id}r`} x1="0.15" y1="0.1" x2="0.85" y2="0.95">
+          <stop offset="0.3" stopColor={t.ring[0]} />
+          <stop offset="0.8" stopColor={t.ring[1]} />
+        </linearGradient>
+        <linearGradient id={`${id}l`} x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stopColor={t.leaf[0]} />
+          <stop offset="1" stopColor={t.leaf[1]} />
+        </linearGradient>
+        <linearGradient id={`${id}s`} x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stopColor={t.stem[0]} />
+          <stop offset="1" stopColor={t.stem[1]} />
+        </linearGradient>
+      </defs>
+      {/* 고리 — 오른쪽 위가 열려 있고, 그 틈으로 새싹이 자라 나와요 */}
+      <path d="M38.4 18.6A17.5 17.5 0 1 1 19.5 8.8" fill="none" stroke={`url(#${id}r)`} strokeWidth="4.6" strokeLinecap="round" />
+      {/* 새싹 줄기 — 고리 안쪽에서 S 로 휘어 올라 잎으로 이어져요 */}
+      <path d="M10.5 35C14 27.5 21.5 33.5 23.5 27" fill="none" stroke={`url(#${id}s)`} strokeWidth="4" strokeLinecap="round" />
+      {/* 잎 */}
+      <path d="M22.5 28C21.5 18 29 10.5 42 8C42.5 20 35.5 27.5 22.5 28Z" fill={`url(#${id}l)`} />
+      <path d="M25 25.5C29 20.5 33.5 15.5 39 11" fill="none" stroke={t.vein} strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
   );
 }
 
-/** 앱 아이콘처럼 생긴 작은 로고 타일 */
-export function AppIcon({ size = 56 }: { size?: number }) {
+/**
+ * 앱 아이콘처럼 생긴 로고.
+ * - tile(기본): 흰 둥근 타일 위에 로고 — 알림 배너·시작 화면처럼 '앱 아이콘' 자리
+ * - mark: 타일 없이 로고만 — 머리글·히어로
+ */
+export function AppIcon({ size = 56, variant = 'tile', tone = 'color' }: { size?: number; variant?: 'tile' | 'mark'; tone?: Tone }) {
+  if (variant === 'mark') return <LogoMark size={size} tone={tone} />;
   return (
     <span
       aria-hidden
       style={{ width: size, height: size, borderRadius: size * 0.27 }}
-      className="relative inline-flex items-center justify-center overflow-hidden bg-gradient-to-br from-white to-[#e6efe9] shadow-lift"
+      className="relative inline-flex shrink-0 items-center justify-center overflow-hidden bg-gradient-to-br from-white to-mist shadow-lift ring-1 ring-line/60"
     >
-      <svg width={size * 0.62} height={size * 0.62} viewBox="0 0 32 32">
-        {/* 두 개의 고리가 이어지는 모양 = 가게를 잇는다 */}
-        <circle cx="12" cy="16" r="7" fill="none" stroke="#123D2C" strokeWidth="3.4" />
-        <circle cx="20" cy="16" r="7" fill="none" stroke="#F36A3D" strokeWidth="3.4" />
-        <path d="M12 9a7 7 0 016.2 3.8" fill="none" stroke="#123D2C" strokeWidth="3.4" strokeLinecap="round" />
-      </svg>
+      <LogoMark size={size * 0.78} />
     </span>
   );
 }
