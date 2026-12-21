@@ -5,7 +5,7 @@
 팀 in-it(인천대학교). 강화군에서 은퇴하려는 사장님의 가게(자리·단골·설비·방식)를 청년이 이어받도록 연결하는 플랫폼이에요.
 웹과 앱(Flutter)이 같은 API를 써요.
 
-- 운영 주소: `https://home.goldenmine.kr/it_jari/`
+- 운영 주소: `https://161-33-226-46.sslip.io/it_jari/`
   휴대폰 사파리·크롬에서 **홈 화면에 추가**하면 주소창 없이 앱처럼 열려요(아이콘·시작 화면 포함).
 - 수익 모델: **중개료**(이어받기 성사 때 양도대금의 3%, 사장님·청년 각각, 최소 30만 원) + **상위 노출 광고료**(7일 3만 원 / 30일 9만 원).
   금액은 가정이에요. `shared/domain.ts` 의 `PRICING` 과 `app/lib/core/domain.dart` 를 같이 고치면 돼요(앱 테스트가 둘이 같은지 확인해요).
@@ -76,7 +76,7 @@ API 주소는 `app/env/<env>.json` 으로 빌드할 때 넣어요 (`--dart-defin
 | env | 파일 | API |
 |---|---|---|
 | local | `app/env/local.json` | `http://127.0.0.1:8787/api` (안드로이드 에뮬레이터 `http://10.0.2.2:8787/api`) |
-| prod | `app/env/prod.json` | `https://home.goldenmine.kr/it_jari/api` |
+| prod | `app/env/prod.json` | `https://161-33-226-46.sslip.io/it_jari/api` |
 
 ```bash
 cd app

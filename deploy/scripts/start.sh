@@ -31,6 +31,6 @@ if [ "$ENV_NAME" = local ]; then
     echo "화면: http://localhost:$(env_value WEB_PORT || true)/it_jari/   (WEB_PORT 기본 8088)"
     echo "예시 데이터: ./scripts/seed.sh local"
 else
-    echo "화면: https://home.goldenmine.kr/it_jari/"
+    echo "화면: 서버 nginx 가 받는 주소의 /it_jari/  (README 의 운영 주소)"
 fi
 echo "로그: ./scripts/logs.sh $ENV_NAME [서비스]"

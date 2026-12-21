@@ -84,7 +84,7 @@ app_version() {
 ssh_target() {
     case "$ENV_NAME" in
         prod)
-            SSH_HOST="${SEND_HOST:-taewon@home.goldenmine.kr}"
+            SSH_HOST="${SEND_HOST:-itjari}"   # ~/.ssh/config 의 호스트 별칭
             SSH_PORT="${SEND_PORT:-22}"
             SSH_PATH="${SEND_PATH:-/servers/it_jari}"
             ;;

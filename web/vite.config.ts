@@ -3,7 +3,7 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
-// 운영 주소가 https://home.goldenmine.kr/it_jari/ 라서 개발 서버도 같은 경로로 띄워요.
+// 운영에서 화면이 /it_jari/ 아래에 있어서 개발 서버도 같은 경로로 띄워요.
 //   npm run dev → http://localhost:5173/it_jari/   (API 는 /it_jari/api → 127.0.0.1:8787)
 const API_TARGET = process.env.API_TARGET ?? 'http://127.0.0.1:8787';
 
