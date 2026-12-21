@@ -14,7 +14,7 @@ function Draft() {
 function Article({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="mb-6">
-      <h2 className="mb-2 text-[16px] font-bold text-brand-dark">{title}</h2>
+      <h2 className="mb-2 text-[16px] font-bold text-ink">{title}</h2>
       <div className="space-y-2 text-[14px] leading-relaxed text-ink">{children}</div>
     </section>
   );

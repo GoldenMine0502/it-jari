@@ -59,7 +59,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
         <p className="mt-6 text-6xl text-ink">
           <BrandName />
         </p>
-        <p className="mt-4 text-2xl font-extrabold tracking-tight text-brand-dark">끝과 시작을 함께.</p>
+        <p className="mt-4 text-2xl font-bold tracking-tight text-brand-dark">끝과 시작을 함께.</p>
         <p className="mt-3 text-lg font-medium leading-relaxed text-ink/85">
           은퇴하는 가게의 자리와 단골을
           <br />

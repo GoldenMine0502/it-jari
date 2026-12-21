@@ -66,7 +66,7 @@ export default function PromotePage() {
     >
       <div className="rounded-[26px] bg-hero-soft p-5 text-white shadow-lift">
         <p className="text-[13px] font-semibold text-white/90">가게 찾기 목록 맨 위에</p>
-        <p className="mt-1 text-[21px] font-extrabold leading-snug">더 많은 청년에게 먼저 보여요</p>
+        <p className="mt-1 text-[21px] font-bold leading-snug">더 많은 청년에게 먼저 보여요</p>
         <p className="mt-2 text-[14px] leading-relaxed text-white/90">
           '광고' 표시와 함께 목록 맨 위에 올라가요. 청년의 조건과 맞는 정도는 그대로 보여요.
         </p>
@@ -83,7 +83,7 @@ export default function PromotePage() {
         </section>
       ) : (
         <section className="mt-6">
-          <h2 className="mb-3 text-[16px] font-bold text-brand-dark">기간 고르기</h2>
+          <h2 className="mb-3 text-[16px] font-bold text-ink">기간 고르기</h2>
           <ChoiceGroup<AdPlan>
             name="기간"
             columns={1}
@@ -103,7 +103,7 @@ export default function PromotePage() {
 
       {err && <div className="mt-4"><ErrorBox message={err} /></div>}
 
-      <h2 className="mb-2 mt-8 text-[16px] font-bold text-brand-dark">신청 내역</h2>
+      <h2 className="mb-2 mt-8 text-[16px] font-bold text-ink">신청 내역</h2>
       {loading && !data && <Loading />}
       {error && <ErrorBox message={error} onRetry={reload} />}
       {data && data.orders.length === 0 && <p className="text-[14px] text-sub">아직 없어요.</p>}

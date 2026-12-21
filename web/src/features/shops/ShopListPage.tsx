@@ -36,7 +36,7 @@ export default function ShopListPage() {
     <Screen title="가게 찾기" tone="mist" tabs>
       {prefs ? (
         <div className="flex animate-fade-up items-end justify-between gap-3 px-1">
-          <p className="text-[24px] font-extrabold leading-snug tracking-tight text-brand-dark">
+          <p className="text-[24px] font-bold leading-snug tracking-tight text-brand-dark">
             맞는 가게 <span className="text-accent-deep">{results.length}곳</span>
           </p>
           <Link to="/match" className="shrink-0 text-[13px] font-semibold text-sub underline">
@@ -44,9 +44,9 @@ export default function ShopListPage() {
           </Link>
         </div>
       ) : (
-        <Link to="/match" className="press block animate-fade-up rounded-[22px] bg-gradient-to-br from-brand-dark to-brand-deep px-5 py-4 text-white shadow-lift">
+        <Link to="/match" className="press block animate-fade-up rounded-[22px] bg-brand-dark px-5 py-4 text-white shadow-lift">
           <p className="text-[16px] font-bold">내 조건을 알려 주세요</p>
-          <p className="mt-0.5 text-[13px] text-white/75">네 가지만 고르면 잘 맞는 순서로 보여 드려요 →</p>
+          <p className="mt-0.5 text-[13px] text-white/90">네 가지만 고르면 잘 맞는 순서로 보여 드려요 →</p>
         </Link>
       )}
       <p className="mt-2 px-1 text-[13px] text-sub">처음에는 가게 이름 없이 요약만 보여 드려요.</p>
@@ -94,7 +94,7 @@ function ShopCard({ listing: l, top }: { listing: RankedListing; top: boolean })
               <span className="rounded-full border border-accent px-2 py-0.5 text-[11px] font-bold text-accent-deep">광고</span>
             ) : (
               top && (
-                <span className="animate-pop rounded-full bg-gradient-to-r from-accent-light to-accent px-2.5 py-1 text-[11px] font-bold text-brand-deep shadow-glow [animation-delay:400ms]">
+                <span className="animate-pop rounded-full bg-accent px-2.5 py-1 text-[11px] font-bold text-brand-deep shadow-glow [animation-delay:400ms]">
                   가장 잘 맞아요
                 </span>
               )
@@ -113,7 +113,7 @@ function ShopCard({ listing: l, top }: { listing: RankedListing; top: boolean })
 
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
-          <h2 className="text-[19px] font-bold text-brand-dark">{l.alias}</h2>
+          <h2 className="text-[19px] font-bold text-ink">{l.alias}</h2>
           <p className="mt-1 text-[14px] text-ink">
             {categoryLabel[l.category]} · <b className="font-semibold">{l.years}년</b> · 연 매출 {l.revenueBand}
           </p>
@@ -147,7 +147,7 @@ function ShopCard({ listing: l, top }: { listing: RankedListing; top: boolean })
 function AxisChip({ label, axis }: { label: string; axis: MatchAxis }) {
   return (
     <span title={axis.reason} className="rounded-full bg-mist px-2.5 py-1 text-[12px] text-sub">
-      {label} <b className="font-bold text-brand">{axis.score}점</b>
+      {label} <b className="font-bold text-brand-dark">{axis.score}점</b>
     </span>
   );
 }

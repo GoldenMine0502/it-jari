@@ -25,24 +25,21 @@ export default function TabBar() {
   }
 
   return (
-    <nav className="glass sticky bottom-0 z-30 grid border-t border-black/5 pb-[env(safe-area-inset-bottom)]" style={{ gridTemplateColumns: `repeat(${items.length}, 1fr)` }}>
+    <nav className="glass sticky bottom-0 z-30 grid rounded-t-[22px] border-t border-line/70 pb-[env(safe-area-inset-bottom)]" style={{ gridTemplateColumns: `repeat(${items.length}, 1fr)` }}>
       {items.map(({ to, label, Icon, badge }) => (
         <NavLink
           key={to}
           to={to}
           end={to === '/'}
           className={({ isActive }) =>
-            `press relative flex flex-col items-center gap-0.5 pb-1.5 pt-1.5 text-[11px] font-semibold ${isActive ? 'text-brand-dark' : 'text-sub'}`
+            `press relative flex flex-col items-center gap-0.5 pb-1.5 pt-2 text-[11px] font-semibold ${isActive ? 'text-brand-dark' : 'text-sub'}`
           }
         >
           {({ isActive }) => (
             <>
-              {/* 지금 있는 탭은 아이콘 뒤에 옅은 초록 알약이 톡 튀어나와요 */}
-              <span className="relative flex h-8 w-14 items-center justify-center">
-                {isActive && <span aria-hidden className="absolute inset-0 animate-pop rounded-full bg-brand/12" />}
-                <span className="relative">
-                  <Icon />
-                </span>
+              {/* 지금 있는 탭은 아이콘이 톡 튀어 올라요 */}
+              <span className={`flex h-7 items-center justify-center ${isActive ? 'animate-pop' : ''}`}>
+                <Icon />
               </span>
               {label}
               {!!badge && (
