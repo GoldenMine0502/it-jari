@@ -22,7 +22,7 @@ export default function HomePage() {
   const { user } = useAuth();
 
   return (
-    <div className="relative flex flex-1 flex-col overflow-hidden bg-mist">
+    <div className="relative flex flex-1 flex-col overflow-clip bg-mist">
       {/* 민트 배경 위로 초록·골드 빛이 천천히 떠다녀요 */}
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute -right-24 top-40 size-72 animate-float rounded-full bg-brand-light/25 blur-3xl" />
