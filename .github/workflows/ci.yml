@@ -31,8 +31,11 @@ jobs:
     defaults: { run: { working-directory: app } }
     steps:
       - uses: actions/checkout@v4
+      # 개발에 쓰는 Flutter 버전으로 고정해요. 최신 stable(3.47 이상)은 package:flutter/material.dart 를
+      # 지원 중단(deprecated)으로 표시해서 flutter analyze 가 실패해요. 대체 패키지(material_ui · cupertino_ui)는
+      # Flutter 3.47 이상이 필요하니, 그쪽으로 옮길 때 이 버전도 같이 올려요.
       - uses: subosito/flutter-action@v2
-        with: { channel: stable, cache: true }
+        with: { channel: stable, flutter-version: 3.44.0, cache: true }
       - run: flutter pub get
       - run: flutter analyze
       - run: flutter test

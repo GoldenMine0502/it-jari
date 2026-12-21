@@ -14,13 +14,13 @@ import 'models.dart';
 
 /// 앱 환경과 API 주소 — 빌드할 때 env 파일로 넣어요 (scripts/run.sh · scripts/build.sh 가 붙여 줘요).
 ///   flutter run   --dart-define-from-file=env/local.json   → 로컬 도커 백엔드 (:8787)
-///   flutter build --dart-define-from-file=env/prod.json    → https://home.goldenmine.kr/it_jari/api
+///   flutter build --dart-define-from-file=env/prod.json    → https://161-33-226-46.sslip.io/it_jari/api
 /// env 파일 없이 실행하면 디버그는 local, 릴리스는 prod 로 봐요.
 const appEnv = String.fromEnvironment(
   'ENV',
   defaultValue: kReleaseMode ? 'prod' : 'local',
 );
-const prodApiBase = 'https://home.goldenmine.kr/it_jari/api';
+const prodApiBase = 'https://161-33-226-46.sslip.io/it_jari/api';
 const _apiBase = String.fromEnvironment('API_BASE');
 const _apiBaseAndroid = String.fromEnvironment(
   'API_BASE_ANDROID',
