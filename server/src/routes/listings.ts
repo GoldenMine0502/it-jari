@@ -1,7 +1,14 @@
 // 매물: 목록·상세(단계별 공개)·사장님의 등록/수정/상태 변경·상위 노출 신청
 import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
-import { PRICING, stageAtLeast, type AdPlan, type ListingDetail, type Stage } from '../../../shared/domain.ts';
+import {
+  PRICING,
+  stageAtLeast,
+  type AdPlan,
+  type ListingDetail,
+  type RankedListing,
+  type Stage,
+} from '../../../shared/domain.ts';
 import { config } from '../config.ts';
 import { all, iso, json, one, run } from '../db.ts';
 import { badRequest, conflict, forbidden, notFound } from '../lib/errors.ts';
@@ -17,27 +24,35 @@ import {
   rowToPublic,
   type ListingRow,
 } from '../lib/listings.ts';
+import { prefsFromQuery, rankListings, scoreListing } from '../lib/match.ts';
 import { requireRole, requireUser } from '../lib/session.ts';
 
 const idParam = z.object({ id: z.coerce.number().int().positive() });
 
 export default async function listingRoutes(app: FastifyInstance) {
-  /** 공개 목록 — 올라가 있는(active) 매물만, 이름 없는 요약. 순서는 화면에서 내 조건으로 다시 매겨요. */
-  app.get('/api/listings', async () => {
+  /**
+   * 공개 목록 — 올라가 있는(active) 매물만, 이름 없는 요약.
+   * 점수와 순서는 여기서 정해요. 청년이 고른 조건은 주소 뒤에 붙여 보내요(?category=…&mode=…&budget=…&residence=…).
+   * 가게를 걸러 내지는 않아요 — 조건에 안 맞는 가게도 점수와 이유를 붙여 아래쪽에 보여 줘요.
+   */
+  app.get('/api/listings', async (req): Promise<{ listings: RankedListing[] }> => {
+    const prefs = prefsFromQuery(req.query);
     const rows = await all<ListingRow>(
       `SELECT * FROM listings WHERE status = 'active'
         ORDER BY (featured_until IS NOT NULL AND featured_until > NOW(3)) DESC, approved_at DESC`,
     );
-    return { listings: rows.map(rowToPublic) };
+    return { listings: rankListings(rows.map(rowToPublic), prefs) };
   });
 
   /**
    * 상세. 비공개(매출·임대 조건)는 아래 경우에만 보내요.
    *  - 사장님 본인, 관리자
    *  - 사장님이 '정보 공개'를 누른 대화의 청년 (그만둔 대화는 다시 닫혀요)
+   * 점수도 같은 규칙을 따라요 — 비공개 값은 볼 수 있는 사람에게 계산할 때만 써요.
    */
   app.get('/api/listings/:id', async (req): Promise<{ listing: ListingDetail }> => {
     const { id } = idParam.parse(req.params);
+    const prefs = prefsFromQuery(req.query);
     const row = await one<ListingRow>('SELECT * FROM listings WHERE id = ?', [id]);
     if (!row) throw notFound('가게');
 
@@ -59,11 +74,14 @@ export default async function listingRoutes(app: FastifyInstance) {
     }
 
     const canSeePrivate = isOwner || isAdmin || stageAtLeast(conv?.stage ?? null, 'disclosed');
+    const pub = rowToPublic(row);
+    const priv = canSeePrivate ? rowToPrivate(row) : null;
     return {
       listing: {
-        ...rowToPublic(row),
-        private: canSeePrivate ? rowToPrivate(row) : null,
+        ...pub,
+        private: priv,
         viewer: { isOwner, isAdmin, conversationId: conv?.id ?? null, stage: conv?.stage ?? null },
+        match: scoreListing(pub, priv, prefs),
       },
     };
   });

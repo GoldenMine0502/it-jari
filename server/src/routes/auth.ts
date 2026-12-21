@@ -1,17 +1,11 @@
 // 회원가입·로그인(JWT)·토큰 갱신·내 정보·조건(선호) 저장·탈퇴
 import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
-import {
-  BUDGETS,
-  RESIDENCES,
-  WANT_CATEGORIES,
-  WANT_MODES,
-  type AuthResponse,
-  type Preferences,
-} from '../../../shared/domain.ts';
+import { type AuthResponse, type Preferences } from '../../../shared/domain.ts';
 import { all, one, run, tx } from '../db.ts';
 import { badRequest, conflict, HttpError } from '../lib/errors.ts';
 import { DUMMY_HASH, hashPassword, verifyPassword } from '../lib/password.ts';
+import { prefsSchema } from '../lib/match.ts';
 import { limit } from '../lib/rateLimit.ts';
 import { issueTokens, requireUser, revokeAllSessions, revokeRefresh, rotateTokens, toUser } from '../lib/session.ts';
 
@@ -41,13 +35,6 @@ const signupSchema = z.object({
 const loginSchema = z.object({
   email: z.string().trim().toLowerCase().max(190),
   password: z.string().max(200),
-});
-
-const prefsSchema = z.object({
-  category: z.enum(WANT_CATEGORIES),
-  mode: z.enum(WANT_MODES),
-  budget: z.enum(BUDGETS),
-  residence: z.enum(RESIDENCES),
 });
 
 interface UserRow {
