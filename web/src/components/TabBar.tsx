@@ -32,15 +32,25 @@ export default function TabBar() {
           to={to}
           end={to === '/'}
           className={({ isActive }) =>
-            `press relative flex flex-col items-center gap-0.5 py-2 text-[11px] font-semibold ${isActive ? 'text-brand-dark' : 'text-sub'}`
+            `press relative flex flex-col items-center gap-0.5 pb-1.5 pt-1.5 text-[11px] font-semibold ${isActive ? 'text-brand-dark' : 'text-sub'}`
           }
         >
-          <Icon />
-          {label}
-          {!!badge && (
-            <span className="absolute left-1/2 top-1 ml-2 min-w-[18px] rounded-full bg-accent px-1 text-center text-[10px] font-bold leading-[18px] text-brand-deep">
-              {badge > 99 ? '99+' : badge}
-            </span>
+          {({ isActive }) => (
+            <>
+              {/* 지금 있는 탭은 아이콘 뒤에 옅은 초록 알약이 톡 튀어나와요 */}
+              <span className="relative flex h-8 w-14 items-center justify-center">
+                {isActive && <span aria-hidden className="absolute inset-0 animate-pop rounded-full bg-brand/12" />}
+                <span className="relative">
+                  <Icon />
+                </span>
+              </span>
+              {label}
+              {!!badge && (
+                <span className="absolute left-1/2 top-1 ml-2.5 min-w-[18px] rounded-full bg-accent px-1 text-center text-[10px] font-bold leading-[18px] text-brand-deep shadow-card">
+                  {badge > 99 ? '99+' : badge}
+                </span>
+              )}
+            </>
           )}
         </NavLink>
       ))}

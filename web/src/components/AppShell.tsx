@@ -24,14 +24,15 @@ export default function AppShell({ children }: { children: ReactNode }) {
 
       {/* 틀 바깥 소개 — 아주 넓은 화면에서만 */}
       <aside className="relative hidden animate-fade-up lg:mr-20 lg:flex lg:max-w-xs lg:flex-col">
-        <AppIcon size={72} />
+        <AppIcon size={72} animated />
         <p className="mt-6 text-6xl text-ink">
           <BrandName />
         </p>
-        <p className="mt-4 text-lg font-medium leading-relaxed text-ink/85">
+        <p className="mt-4 text-2xl font-extrabold tracking-tight text-brand-dark">끝과 시작을 함께.</p>
+        <p className="mt-3 text-lg font-medium leading-relaxed text-ink/85">
           은퇴하는 가게의 자리와 단골을
           <br />
-          강화로 들어오는 청년이 이어받아요.
+          다음 사장님이 이어받아요.
         </p>
         <p className="mt-10 text-sm text-sub">in-it · 인천대학교</p>
       </aside>

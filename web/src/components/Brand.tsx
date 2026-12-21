@@ -33,7 +33,7 @@ const tones: Record<Tone, { ring: [string, string]; leaf: [string, string]; vein
 };
 
 /** 로고 마크만 (배경 없음) */
-export function LogoMark({ size = 32, tone = 'color' }: { size?: number; tone?: Tone }) {
+export function LogoMark({ size = 32, tone = 'color', animated = false }: { size?: number; tone?: Tone; animated?: boolean }) {
   const id = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const t = tones[tone];
   return (
@@ -53,12 +53,28 @@ export function LogoMark({ size = 32, tone = 'color' }: { size?: number; tone?: 
         </linearGradient>
       </defs>
       {/* 고리 — 오른쪽 위가 열려 있고, 그 틈으로 새싹이 자라 나와요 */}
-      <path d="M38.4 18.6A17.5 17.5 0 1 1 19.5 8.8" fill="none" stroke={`url(#${id}r)`} strokeWidth="4.6" strokeLinecap="round" />
+      <path
+        d="M38.4 18.6A17.5 17.5 0 1 1 19.5 8.8"
+        fill="none"
+        stroke={`url(#${id}r)`}
+        strokeWidth="4.6"
+        strokeLinecap="round"
+        {...(animated && { pathLength: 1, strokeDasharray: 1, className: 'animate-logo-ring' })}
+      />
       {/* 새싹 줄기 — 고리 안쪽에서 S 로 휘어 올라 잎으로 이어져요 */}
-      <path d="M10.5 35C14 27.5 21.5 33.5 23.5 27" fill="none" stroke={`url(#${id}s)`} strokeWidth="4" strokeLinecap="round" />
-      {/* 잎 */}
-      <path d="M22.5 28C21.5 18 29 10.5 42 8C42.5 20 35.5 27.5 22.5 28Z" fill={`url(#${id}l)`} />
-      <path d="M25 25.5C29 20.5 33.5 15.5 39 11" fill="none" stroke={t.vein} strokeWidth="1.5" strokeLinecap="round" />
+      <path
+        d="M10.5 35C14 27.5 21.5 33.5 23.5 27"
+        fill="none"
+        stroke={`url(#${id}s)`}
+        strokeWidth="4"
+        strokeLinecap="round"
+        {...(animated && { pathLength: 1, strokeDasharray: 1, className: 'animate-logo-stem' })}
+      />
+      {/* 잎 — animated 면 줄기 끝(왼쪽 아래)에서 돋아나요 */}
+      <g className={animated ? 'animate-logo-leaf [transform-box:fill-box] [transform-origin:0%_100%]' : undefined}>
+        <path d="M22.5 28C21.5 18 29 10.5 42 8C42.5 20 35.5 27.5 22.5 28Z" fill={`url(#${id}l)`} />
+        <path d="M25 25.5C29 20.5 33.5 15.5 39 11" fill="none" stroke={t.vein} strokeWidth="1.5" strokeLinecap="round" />
+      </g>
     </svg>
   );
 }
@@ -68,15 +84,25 @@ export function LogoMark({ size = 32, tone = 'color' }: { size?: number; tone?: 
  * - tile(기본): 흰 둥근 타일 위에 로고 — 알림 배너·시작 화면처럼 '앱 아이콘' 자리
  * - mark: 타일 없이 로고만 — 머리글·히어로
  */
-export function AppIcon({ size = 56, variant = 'tile', tone = 'color' }: { size?: number; variant?: 'tile' | 'mark'; tone?: Tone }) {
-  if (variant === 'mark') return <LogoMark size={size} tone={tone} />;
+export function AppIcon({
+  size = 56,
+  variant = 'tile',
+  tone = 'color',
+  animated = false,
+}: {
+  size?: number;
+  variant?: 'tile' | 'mark';
+  tone?: Tone;
+  animated?: boolean;
+}) {
+  if (variant === 'mark') return <LogoMark size={size} tone={tone} animated={animated} />;
   return (
     <span
       aria-hidden
       style={{ width: size, height: size, borderRadius: size * 0.27 }}
       className="relative inline-flex shrink-0 items-center justify-center overflow-hidden bg-gradient-to-br from-white to-mist shadow-lift ring-1 ring-line/60"
     >
-      <LogoMark size={size * 0.78} />
+      <LogoMark size={size * 0.78} animated={animated} />
     </span>
   );
 }

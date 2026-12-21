@@ -34,12 +34,12 @@ export default function Splash() {
     >
       <div className="absolute -left-16 -top-10 size-64 rounded-full bg-white/10 blur-3xl" />
       <div className="animate-pop">
-        <AppIcon size={96} />
+        <AppIcon size={96} animated />
       </div>
       <p className="mt-6 animate-fade-up text-[40px] [animation-delay:250ms]">
         <BrandName />
       </p>
-      <p className="mt-2 animate-fade-up text-[15px] text-white/85 [animation-delay:400ms]">닫힐 자리를, 이을 자리로</p>
+      <p className="mt-2 animate-fade-up text-[15px] text-white/85 [animation-delay:400ms]">끝과 시작을 함께</p>
       <p className="absolute bottom-10 animate-fade-up text-[13px] font-semibold tracking-[0.2em] text-white/60 [animation-delay:550ms]">
         in-it
       </p>
