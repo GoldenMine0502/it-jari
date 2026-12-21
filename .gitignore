@@ -21,4 +21,4 @@ playwright-report/
 id_*
 
 # 발표 자료(IR) PDF — 개인 연락처가 들어 있을 수 있어서 저장소에 올리지 않아요
-IR자료*.pdf
+*IR자료*.pdf
