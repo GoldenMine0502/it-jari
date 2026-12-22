@@ -76,7 +76,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
         >
           <Splash />
           <StatusBar />
-          <div id={SCROLL_ROOT_ID} className="flex flex-1 flex-col sm:overflow-y-auto sm:overscroll-contain">
+          <div id={SCROLL_ROOT_ID} className="no-scrollbar flex flex-1 flex-col sm:overflow-y-auto sm:overflow-x-hidden sm:overscroll-contain">
             <div key={pathname} className="flex flex-1 animate-page-in flex-col">
               {children}
             </div>
