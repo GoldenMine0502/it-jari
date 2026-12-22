@@ -81,8 +81,9 @@ export default function AppShell({ children }: { children: ReactNode }) {
               {children}
             </div>
           </div>
-          {/* 아래 홈 막대 자리 — 탭 막대·입력 칸이 둥근 모서리에 가리지 않게 (실제 아이폰의 아래 안전 영역) */}
-          <div aria-hidden className="relative hidden h-6 shrink-0 bg-white sm:block">
+          {/* 아래 홈 막대 자리 — 탭 막대·입력 칸이 둥근 모서리에 가리지 않게 (실제 아이폰의 아래 안전 영역).
+              스크롤 영역 위로 3px 겹쳐요: 틀에 배율이 걸려 경계가 소수점 자리에 놓이면 그 사이로 뒤 내용이 실금처럼 비쳐요 */}
+          <div aria-hidden className="relative -mt-[3px] hidden h-[27px] shrink-0 bg-white sm:block">
             <span className="absolute bottom-2 left-1/2 h-[5px] w-32 -translate-x-1/2 rounded-full bg-ink/35" />
           </div>
         </div>
