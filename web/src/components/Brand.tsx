@@ -1,6 +1,6 @@
 // 서비스 이름 "잇-자리"와 로고. 가운데 줄표(이어 주는 선)만 골드로 칠해요.
-// 로고: 에메랄드에서 골드로 이어지는 둥근 고리(끝) 안에 초록 새싹(시작)이 걸쳐 ∞/S 모양을 이뤄요.
-//       "끝과 시작을 잇는다". 24px 에서도 뭉개지지 않게 선 두 개 + 잎 하나로만 그려요.
+// 로고: 한 줄로 이어진 무한대(∞). 왼쪽 고리(끝, 에메랄드)가 오른쪽 고리(시작, 골드)로 끊김 없이 이어져요.
+//       "끝과 시작을 함께". 24px 에서도 뭉개지지 않게 굵은 선 하나로만 그려요.
 import { useId } from 'react';
 
 export const BRAND = '잇-자리';
@@ -15,66 +15,52 @@ export function BrandName({ className = '' }: { className?: string }) {
 
 type Tone = 'color' | 'light';
 
-// 로고 색 — CSS 변수(index.css @theme)를 그대로 써서 토큰과 어긋나지 않게
-const tones: Record<Tone, { ring: [string, string]; leaf: [string, string]; vein: string; stem: [string, string] }> = {
-  color: {
-    ring: ['var(--color-brand)', 'var(--color-accent)'],
-    leaf: ['var(--color-brand-light)', 'var(--color-brand-dark)'],
-    vein: 'rgb(255 255 255 / 0.85)',
-    stem: ['var(--color-accent)', 'var(--color-brand)'],
-  },
+// 로고 색 — CSS 변수(index.css @theme)를 그대로 써서 토큰과 어긋나지 않게. [왼쪽 고리, 가운데, 오른쪽 고리]
+const tones: Record<Tone, [string, string, string]> = {
+  color: ['var(--color-brand)', 'var(--color-brand-light)', 'var(--color-accent)'],
   // 짙은 초록·그라데이션 위에 올릴 때
-  light: {
-    ring: ['#ffffff', 'var(--color-accent-light)'],
-    leaf: ['var(--color-mist)', 'var(--color-brand-light)'],
-    vein: 'rgb(15 110 85 / 0.55)',
-    stem: ['var(--color-accent-light)', '#ffffff'],
-  },
+  light: ['#ffffff', 'var(--color-mist)', 'var(--color-accent-light)'],
 };
 
-/** 로고 마크만 (배경 없음) */
+/** 무한대 한 줄 — 가운데에서 시작해 왼쪽 고리를 돌고, 다시 가운데를 지나 오른쪽 고리를 돌아와요 */
+export const LOGO_PATH = 'M24 24C18.5 13 5.5 13.5 5.5 24C5.5 34.5 18.5 35 24 24C29.5 13 42.5 13.5 42.5 24C42.5 34.5 29.5 35 24 24Z';
+
+/** 로고 마크만 (배경 없음). 가로로 긴 모양이라 size 는 높이 기준이고, 폭은 그 1.64배예요. animated: 선이 한 번에 이어 그려져요 */
 export function LogoMark({ size = 32, tone = 'color', animated = false }: { size?: number; tone?: Tone; animated?: boolean }) {
   const id = useId().replace(/[^a-zA-Z0-9_-]/g, '');
-  const t = tones[tone];
+  const [from, mid, to] = tones[tone];
   return (
-    <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden focusable="false" className="shrink-0">
+    <svg width={Math.round(size * 1.64)} height={size} viewBox="1 10 46 28" aria-hidden focusable="false" className="shrink-0">
       <defs>
-        <linearGradient id={`${id}r`} x1="0.15" y1="0.1" x2="0.85" y2="0.95">
-          <stop offset="0.3" stopColor={t.ring[0]} />
-          <stop offset="0.8" stopColor={t.ring[1]} />
-        </linearGradient>
-        <linearGradient id={`${id}l`} x1="0" y1="1" x2="1" y2="0">
-          <stop offset="0" stopColor={t.leaf[0]} />
-          <stop offset="1" stopColor={t.leaf[1]} />
-        </linearGradient>
-        <linearGradient id={`${id}s`} x1="0" y1="1" x2="1" y2="0">
-          <stop offset="0" stopColor={t.stem[0]} />
-          <stop offset="1" stopColor={t.stem[1]} />
+        <linearGradient id={`${id}g`} gradientUnits="userSpaceOnUse" x1="5.5" y1="24" x2="42.5" y2="24">
+          <stop offset="0.12" stopColor={from} />
+          <stop offset="0.5" stopColor={mid} />
+          <stop offset="0.88" stopColor={to} />
         </linearGradient>
       </defs>
-      {/* 고리 — 오른쪽 위가 열려 있고, 그 틈으로 새싹이 자라 나와요 */}
       <path
-        d="M38.4 18.6A17.5 17.5 0 1 1 19.5 8.8"
+        d={LOGO_PATH}
         fill="none"
-        stroke={`url(#${id}r)`}
-        strokeWidth="4.6"
+        stroke={`url(#${id}g)`}
+        strokeWidth="5.8"
         strokeLinecap="round"
+        strokeLinejoin="round"
         {...(animated && { pathLength: 1, strokeDasharray: 1, className: 'animate-logo-ring' })}
       />
-      {/* 새싹 줄기 — 고리 안쪽에서 S 로 휘어 올라 잎으로 이어져요 */}
-      <path
-        d="M10.5 35C14 27.5 21.5 33.5 23.5 27"
-        fill="none"
-        stroke={`url(#${id}s)`}
-        strokeWidth="4"
-        strokeLinecap="round"
-        {...(animated && { pathLength: 1, strokeDasharray: 1, className: 'animate-logo-stem' })}
-      />
-      {/* 잎 — animated 면 줄기 끝(왼쪽 아래)에서 돋아나요 */}
-      <g className={animated ? 'animate-logo-leaf [transform-box:fill-box] [transform-origin:0%_100%]' : undefined}>
-        <path d="M22.5 28C21.5 18 29 10.5 42 8C42.5 20 35.5 27.5 22.5 28Z" fill={`url(#${id}l)`} />
-        <path d="M25 25.5C29 20.5 33.5 15.5 39 11" fill="none" stroke={t.vein} strokeWidth="1.5" strokeLinecap="round" />
-      </g>
+      {/* 다 그려진 뒤에는 선을 따라 빛 한 점이 계속 흘러요 — 끝이 다시 시작으로 */}
+      {animated && (
+        <path
+          d={LOGO_PATH}
+          fill="none"
+          stroke="rgb(255 255 255 / 0.7)"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          pathLength={1}
+          strokeDasharray="0.09 0.91"
+          strokeDashoffset={1}
+          className="animate-flow"
+        />
+      )}
     </svg>
   );
 }
@@ -100,9 +86,9 @@ export function AppIcon({
     <span
       aria-hidden
       style={{ width: size, height: size, borderRadius: size * 0.27 }}
-      className="relative inline-flex shrink-0 items-center justify-center overflow-hidden bg-gradient-to-br from-white to-mist shadow-lift ring-1 ring-line/60"
+      className="relative inline-flex shrink-0 items-center justify-center overflow-hidden bg-white shadow-lift"
     >
-      <LogoMark size={size * 0.78} animated={animated} />
+      <LogoMark size={size * 0.46} animated={animated} />
     </span>
   );
 }

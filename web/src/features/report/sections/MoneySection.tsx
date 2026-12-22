@@ -20,7 +20,7 @@ export default function MoneySection({ listing, loggedIn, onInquire }: Props) {
       title="매출과 임대 조건"
       extra={
         !p && (
-          <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-brand-dark to-brand-deep px-2 py-0.5 text-[11px] font-semibold text-white">
+          <span className="inline-flex items-center gap-1 rounded-full bg-brand-dark px-2 py-0.5 text-[11px] font-semibold text-white">
             <LockIcon size={11} />
             잠김
           </span>

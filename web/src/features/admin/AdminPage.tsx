@@ -337,8 +337,8 @@ function UsersTab() {
 
 function Kpi({ label, value, to, accent }: { label: string; value: number; to: string; accent: boolean }) {
   return (
-    <Link to={to} className={`press rounded-[18px] p-3 shadow-card ${accent ? 'bg-gradient-to-br from-accent-light to-accent text-brand-deep' : 'bg-white text-brand-dark'}`}>
-      <p className="text-[24px] font-extrabold leading-none">{value}</p>
+    <Link to={to} className={`press rounded-[18px] p-3 shadow-card ${accent ? 'bg-accent text-brand-deep' : 'bg-white text-brand-dark'}`}>
+      <p className="text-[24px] font-bold leading-none">{value}</p>
       <p className={`mt-1.5 text-[12px] leading-tight ${accent ? 'text-brand-deep/85' : 'text-sub'}`}>{label}</p>
     </Link>
   );
@@ -347,7 +347,7 @@ function Kpi({ label, value, to, accent }: { label: string; value: number; to: s
 function Card({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="rounded-[22px] bg-white shadow-card p-4">
-      <h2 className="mb-2 text-[15px] font-bold text-brand-dark">{title}</h2>
+      <h2 className="mb-2 text-[15px] font-bold text-ink">{title}</h2>
       <dl className="space-y-1.5">{children}</dl>
     </section>
   );

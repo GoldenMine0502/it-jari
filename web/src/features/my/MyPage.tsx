@@ -26,7 +26,7 @@ export default function MyPage() {
     <Screen title="내 정보" tabs>
       <section className="rounded-[26px] bg-hero-soft p-5 text-white shadow-lift">
         <p className="text-[13px] font-semibold text-white">{roleLabel[user.role]}</p>
-        <p className="mt-1 text-[22px] font-extrabold">{user.name}</p>
+        <p className="mt-1 text-[22px] font-bold">{user.name}</p>
         <p className="mt-1 text-[14px] text-white/90">{user.email}</p>
         {user.phone && <p className="text-[14px] text-white/90">{user.phone.replace(/(\d{3})(\d{3,4})(\d{4})/, '$1-$2-$3')}</p>}
       </section>

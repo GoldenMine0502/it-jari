@@ -26,7 +26,7 @@ export function ErrorBox({ message, onRetry }: { message: string; onRetry?: () =
 export function Empty({ title, children }: { title: string; children?: ReactNode }) {
   return (
     <div className="flex flex-col items-center px-4 py-14 text-center">
-      <p className="text-[17px] font-bold text-brand-dark">{title}</p>
+      <p className="text-[17px] font-bold text-ink">{title}</p>
       {children && <div className="mt-2 text-[14px] leading-relaxed text-sub">{children}</div>}
     </div>
   );

@@ -21,7 +21,7 @@ export default function ScoreSection({ match, canSetPrefs }: { match: ListingMat
         return (
           canSetPrefs && (
             <Row key={key} label={`${label} · ${hint[key]}`}>
-              <Link to="/match" className="text-[14px] font-semibold text-accent underline">
+              <Link to="/match" className="text-[14px] font-semibold text-accent-deep underline">
                 내 조건을 알려 주면 보여 드려요
               </Link>
             </Row>
@@ -36,7 +36,7 @@ function Axis({ label, axis }: { label: string; axis: MatchAxis }) {
   return (
     <Row label={label}>
       <p className="flex items-baseline gap-2">
-        <span className="shrink-0 text-[22px] font-extrabold tracking-tight text-brand">
+        <span className="shrink-0 text-[22px] font-bold tracking-tight text-brand-dark">
           {axis.score}
           <span className="ml-0.5 text-[13px] font-semibold">점</span>
         </span>

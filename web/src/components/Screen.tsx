@@ -21,19 +21,19 @@ export default function Screen({ title, back, right, children, bottom, tabs, ton
   return (
     <div className={`flex flex-1 flex-col ${tone === 'mist' ? 'bg-mist' : 'bg-white'}`}>
       {(title || back) && (
-        <header className="glass sticky top-0 z-20 border-b border-black/5 pt-[env(safe-area-inset-top)]">
+        <header className="glass sticky top-0 z-20 pt-[env(safe-area-inset-top)]">
           <div className={`relative flex h-12 items-center justify-center ${right ? 'px-20' : 'px-12'}`}>
             {back && (
               <button
                 type="button"
                 aria-label="뒤로"
                 onClick={() => (typeof back === 'string' ? navigate(back) : navigate(-1))}
-                className="press absolute left-1.5 flex size-10 items-center justify-center rounded-full text-brand-dark hover:bg-brand/6"
+                className="press absolute left-1.5 flex size-10 items-center justify-center rounded-full text-ink hover:bg-ink/5"
               >
                 <BackIcon />
               </button>
             )}
-            <h1 className="truncate text-[17px] font-semibold tracking-tight text-brand-dark">{title}</h1>
+            <h1 className="truncate text-[17px] font-semibold tracking-tight text-ink">{title}</h1>
             {right && <div className="absolute right-2">{right}</div>}
           </div>
         </header>
@@ -44,7 +44,7 @@ export default function Screen({ title, back, right, children, bottom, tabs, ton
       {footer && <Footer />}
 
       {bottom && (
-        <div className="glass sticky bottom-0 z-20 border-t border-black/5 px-4 pb-[max(16px,env(safe-area-inset-bottom))] pt-3">
+        <div className="glass sticky bottom-0 z-20 border-t border-line/70 px-4 pb-[max(16px,env(safe-area-inset-bottom))] pt-3">
           {bottom}
         </div>
       )}
