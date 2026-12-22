@@ -233,6 +233,10 @@
     -webkit-text-size-adjust: 100%;
     -webkit-tap-highlight-color: transparent;
     word-break: keep-all; /* 한글이 단어 중간에서 끊기지 않게 */
+    scrollbar-width: none; /* 좁은 창에서는 창이 곧 앱 화면 — 스크롤 막대는 숨기고 스크롤만 돼요 */
+  }
+  html::-webkit-scrollbar {
+    display: none;
   }
   body {
     @apply bg-mist font-sans text-ink antialiased;

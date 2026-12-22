@@ -37,7 +37,7 @@ export default function LoginPage() {
   };
 
   return (
-    <Screen title="로그인" back="/">
+    <Screen title="로그인" back="/" tabs>
       <form onSubmit={submit} className="space-y-5">
         <Field label="이메일">
           <TextInput aria-label="이메일" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" />

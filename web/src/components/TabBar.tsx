@@ -25,7 +25,7 @@ export default function TabBar() {
   }
 
   return (
-    <nav className="glass sticky bottom-0 z-30 grid rounded-t-[22px] border-t border-line/70 pb-[env(safe-area-inset-bottom)]" style={{ gridTemplateColumns: `repeat(${items.length}, 1fr)` }}>
+    <nav className="sticky bottom-0 z-30 grid rounded-t-[22px] border-t border-line/70 bg-white pb-[env(safe-area-inset-bottom)]" style={{ gridTemplateColumns: `repeat(${items.length}, 1fr)` }}>
       {items.map(({ to, label, Icon, badge }) => (
         <NavLink
           key={to}

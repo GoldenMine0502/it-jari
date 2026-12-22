@@ -46,7 +46,7 @@ export default function AdminPage() {
 
   return (
     <Screen title="관리자" tabs tone="mist">
-      <div className="-mx-4 -mt-5 mb-5 flex gap-1 overflow-x-auto border-b border-black/5 bg-white px-3">
+      <div className="no-scrollbar -mx-4 -mt-5 mb-5 flex gap-1 overflow-x-auto border-b border-black/5 bg-white px-3">
         {TABS.map(([k, label]) => (
           <button
             key={k}
